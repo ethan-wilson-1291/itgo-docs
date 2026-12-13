@@ -2,6 +2,7 @@ packages:
   - 'packages/**/*'
   - 'examples/**/*'
   - 'docs'
+  - 'site'
 
 # https://github.com/withastro/starlight/issues/3875
 allowBuilds:

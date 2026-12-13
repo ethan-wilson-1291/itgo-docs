@@ -1,0 +1,180 @@
+---
+// Site footer cloned from docs.samita.io.
+const appStoreLinks = {
+	samiSales: [
+		{
+			label: 'BXGY & Flash Sale',
+			href: 'https://apps.shopify.com/countdown-timer-bar-samita?utm_source=samita-docs&utm_medium=footer&utm_campaign=samita-countdown-timer-bar',
+			title: 'SA Free Gift BXGY & Flash Sale on the Shopify App Store',
+		},
+		{
+			label: 'Bulk Price Editor',
+			href: 'https://apps.shopify.com/bulk-price-editor-sami?utm_source=samita-docs&utm_medium=footer&utm_campaign=bulk-price-editor-sami',
+			title: 'Sami Bulk Price Editor on the Shopify App Store',
+		},
+		{
+			label: 'Product Labels',
+			href: 'https://apps.shopify.com/product-labels-badges-samita?utm_source=samita-docs&utm_medium=footer&utm_campaign=sami-product-labels',
+			title: 'Sami Product Labels on the Shopify App Store',
+		},
+		{
+			label: 'Order Limit',
+			href: 'https://apps.shopify.com/samita-order-limits?utm_source=samita-docs&utm_medium=footer&utm_campaign=order-limit',
+			title: 'Order Limit on the Shopify App Store',
+		},
+	],
+	samita: [
+		{
+			label: 'B2B Lock',
+			href: 'https://apps.shopify.com/b2b-wholesale-lock-hide-price?utm_source=samita-docs&utm_medium=footer&utm_campaign=b2b-lock-password-protect',
+			title: 'Sami B2B Lock, Password Protect on the Shopify App Store',
+		},
+		{
+			label: 'Wholesale B2B',
+			href: 'https://apps.shopify.com/wholesale-sami?utm_source=samita-docs&utm_medium=footer&utm_campaign=samita-wholesale-b2b',
+			title: 'Samita Wholesale B2B on the Shopify App Store',
+		},
+		{
+			label: 'Request a Quote',
+			href: 'https://apps.shopify.com/request-for-quote?utm_source=samita-docs&utm_medium=footer&utm_campaign=sa-request-a-quote',
+			title: 'SA Request a Quote on the Shopify App Store',
+		},
+		{
+			label: 'B2B Onboarding',
+			href: 'https://apps.shopify.com/sami-b2b-onboarding?utm_source=samita-docs&utm_medium=footer&utm_campaign=sami-b2b-onboarding',
+			title: 'Sami B2B Onboarding on the Shopify App Store',
+		},
+	],
+};
+---
+
+<footer class="site-footer not-content">
+	<div class="home-wrap site-footer-grid">
+		<div class="site-footer-brand">
+			<a class="site-footer-logo" href="/">
+				<img src="/_astro/samita-mark.DGSP1YmB.svg" width="24" height="31" alt="" />
+				Samita docs
+			</a>
+			<p>Guides for Samita and SamiSales apps on Shopify.</p>
+		</div>
+		<nav aria-labelledby="site-footer-samisales">
+			<h2 id="site-footer-samisales">SamiSales</h2>
+			<ul>
+				{appStoreLinks.samiSales.map((link) => <li>
+					<a href={link.href} target="_blank" rel="noopener" title={link.title}>
+						{link.label}
+						<svg
+							class="icon site-footer-external"
+							xmlns="http://www.w3.org/2000/svg"
+							width="0.75rem"
+							height="0.75rem"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M7 7h10v10" />
+							<path d="M7 17 17 7" />
+						</svg>
+						<span class="sr-only">(opens in a new tab)</span>
+					</a>
+				</li>)}
+			</ul>
+		</nav>
+		<nav aria-labelledby="site-footer-samita">
+			<h2 id="site-footer-samita">Samita</h2>
+			<ul>
+				{appStoreLinks.samita.map((link) => <li>
+					<a href={link.href} target="_blank" rel="noopener" title={link.title}>
+						{link.label}
+						<svg
+							class="icon site-footer-external"
+							xmlns="http://www.w3.org/2000/svg"
+							width="0.75rem"
+							height="0.75rem"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M7 7h10v10" />
+							<path d="M7 17 17 7" />
+						</svg>
+						<span class="sr-only">(opens in a new tab)</span>
+					</a>
+				</li>)}
+			</ul>
+		</nav>
+		<nav aria-labelledby="site-footer-support">
+			<h2 id="site-footer-support">Support</h2>
+			<ul>
+				<li><button type="button" data-open-chat>Chat with support</button></li>
+				<li><a href="mailto:support@samita.io">support@samita.io</a></li>
+				<li>
+					<a href="https://samita.io" target="_blank" rel="noopener">
+						samita.io
+						<svg
+							class="icon site-footer-external"
+							xmlns="http://www.w3.org/2000/svg"
+							width="0.75rem"
+							height="0.75rem"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M7 7h10v10" />
+							<path d="M7 17 17 7" />
+						</svg>
+						<span class="sr-only">(opens in a new tab)</span>
+					</a>
+				</li>
+			</ul>
+		</nav>
+	</div>
+	<div class="home-wrap">
+		<div class="site-footer-bottom">
+			<span>© 2026 Samita. All rights reserved.</span>
+			<ul class="site-footer-social">
+				<li>
+					<a
+						href="https://www.youtube.com/@HaleyRichardson-yz4vp"
+						target="_blank"
+						rel="noopener"
+						aria-label="Samita on YouTube"
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"
+							/>
+						</svg>
+					</a>
+				</li>
+				<li>
+					<a
+						href="https://www.facebook.com/people/Samitaio/61578740440613/"
+						target="_blank"
+						rel="noopener"
+						aria-label="Samita on Facebook"
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								d="M9.1 23.69v-7.98H6.63v-3.67H9.1v-1.58c0-4.09 1.85-5.98 5.86-5.98.4 0 .96.04 1.47.1.38.04.76.11 1.14.2v3.32a8.6 8.6 0 0 0-.65-.03 26.8 26.8 0 0 0-.73-.01c-.71 0-1.26.1-1.68.31-.28.14-.51.36-.68.62-.26.42-.37 1-.37 1.75v1.3h3.92l-.39 2.1-.29 1.56h-3.24v8.25C19.4 23.24 24 18.18 24 12.04c0-6.63-5.37-12-12-12s-12 5.37-12 12c0 5.63 3.87 10.35 9.1 11.65Z"
+							/>
+						</svg>
+					</a>
+				</li>
+			</ul>
+			<a class="site-footer-legal" href="/privacy-policy">Privacy policy</a>
+		</div>
+	</div>
+</footer>

@@ -1,0 +1,202 @@
+---
+import AppCard from './AppCard.astro';
+import SiteFooter from './SiteFooter.astro';
+
+const samiSalesApps = [
+	{
+		href: '/samita-countdown-timer-bar',
+		app: '#e8641c',
+		appTo: '#d6336c',
+		icon: 'sami-product-labels.bcat1aUe_Z3uiSQ.webp',
+		icon2x: 'sami-product-labels.bcat1aUe_b0zTA.webp',
+		name: 'SA Free Gift BXGY & Flash Sale',
+		desc: 'Flash sales, discounts and countdown timers',
+		badge: true,
+	},
+	{
+		href: '/bulk-price-editor-sami',
+		app: '#c98500',
+		appTo: '#e8641c',
+		icon: 'sami-b2b-onboarding.B_gSNpEO_2qWR8g.webp',
+		icon2x: 'sami-b2b-onboarding.B_gSNpEO_Z2oImRe.webp',
+		name: 'SA Bulk Product Editor & Price',
+		desc: 'Bulk price editor, bulk edit products, schedule & auto-revert',
+		badge: true,
+	},
+	{
+		href: '/sami-product-labels',
+		app: '#d6336c',
+		appTo: '#7c4ddb',
+		icon: 'sami-product-labels.bcat1aUe_Z3uiSQ.webp',
+		icon2x: 'sami-product-labels.bcat1aUe_b0zTA.webp',
+		name: 'Sami AI Product Labels & Badge',
+		desc: 'Boost sale with product badges, labels, stickers, trust badges',
+		badge: true,
+	},
+	{
+		href: '/order-limit',
+		app: '#4c5fd5',
+		appTo: '#0e8fa3',
+		icon: 'order-limit.COpLILez_Z1AJEqx.webp',
+		icon2x: 'order-limit.COpLILez_AbyqC.webp',
+		name: 'Sami Order Limits Quantity',
+		desc: 'Set order limits by product, customer tag, or cart value',
+		badge: true,
+	},
+];
+
+const samitaApps = [
+	{
+		href: '/b2b-lock-password-protect',
+		app: '#12a172',
+		appTo: '#0e8fa3',
+		icon: 'b2b-lock-password-protect.DtWxdIpy_Z2iRlfN.webp',
+		icon2x: 'b2b-lock-password-protect.DtWxdIpy_Z1YA5Iu.webp',
+		name: 'Sami B2B Lock, Password Protect',
+		desc: 'Unlock exclusive pages, prices, and products for B2B customers',
+		badge: true,
+	},
+	{
+		href: '/samita-wholesale-b2b',
+		app: '#2f6fdb',
+		appTo: '#7c4ddb',
+		icon: 'sami-product-labels.bcat1aUe_Z3uiSQ.webp',
+		icon2x: 'sami-product-labels.bcat1aUe_b0zTA.webp',
+		name: 'Sami B2B Wholesale Pricing',
+		desc: 'All-in-1 Wholesale B2B: Volume discount, b2b registration, tax',
+		badge: true,
+	},
+	{
+		href: '/sa-request-a-quote',
+		app: '#7c4ddb',
+		appTo: '#d6336c',
+		icon: 'sa-request-a-quote.B4vtPp0-_1WmlqK.webp',
+		icon2x: 'sa-request-a-quote.B4vtPp0-_Z1en1TG.webp',
+		name: 'SA Request a Quote, Hide Price',
+		desc: 'Quote request solution and hide price for your B2B store',
+		badge: true,
+	},
+	{
+		href: '/sami-b2b-onboarding',
+		app: '#0e8fa3',
+		appTo: '#2f6fdb',
+		icon: 'sami-b2b-onboarding.B_gSNpEO_2qWR8g.webp',
+		icon2x: 'sami-b2b-onboarding.B_gSNpEO_Z2oImRe.webp',
+		name: 'Sami B2B Registration & Signup',
+		desc: 'Wholesale registration form, company approval & B2B accounts',
+		badge: false,
+	},
+];
+---
+
+<div class="home not-content">
+	<section class="home-wrap home-apps-section" aria-labelledby="home-apps-title">
+		<h2 id="home-apps-title" class="home-title">Browse by app</h2>
+		<div class="home-brand">
+			<h3 class="home-brand-name">SamiSales</h3>
+			<ul class="home-apps">
+				{samiSalesApps.map((app) => (
+					<AppCard {...app} />
+				))}
+			</ul>
+		</div>
+		<div class="home-brand">
+			<h3 class="home-brand-name">Samita</h3>
+			<ul class="home-apps">
+				{samitaApps.map((app) => (
+					<AppCard {...app} />
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<section class="home-wrap home-help" aria-labelledby="home-help-title">
+		<div class="home-help-inner">
+			<span class="home-help-team" aria-hidden="true">
+				<img
+					src="/_astro/agent-1.BDmNbglU_Z28UTF5.webp"
+					srcset="/_astro/agent-1.BDmNbglU_Z28UTF5.webp 1x, /_astro/agent-1.BDmNbglU_1HC2X6.webp 2x"
+					alt=""
+					loading="lazy"
+					decoding="async"
+					width="44"
+					height="44"
+				/>
+				<img
+					src="/_astro/agent-2.DMQJLMZ-_Z1cDFDv.webp"
+					srcset="
+						/_astro/agent-2.DMQJLMZ-_Z1cDFDv.webp 1x,
+						/_astro/agent-2.DMQJLMZ-_Z2qhQOg.webp 2x
+					"
+					alt=""
+					loading="lazy"
+					decoding="async"
+					width="44"
+					height="44"
+				/>
+				<img
+					src="/_astro/agent-3.BStjh5AX_BGpzS.webp"
+					srcset="/_astro/agent-3.BStjh5AX_BGpzS.webp 1x, /_astro/agent-3.BStjh5AX_ZAVKzR.webp 2x"
+					alt=""
+					loading="lazy"
+					decoding="async"
+					width="44"
+					height="44"
+				/>
+				<span class="home-help-team-brand">
+					<img src="/_astro/samita-mark.DGSP1YmB.svg" width="18" height="23" alt="" />
+				</span>
+			</span>
+			<div class="home-help-text">
+				<h2 id="home-help-title">Still need help?</h2>
+				<p>
+					Chat with the Samita support team, or email
+					<a href="mailto:support@samita.io">support@samita.io</a>.
+				</p>
+			</div>
+			<div class="home-help-actions">
+				<button type="button" class="home-button" data-open-chat>
+					<svg
+						class="icon"
+						xmlns="http://www.w3.org/2000/svg"
+						width="1.0625rem"
+						height="1.0625rem"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path
+							d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+						/>
+					</svg>
+					Chat with support
+				</button>
+				<a class="home-button is-quiet" href="mailto:support@samita.io">
+					<svg
+						class="icon"
+						xmlns="http://www.w3.org/2000/svg"
+						width="1.0625rem"
+						height="1.0625rem"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+						<rect x="2" y="4" width="20" height="16" rx="2" />
+					</svg>
+					Email us
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<SiteFooter />
+</div>
