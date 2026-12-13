@@ -15,6 +15,10 @@ export default defineConfig({
 			components: {
 				Header: './src/components/Header.astro',
 				Hero: './src/components/Hero.astro',
+				Footer: './src/components/Footer.astro',
+				PageSidebar: './src/components/PageSidebar.astro',
+				PageTitle: './src/components/PageTitle.astro',
+				Sidebar: './src/components/Sidebar.astro',
 			},
 			social: [],
 		}),

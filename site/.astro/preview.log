@@ -1,1 +1,2 @@
-{"message":" astro  v7.5.0 ready in 15 ms\n┃ Local    http://localhost:4321/\n┃ Network  use --host to expose","label":"SKIP_FORMAT","level":"info"}
+Port 4321 is in use, trying another one...
+{"message":" astro  v7.5.0 ready in 19 ms\n┃ Local    http://localhost:4322/\n┃ Network  use --host to expose","label":"SKIP_FORMAT","level":"info"}

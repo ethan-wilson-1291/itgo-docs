@@ -1,0 +1,272 @@
+---
+import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
+import { appSwitcher, sidebarNav } from '../data/bulk-price-editor-nav';
+
+const { starlightRoute } = Astro.locals;
+const { entry, sidebar } = starlightRoute;
+
+const isAppHome = entry.id === 'bulk-price-editor-sami';
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isCurrent = (href: string) => href.replace(/\/+$/, '') === currentPath;
+---
+
+{isAppHome ? (
+	<Fragment>
+		<details class="app-switcher" data-app={appSwitcher.appId}>
+			<summary class="app-switcher-button" title={appSwitcher.title}>
+				<span
+					class="app-switcher-icon"
+					style={`--app: ${appSwitcher.color}`}
+					set:html={appSwitcher.icon}
+				/>
+				<span class="app-switcher-label">{appSwitcher.label}</span>
+				<svg
+					class="icon app-switcher-chevron"
+					xmlns="http://www.w3.org/2000/svg"
+					width="1rem"
+					height="1rem"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.75"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="m7 15 5 5 5-5"></path>
+					<path d="m7 9 5-5 5 5"></path>
+				</svg>
+			</summary>
+			<div class="app-switcher-menu" role="list">
+				{appSwitcher.items.map((item) => <a
+					role="listitem"
+					href={item.href}
+					class="app-switcher-item"
+					title={item.title}
+					aria-current={isCurrent(item.href) ? 'page' : undefined}
+				>
+					<span
+						class:list={[
+							'app-switcher-icon',
+							!item.color && item.icon && 'is-neutral',
+							!item.color && !item.icon && 'is-brand',
+						]}
+						style={item.color ? `--app: ${item.color}` : undefined}
+					>
+						{item.icon ? (
+							<Fragment set:html={item.icon} />
+						) : item.img ? (
+							<Fragment set:html={item.img} />
+						) : null}
+					</span>
+					<span class="app-switcher-name">{item.name}</span>
+					{isCurrent(item.href) && <svg
+						class="icon app-switcher-check"
+						xmlns="http://www.w3.org/2000/svg"
+						width="1rem"
+						height="1rem"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M20 6 9 17l-5-5"></path>
+					</svg>}
+				</a>)}
+			</div>
+		</details>
+
+		<ul class="nav-list nav-root">
+			{sidebarNav.top.map((item) => <li>
+				<a
+					href={item.href}
+					class="nav-link"
+					aria-current={isCurrent(item.href) ? 'page' : undefined}
+				>
+					<Fragment set:html={item.icon} />
+					<span>{item.label}</span>
+				</a>
+			</li>)}
+			{sidebarNav.sections.map((section, index) => <li
+				class="nav-section"
+				data-section={section.label}
+			>
+				<button
+					type="button"
+					class="nav-section-label"
+					aria-expanded="true"
+					aria-controls={`nav-section-${index + 1}`}
+					data-section-toggle
+				>
+					<span>{section.label}</span>
+					<Fragment set:html={section.icon} />
+				</button>
+				<div id={`nav-section-${index + 1}`} class="nav-section-body">
+					<ul class="nav-list">
+						{section.items.map((item) => <li>
+							<a
+								href={item.href}
+								class="nav-link"
+								aria-current={isCurrent(item.href) ? 'page' : undefined}
+							>
+								<Fragment set:html={item.icon} />
+								<span>{item.label}</span>
+							</a>
+						</li>)}
+					</ul>
+				</div>
+			</li>)}
+		</ul>
+
+		<div class="md:sl-hidden">
+			<div class="mobile-preferences sl-flex">
+				<div class="social-icons"></div>
+				<samita-theme-switch class="theme-switch" role="group" aria-label="Color theme">
+					<button type="button" data-theme-value="light" aria-pressed="false" title="Light">
+						<svg
+							class="icon"
+							xmlns="http://www.w3.org/2000/svg"
+							width="0.95rem"
+							height="0.95rem"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<circle cx="12" cy="12" r="4"></circle>
+							<path d="M12 2v2"></path>
+							<path d="M12 20v2"></path>
+							<path d="m4.93 4.93 1.41 1.41"></path>
+							<path d="m17.66 17.66 1.41 1.41"></path>
+							<path d="M2 12h2"></path>
+							<path d="M20 12h2"></path>
+							<path d="m6.34 17.66-1.41 1.41"></path>
+							<path d="m19.07 4.93-1.41 1.41"></path>
+						</svg>
+						<span class="sr-only">Light</span>
+					</button>
+					<button type="button" data-theme-value="auto" aria-pressed="false" title="System">
+						<svg
+							class="icon"
+							xmlns="http://www.w3.org/2000/svg"
+							width="0.95rem"
+							height="0.95rem"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<rect width="20" height="14" x="2" y="3" rx="2"></rect>
+							<line x1="8" x2="16" y1="21" y2="21"></line>
+							<line x1="12" x2="12" y1="17" y2="21"></line>
+						</svg>
+						<span class="sr-only">System</span>
+					</button>
+					<button type="button" data-theme-value="dark" aria-pressed="false" title="Dark">
+						<svg
+							class="icon"
+							xmlns="http://www.w3.org/2000/svg"
+							width="0.95rem"
+							height="0.95rem"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path
+								d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+							></path>
+						</svg>
+						<span class="sr-only">Dark</span>
+					</button>
+				</samita-theme-switch>
+			</div>
+		</div>
+	</Fragment>
+) : (
+	<Fragment>
+		<SidebarPersister><SidebarSublist sublist={sidebar} /></SidebarPersister>
+		<div class="md:sl-hidden"><MobileMenuFooter /></div>
+	</Fragment>
+)}
+
+<script is:inline>
+	(() => {
+		document.addEventListener('click', (event) => {
+			document.querySelectorAll('details.app-switcher[open]').forEach((details) => {
+				if (!details.contains(event.target)) details.open = false;
+			});
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key !== 'Escape') return;
+			document.querySelectorAll('details.app-switcher[open]').forEach((details) => {
+				details.open = false;
+				details.querySelector('summary')?.focus();
+			});
+		});
+
+		const sidebar = document.getElementById('starlight__sidebar');
+		const currentLink = sidebar?.querySelector('.nav-link[aria-current="page"]');
+		if (sidebar && currentLink && matchMedia('(min-width: 50em)').matches) {
+			const pane = sidebar.getBoundingClientRect();
+			const link = currentLink.getBoundingClientRect();
+			if (link.top < pane.top || link.bottom > pane.bottom) {
+				sidebar.scrollTop += link.top - pane.top - pane.height / 3;
+			}
+		}
+
+		const storageKey = () =>
+			`samita-nav-collapsed:${document.querySelector('.app-switcher')?.getAttribute('data-app') ?? ''}`;
+		const readCollapsed = () => {
+			try {
+				return JSON.parse(localStorage.getItem(storageKey()) ?? '[]');
+			} catch {
+				return [];
+			}
+		};
+		const setExpanded = (section, expanded) => {
+			section
+				.querySelector('[data-section-toggle]')
+				?.setAttribute('aria-expanded', String(expanded));
+			const body = section.querySelector(':scope > .nav-section-body');
+			if (body) body.hidden = !expanded;
+		};
+
+		const collapsed = new Set(readCollapsed());
+		document.querySelectorAll('.nav-section').forEach((section) => {
+			const name = section.getAttribute('data-section') ?? '';
+			if (collapsed.has(name) && !section.hasAttribute('data-current')) setExpanded(section, false);
+		});
+
+		document.addEventListener('click', (event) => {
+			const trigger = event.target.closest('[data-section-toggle]');
+			if (!trigger) return;
+			const section = trigger.closest('.nav-section');
+			if (!section) return;
+			const expanded = trigger.getAttribute('aria-expanded') !== 'true';
+			setExpanded(section, expanded);
+			const name = section.getAttribute('data-section') ?? '';
+			const next = new Set(readCollapsed());
+			if (expanded) next.delete(name);
+			else next.add(name);
+			try {
+				localStorage.setItem(storageKey(), JSON.stringify([...next]));
+			} catch {}
+		});
+	})();
+</script>

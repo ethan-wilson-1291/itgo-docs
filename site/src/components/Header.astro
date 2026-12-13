@@ -1,5 +1,17 @@
 ---
-// Custom header cloned from docs.samita.io (homepage-only clone, English only).
+// Custom header cloned from docs.samita.io.
+import { appPages } from '../data/app-pages';
+
+const { starlightRoute } = Astro.locals;
+const appPage = appPages[starlightRoute.entry.id];
+
+const searchPlaceholder = appPage?.searchPlaceholder ?? 'Search the docs';
+const searchHint = appPage?.searchHint ?? 'Search guides across every Samita app.';
+const ctaHref =
+	appPage?.installHref ??
+	'https://apps.shopify.com/partners/sami219?utm_source=samita-docs&utm_medium=header';
+const ctaLabel = appPage ? 'Install for free' : 'Get SAMITA';
+const greetingSubject = appPage?.greetingSubject ?? 'a Samita app';
 ---
 
 <div class="samita-header">
@@ -13,7 +25,8 @@
 		<div class="samita-header-search print:hidden">
 			<samita-search
 				class="samita-search"
-				data-placeholder="Search the docs"
+				data-scope={appPage?.scope}
+				data-placeholder={searchPlaceholder}
 				data-placeholder-all="Search the docs"
 				data-result-one="1 result"
 				data-result-many="{{0}} results"
@@ -22,7 +35,7 @@
 					type="button"
 					class="search-trigger"
 					data-search-open
-					aria-label="Search the docs"
+					aria-label={searchPlaceholder}
 					aria-keyshortcuts="Control+K Meta+K"
 				>
 					<svg
@@ -41,10 +54,10 @@
 						<path d="m21 21-4.34-4.34"></path>
 						<circle cx="11" cy="11" r="8"></circle>
 					</svg>
-					<span class="search-trigger-label">Search the docs</span>
+					<span class="search-trigger-label">{searchPlaceholder}</span>
 					<kbd class="search-trigger-kbd" data-search-kbd>Ctrl K</kbd>
 				</button>
-				<dialog class="search-dialog" aria-label="Search the docs">
+				<dialog class="search-dialog" aria-label={searchPlaceholder}>
 					<div class="search-panel">
 						<div class="search-field">
 							<svg
@@ -65,7 +78,7 @@
 							</svg>
 							<input
 								type="search"
-								placeholder="Search the docs"
+								placeholder={searchPlaceholder}
 								autocomplete="off"
 								autocapitalize="off"
 								spellcheck="false"
@@ -82,7 +95,7 @@
 						</div>
 						<div class="search-body">
 							<p class="sr-only" data-search-status aria-live="polite"></p>
-							<p class="search-hint" data-search-hint>Search guides across every Samita app.</p>
+							<p class="search-hint" data-search-hint>{searchHint}</p>
 							<ul
 								class="search-results"
 								id="search-results"
@@ -212,28 +225,60 @@
 		</div>
 		<div class="samita-header-actions print:hidden">
 			<a
-				class="samita-header-cta sl-hidden md:sl-flex"
-				href="https://apps.shopify.com/partners/sami219?utm_source=samita-docs&utm_medium=header"
+				class:list={[
+					'samita-header-cta',
+					appPage && 'samita-header-install',
+					'sl-hidden md:sl-flex',
+				]}
+				href={ctaHref}
 				target="_blank"
 				rel="noopener"
+				title={appPage ? 'Free plan available. 3-day free trial on paid plans.' : undefined}
 			>
-				Get SAMITA
-				<svg
-					class="icon"
-					xmlns="http://www.w3.org/2000/svg"
-					width="0.9rem"
-					height="0.9rem"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<path d="M7 7h10v10"></path>
-					<path d="M7 17 17 7"></path>
-				</svg>
+				{appPage ? (
+					<Fragment>
+						<svg
+							class="icon"
+							xmlns="http://www.w3.org/2000/svg"
+							width="1rem"
+							height="1rem"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M16 10a4 4 0 0 1-8 0"></path>
+							<path d="M3.103 6.034h17.794"></path>
+							<path
+								d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"
+							></path>
+						</svg>
+						{ctaLabel}
+					</Fragment>
+				) : (
+					<Fragment>
+						{ctaLabel}
+						<svg
+							class="icon"
+							xmlns="http://www.w3.org/2000/svg"
+							width="0.9rem"
+							height="0.9rem"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M7 7h10v10"></path>
+							<path d="M7 17 17 7"></path>
+						</svg>
+					</Fragment>
+				)}
 			</a>
 			<div class="sl-hidden md:sl-flex">
 				<samita-theme-switch class="theme-switch" role="group" aria-label="Color theme">
@@ -341,7 +386,7 @@
 		<div class="chat-greeting-text">
 			<p>Hi there!</p>
 			<p>
-				Have a question about a Samita app, or need a hand setting one up? Drop us a message and
+				Have a question about {greetingSubject}, or need a hand setting it up? Drop us a message and
 				we'll help.
 			</p>
 			<p>P.S. We're all ears, and we're real!</p>

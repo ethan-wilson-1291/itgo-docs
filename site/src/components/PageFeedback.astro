@@ -1,0 +1,164 @@
+---
+interface Props {
+	variant: 'aside' | 'inline';
+}
+
+const { variant } = Astro.props;
+const questionId = `page-feedback-question-${variant}`;
+---
+
+<section
+	class:list={[
+		'page-feedback',
+		'print:hidden',
+		variant === 'aside' ? 'is-aside' : 'is-inline hide-on-wide',
+	]}
+	data-pagefind-ignore="all"
+	aria-label="Page feedback"
+>
+	<page-feedback class="page-feedback-vote">
+		<div class="page-feedback-ask" data-feedback-ask>
+			<p id={questionId}>Was this helpful?</p>
+			<div class="page-feedback-buttons" role="group" aria-labelledby={questionId}>
+				<button type="button" data-vote="yes" title="Yes, this page helped">
+					<svg
+						class="icon"
+						xmlns="http://www.w3.org/2000/svg"
+						width="1rem"
+						height="1rem"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path
+							d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"
+						></path>
+						<path d="M7 10v12"></path>
+					</svg>
+					<span class="page-feedback-label">Yes</span>
+				</button>
+				<button type="button" data-vote="no" title="No, this page didn't help">
+					<svg
+						class="icon"
+						xmlns="http://www.w3.org/2000/svg"
+						width="1rem"
+						height="1rem"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path
+							d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"
+						></path>
+						<path d="M17 14V2"></path>
+					</svg>
+					<span class="page-feedback-label">No</span>
+				</button>
+			</div>
+		</div>
+		<p class="page-feedback-thanks" data-feedback-thanks="yes" hidden>
+			<svg
+				class="icon"
+				xmlns="http://www.w3.org/2000/svg"
+				width="1rem"
+				height="1rem"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<path d="M20 6 9 17l-5-5"></path>
+			</svg
+			>Thanks for your feedback.
+		</p>
+		<p class="page-feedback-thanks" data-feedback-thanks="no" hidden>
+			<svg
+				class="icon"
+				xmlns="http://www.w3.org/2000/svg"
+				width="1rem"
+				height="1rem"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<path d="M20 6 9 17l-5-5"></path>
+			</svg
+			><span>
+				Thanks.
+				<button type="button" class="page-feedback-link" data-report-missing>
+					Tell us what was missing
+				</button>
+			</span>
+		</p>
+	</page-feedback>
+	<button type="button" class="page-feedback-report" data-report-issue>
+		<svg
+			class="icon"
+			xmlns="http://www.w3.org/2000/svg"
+			width="1rem"
+			height="1rem"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"
+		>
+			<path
+				d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+			></path>
+		</svg>
+		Report an issue
+	</button>
+</section>
+
+<script is:inline>
+	(() => {
+		if (window.__samitaPageFeedback) return;
+		window.__samitaPageFeedback = true;
+
+		const report = (subject) => {
+			window.location.href = 'mailto:support@samita.io?subject=' + encodeURIComponent(subject);
+		};
+
+		document.addEventListener('click', (event) => {
+			const target = event.target instanceof Element ? event.target : null;
+			if (!target) return;
+
+			const vote = target.closest('[data-vote]');
+			if (vote) {
+				const feedback = vote.closest('page-feedback');
+				const ask = feedback?.querySelector('[data-feedback-ask]');
+				const thanks = feedback?.querySelector(`[data-feedback-thanks="${vote.dataset.vote}"]`);
+				if (ask) ask.hidden = true;
+				if (thanks) thanks.hidden = false;
+				return;
+			}
+
+			if (target.closest('.page-feedback [data-report-issue]')) {
+				report('Report an issue: Bulk Price Editor docs');
+				return;
+			}
+
+			if (target.closest('[data-report-missing]')) {
+				report('What was missing: Bulk Price Editor docs');
+			}
+		});
+	})();
+</script>
