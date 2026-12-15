@@ -1,4 +1,4 @@
-// Per-app header strings cloned from the live ItGo docs.
+// Per-app header strings cloned from the live ItGo.
 export interface AppPageData {
 	/** Pagefind/search scope used by the live site's search box. */
 	scope: string;

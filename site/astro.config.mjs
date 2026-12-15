@@ -2,11 +2,11 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// Homepage-only clone of https://docs.itgo.io (English, no i18n).
+// Homepage-only clone of https://docs.itgo.app (English, no i18n).
 export default defineConfig({
 	integrations: [
 		starlight({
-			title: 'ItGo docs',
+			title: 'ItGo',
 			description:
 				'Step-by-step guides for installing, setting up and troubleshooting ItGo apps on Shopify.',
 			favicon: '/favicon.svg',

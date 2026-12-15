@@ -1,6 +1,6 @@
-# ItGo docs clone
+# ItGo clone
 
-A clone of [docs.itgo.io](https://docs.itgo.io), built with the workspace
+A clone of [docs.itgo.app](https://docs.itgo.app), built with the workspace
 `@astrojs/starlight` package.
 
 ## Scope
@@ -23,7 +23,7 @@ A clone of [docs.itgo.io](https://docs.itgo.io), built with the workspace
   Field guides, and Manage tasks pages' screenshots are included.
 - Crisp support chat is loaded globally with the `site: "Document page"` session property.
   “Chat with support” buttons and the chat greeting open Crisp; “Report an issue” and feedback
-  actions open Crisp with a prefilled message, falling back to `mailto:support@itgo.io`.
+  actions open Crisp with a prefilled message, falling back to `mailto:support@itgo.app`.
 - Links to documentation pages that are not part of this clone point at the original doc paths
   (e.g. `/bulk-price-editor-itgo/edit-with-a-spreadsheet/overview`), so they 404 locally.
 

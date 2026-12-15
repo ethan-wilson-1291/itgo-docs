@@ -1,5 +1,5 @@
 // Sidebar and app-switcher data cloned from the live ItGo Bulk Price Editor docs page.
-// Icons are the inline SVGs used by https://docs.itgo.io/bulk-price-editor-itgo.
+// Icons are the inline SVGs used by https://docs.itgo.app/bulk-price-editor-itgo.
 
 export interface NavLink {
 	label: string;

@@ -37,7 +37,7 @@ const { entry } = starlightRoute;
 
 const isAppHome = entry.id === 'bulk-price-editor-itgo';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const pageUrl = `https://docs.itgo.io${currentPath}`;
+const pageUrl = `https://docs.itgo.app${currentPath}`;
 const encodedPageUrl = encodeURIComponent(pageUrl);
 
 const markdownSources: Record<string, string> = {
@@ -117,7 +117,7 @@ const appPage =
 				data-markdown={appPage.markdown}
 				data-copy-text="Copy page"
 				data-copied-text="Copied"
-				data-report-scope={isPrivacyPolicy ? 'ItGo docs' : 'Bulk Price Editor docs'}
+				data-report-scope={isPrivacyPolicy ? 'ItGo' : 'Bulk Price Editor docs'}
 			>
 				<button type="button" class="page-actions-copy" data-copy>
 					<svg
@@ -429,7 +429,7 @@ const appPage =
 						window.$crisp.push(['do', 'chat:open']);
 						return;
 					}
-					window.location.href = 'mailto:support@itgo.io?subject=' + encodeURIComponent(subject);
+					window.location.href = 'mailto:support@itgo.app?subject=' + encodeURIComponent(subject);
 				});
 
 				document.addEventListener('click', (event) => {

@@ -7,7 +7,7 @@ interface Props {
 
 const { variant } = Astro.props;
 const { entry } = Astro.locals.starlightRoute;
-const reportScope = isPrivacyPolicyPage(entry.id) ? 'ItGo docs' : 'Bulk Price Editor docs';
+const reportScope = isPrivacyPolicyPage(entry.id) ? 'ItGo' : 'Bulk Price Editor docs';
 ---
 
 <section
@@ -53,7 +53,7 @@ const reportScope = isPrivacyPolicyPage(entry.id) ? 'ItGo docs' : 'Bulk Price Ed
 				window.$crisp.push(['do', 'chat:open']);
 				return;
 			}
-			window.location.href = 'mailto:support@itgo.io?subject=' + encodeURIComponent(subject);
+			window.location.href = 'mailto:support@itgo.app?subject=' + encodeURIComponent(subject);
 		};
 
 		document.addEventListener('click', (event) => {

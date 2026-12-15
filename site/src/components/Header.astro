@@ -1,5 +1,5 @@
 ---
-// Custom header cloned from docs.itgo.io.
+// Custom header cloned from docs.itgo.app.
 import { getAppPageData } from '../data/app-pages';
 
 const { starlightRoute } = Astro.locals;
@@ -19,7 +19,7 @@ const greetingSubject = appPage?.greetingSubject ?? 'an ItGo app';
 		<div class="itgo-header-title">
 			<a href="/" class="site-title sl-flex">
 				<img src="/_astro/itgo-mark.DGSP1YmB.svg" alt="ItGo" width="32" height="41" />
-				<span translate="no">ItGo docs</span>
+				<span translate="no">ItGo</span>
 			</a>
 		</div>
 		<div class="itgo-header-search print:hidden">
@@ -510,7 +510,7 @@ const greetingSubject = appPage?.greetingSubject ?? 'an ItGo app';
 					const query = this.input.value.trim();
 					this.close();
 					window.location.href =
-						'mailto:support@itgo.io' +
+						'mailto:support@itgo.app' +
 						(query ? `?subject=${encodeURIComponent(`Search: ${query}`)}` : '');
 				});
 				this.dialog.addEventListener('click', (event) => {
@@ -758,7 +758,7 @@ const greetingSubject = appPage?.greetingSubject ?? 'an ItGo app';
 				window.$crisp.push(['do', 'chat:open']);
 				return;
 			}
-			window.location.href = 'mailto:support@itgo.io';
+			window.location.href = 'mailto:support@itgo.app';
 		};
 		const read = (storage, key) => {
 			try {
