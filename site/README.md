@@ -9,8 +9,9 @@ A clone of [docs.samita.io](https://docs.samita.io), built with the workspace
   Getting started (`/bulk-price-editor-sami/getting-started/`), What's New
   (`/bulk-price-editor-sami/whats-new/`), Create a task
   (`/bulk-price-editor-sami/create-a-task/overview/`), Field guides
-  (`/bulk-price-editor-sami/field-guides/price-and-compare-at-price/`), and Manage tasks
-  (`/bulk-price-editor-sami/manage-tasks/tasks-list-and-statuses/`) sections. No translations (the
+  (`/bulk-price-editor-sami/field-guides/price-and-compare-at-price/`), Manage tasks
+  (`/bulk-price-editor-sami/manage-tasks/tasks-list-and-statuses/`), and FAQs
+  (`/bulk-price-editor-sami/faqs/task-completed-but-no-changes/`) sections. No translations (the
   live site's language selector is intentionally omitted).
 - Markup, custom CSS, Inter font files, app icons, and agent avatars mirror the live pages.
 - Pagefind search, light/system/dark theme switch, the chat greeting, the app directory, support
