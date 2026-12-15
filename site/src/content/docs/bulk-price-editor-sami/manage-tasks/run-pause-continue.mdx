@@ -1,0 +1,59 @@
+---
+title: 'Run, pause and continue a task'
+description: 'Start a manual task, pause a running task and continue a paused or partially complete task.'
+lastUpdated: 2026-09-17
+prev:
+  link: /bulk-price-editor-sami/manage-tasks/task-details
+  label: 'Task details and product changes'
+next:
+  link: /bulk-price-editor-sami/manage-tasks/revert-changes
+  label: 'Revert changes'
+head:
+  - tag: title
+    content: 'Run, pause and continue a task – SA Bulk Product Editor & Price'
+---
+
+These actions are in the **⋮** menu on the Tasks list and in the top-right buttons of the task details page.
+
+## Apply change now
+
+Available for tasks in **Manual start**, **Scheduled** and **Failed** status (one-time tasks only). A **Confirm change** dialog asks *Are you sure you want to apply this edit? This will commence the editing process.* Click **Run** and the task starts immediately, regardless of its schedule.
+
+Use this to start a manual task, to run a scheduled task early, or to retry a failed task after fixing the cause.
+
+## Pause change
+
+Available while a task is **Running**. A **Confirm pause edit** dialog appears. Products already updated stay updated; the status becomes **Paused**.
+
+## Continue change
+
+Available for **Paused** and **Partially complete** tasks. A **Confirm continue edit** dialog appears and the task resumes with the remaining products.
+
+For a task that stopped because of the plan's products-per-task limit, **Continue change** becomes available after you upgrade, and processes the products that were left out. If the task has already been reverted, continuing is not possible; create a new task instead.
+
+## Pause revert and Continue revert
+
+The same two actions exist for the revert phase: **Pause revert** while a revert is in progress, and **Continue revert** when the revert is paused or partially complete.
+
+## How long does a task take?
+
+<p>
+	<img
+		src="/_astro/task-details-running.BJ9JArfC_2ctt5V.webp"
+		alt="Task details page while the task is running, with Pause change in the header and a progress bar in the Task status card"
+		width="1601"
+		height="1094"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+<p>
+	<em>A running task</em>
+</p>
+
+The app sends your changes to Shopify in batches through Shopify's bulk operations. Shopify processes one bulk operation per store at a time, so a task with many products, or several tasks started together, takes longer. Most tasks finish within minutes; very large catalogs can take longer. Keep the task page open or come back later; the status refreshes automatically.
+
+:::caution
+Avoid editing the same products manually, or with another app, while a task is running or reverting. The task writes the values it calculated when it started, so later manual edits can be overwritten.
+:::
