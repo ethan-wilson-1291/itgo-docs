@@ -1,17 +1,17 @@
-# Samita docs clone
+# ItGo docs clone
 
-A clone of [docs.samita.io](https://docs.samita.io), built with the workspace
+A clone of [docs.itgo.io](https://docs.itgo.io), built with the workspace
 `@astrojs/starlight` package.
 
 ## Scope
 
-- English homepage, the Bulk Price Editor landing page (`/bulk-price-editor-sami/`), its Getting
-  started (`/bulk-price-editor-sami/getting-started/`), What's New
-  (`/bulk-price-editor-sami/whats-new/`), Create a task
-  (`/bulk-price-editor-sami/create-a-task/overview/`), Field guides
-  (`/bulk-price-editor-sami/field-guides/price-and-compare-at-price/`), Manage tasks
-  (`/bulk-price-editor-sami/manage-tasks/tasks-list-and-statuses/`), and FAQs
-  (`/bulk-price-editor-sami/faqs/task-completed-but-no-changes/`) sections, and the Privacy
+- English homepage, the Bulk Price Editor landing page (`/bulk-price-editor-itgo/`), its Getting
+  started (`/bulk-price-editor-itgo/getting-started/`), What's New
+  (`/bulk-price-editor-itgo/whats-new/`), Create a task
+  (`/bulk-price-editor-itgo/create-a-task/overview/`), Field guides
+  (`/bulk-price-editor-itgo/field-guides/price-and-compare-at-price/`), Manage tasks
+  (`/bulk-price-editor-itgo/manage-tasks/tasks-list-and-statuses/`), and FAQs
+  (`/bulk-price-editor-itgo/faqs/task-completed-but-no-changes/`) sections, and the Privacy
   Policy page (`/privacy-policy/`). No translations (the live site's language selector is
   intentionally omitted).
 - Markup, custom CSS, Inter font files, app icons, and agent avatars mirror the live pages.
@@ -23,9 +23,9 @@ A clone of [docs.samita.io](https://docs.samita.io), built with the workspace
   Field guides, and Manage tasks pages' screenshots are included.
 - Crisp support chat is loaded globally with the `site: "Document page"` session property.
   “Chat with support” buttons and the chat greeting open Crisp; “Report an issue” and feedback
-  actions open Crisp with a prefilled message, falling back to `mailto:support@samita.io`.
+  actions open Crisp with a prefilled message, falling back to `mailto:support@itgo.io`.
 - Links to documentation pages that are not part of this clone point at the original doc paths
-  (e.g. `/bulk-price-editor-sami/edit-with-a-spreadsheet/overview`), so they 404 locally.
+  (e.g. `/bulk-price-editor-itgo/edit-with-a-spreadsheet/overview`), so they 404 locally.
 
 ## Commands
 

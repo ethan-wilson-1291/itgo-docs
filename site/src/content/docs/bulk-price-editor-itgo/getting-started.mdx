@@ -1,0 +1,150 @@
+---
+title: 'Getting started'
+description: 'Install ItGo Bulk Price Editor and run your first bulk edit task.'
+lastUpdated: 2026-12-04
+prev:
+  link: /bulk-price-editor-itgo
+  label: Welcome to ItGo Bulk Price Editor
+next:
+  link: /bulk-price-editor-itgo/whats-new
+  label: "What's New"
+head:
+  - tag: title
+    content: 'Getting started – SA Bulk Product Editor & Price'
+---
+
+## Install the app
+
+<div class="gb-steps">
+
+1. ### Add the app from the Shopify App Store
+
+   Open [https://apps.shopify.com/bulk-price-editor-itgo](https://apps.shopify.com/bulk-price-editor-itgo) and click **Install**. Log in to your store if Shopify asks you to.
+
+2. ### Approve the permissions
+
+   The app asks for access to products, inventory and publications (sales channels). These are needed to read your catalog, write the changes you request and publish or unpublish products.
+
+3. ### Choose a plan
+
+   On first launch the app shows the **Choose your plan** page. Pick **Continue as Free** to start on the Free plan, or start a paid plan. Paid plans include a free trial. See [Plans and pricing](/bulk-price-editor-itgo/settings-and-plans/plans-and-pricing).
+
+4. ### Open the app
+
+   In your Shopify admin go to **Apps › Bulk Price Editor ItGo**. The app menu has eight entries: **Dashboard**, **New bulk edit**, **Spreadsheet edit**, **Tasks**, **Export products**, **Settings**, **Pricing** and **Contact us**.
+
+</div>
+
+:::note
+Before your first real run, check **Settings › Timezone**. Scheduled start and revert times use this timezone. By default it follows your Shopify store timezone. See [Set your timezone](/bulk-price-editor-itgo/settings-and-plans/timezone).
+:::
+
+## Run your first bulk edit
+
+The example below lowers the price of every product by 10% right now and puts the old price in **Compare at price** so the storefront shows a strike-through discount.
+
+<div class="gb-steps">
+
+1. ### Click New bulk edit
+
+   From the dashboard click **New bulk edit**, or use **New bulk edit** in the app menu. The **Choose a Field to Edit** page opens.
+
+2. ### Select the Price field
+
+   Open the **Variant fields** group (or **Most popular**) and click **Select** on **Price**.
+
+   <p>
+   	<img
+   		src="/_astro/choose-field-variant-fields.BUAe1_EH_Z1BUii7.webp"
+   		alt="Choose a Field to Edit page with the Variant fields group open"
+   		width="1601"
+   		height="1094"
+   		loading="lazy"
+   		decoding="async"
+   	/>
+   </p>
+
+   <p>
+   	<em>Choose a Field to Edit</em>
+   </p>
+
+3. ### Configure the edit
+
+   - **Task name**: type a name you will recognize later, for example `Summer Sale -10%`.
+   - **Edit method**: keep **Decrease by percentage** and enter `10` in **Value**.
+   - **Rounding**: keep **Round to nearest .01**.
+   - Under **Compare at price** choose **Set the compare-at price** and keep **Set the compare-at price to the current price**.
+
+   <p>
+   	<img
+   		src="/_astro/field-price.B3DKjF4H_28DXLS.webp"
+   		alt="Field to edit card for Price with Decrease by percentage, value, rounding and the compare-at price option"
+   		width="861"
+   		height="1206"
+   		loading="lazy"
+   		decoding="async"
+   	/>
+   </p>
+
+   <p>
+   	<em>Field to edit</em>
+   </p>
+
+4. ### Choose the products
+
+   Under **Apply to products** keep **All products**. The **Preview** on the right updates and shows the original and the new price for each variant.
+
+   <p>
+   	<img
+   		src="/_astro/preview-price.Dw76VnRB_Z1lmgYF.webp"
+   		alt="Preview table with Original price, Update price, Original compare at price and Update compare at price columns"
+   		width="1691"
+   		height="1456"
+   		loading="lazy"
+   		decoding="async"
+   	/>
+   </p>
+
+   <p>
+   	<em>Preview</em>
+   </p>
+
+5. ### Choose when to run
+
+   Under **Start time** keep **Now**. If you want the prices to go back automatically, tick **Schedule the revert** and pick the date and time.
+
+6. ### Save and confirm
+
+   Click **Save** in the top bar. Because the task starts now, a **Task confirmation** dialog summarises the change. Read it, then click **Save**. The task starts and the app opens the task details page.
+
+   <p>
+   	<img
+   		src="/_astro/task-confirmation.BJqQ30Wo_Z1nlCF3.webp"
+   		alt="Task confirmation dialog summarising the edit, the products it applies to and important notes"
+   		width="1272"
+   		height="894"
+   		loading="lazy"
+   		decoding="async"
+   	/>
+   </p>
+
+   <p>
+   	<em>Task confirmation</em>
+   </p>
+
+</div>
+
+## What happens next
+
+- The task details page refreshes while the task runs and shows **Products changed** as a progress bar.
+- When the status becomes **Completed**, the **Product changes** table lists every product with its original and updated values.
+- The change appears in your Shopify admin right away. Your storefront may take a few minutes to show it because of caching.
+- You can undo the whole task with **Revert now**. See [Revert changes](/bulk-price-editor-itgo/manage-tasks/revert-changes).
+
+:::caution
+Not sure about a setting? Start the task with **Manual** instead of **Now**. The task is saved without running, you can edit it as often as you like, and you start it later with **Apply change now**. See [Edit a scheduled or manual task](/bulk-price-editor-itgo/manage-tasks/edit-a-task).
+:::
+
+## Try it on a demo product first
+
+The task form shows a banner **Try a demo run first**. Click **Create product** and the app creates a demo product in your store and switches the task to **Specific products** with only that product selected. Run the task on the demo product, check the result, then change the selection to your real products.

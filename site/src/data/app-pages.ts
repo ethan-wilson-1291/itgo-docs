@@ -1,4 +1,4 @@
-// Per-app header strings cloned from the live Samita docs.
+// Per-app header strings cloned from the live ItGo docs.
 export interface AppPageData {
 	/** Pagefind/search scope used by the live site's search box. */
 	scope: string;
@@ -8,7 +8,7 @@ export interface AppPageData {
 	greetingSubject: string;
 }
 
-export const BULK_PRICE_EDITOR_APP = 'bulk-price-editor-sami';
+export const BULK_PRICE_EDITOR_APP = 'bulk-price-editor-itgo';
 export const PRIVACY_POLICY_PAGE = 'privacy-policy';
 
 export function isBulkPriceEditorPage(entryId: string) {
@@ -19,7 +19,7 @@ export function isPrivacyPolicyPage(entryId: string) {
 	return entryId === PRIVACY_POLICY_PAGE;
 }
 
-export function isSamitaDocPage(entryId: string) {
+export function isItGoDocPage(entryId: string) {
 	return isBulkPriceEditorPage(entryId) || isPrivacyPolicyPage(entryId);
 }
 
@@ -28,12 +28,12 @@ export function getAppPageData(entryId: string) {
 }
 
 export const appPages: Record<string, AppPageData | undefined> = {
-	'bulk-price-editor-sami': {
-		scope: 'bulk-price-editor-sami',
+	'bulk-price-editor-itgo': {
+		scope: 'bulk-price-editor-itgo',
 		searchPlaceholder: 'Search Bulk Price Editor',
 		searchHint: 'Search guides in Bulk Price Editor.',
 		installHref:
-			'https://apps.shopify.com/bulk-price-editor-sami?utm_source=samita-docs&utm_medium=header&utm_campaign=bulk-price-editor-sami',
+			'https://apps.shopify.com/bulk-price-editor-itgo?utm_source=itgo-docs&utm_medium=header&utm_campaign=bulk-price-editor-itgo',
 		greetingSubject: 'Bulk Price Editor',
 	},
 };

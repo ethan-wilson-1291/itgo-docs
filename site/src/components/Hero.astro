@@ -1,12 +1,12 @@
 ---
-// Custom splash hero cloned from docs.samita.io.
+// Custom splash hero cloned from docs.itgo.io.
 ---
 
 <section class="home-hero not-content">
 	<div class="home-wrap home-hero-inner">
-		<h1 id="_top">Guides for every Samita app</h1>
+		<h1 id="_top">Guides for every ItGo app</h1>
 		<p class="home-hero-lead">
-			Install, set up and fix Samita apps on your Shopify store, step by step.
+			Install, set up and fix ItGo apps on your Shopify store, step by step.
 		</p>
 		<button type="button" class="home-search" data-home-search>
 			<svg
@@ -35,7 +35,7 @@
 	(() => {
 		document.querySelectorAll('[data-home-search]').forEach((button) => {
 			button.addEventListener('click', () => {
-				document.dispatchEvent(new CustomEvent('samita:search', { detail: { anchor: button } }));
+				document.dispatchEvent(new CustomEvent('itgo:search', { detail: { anchor: button } }));
 			});
 		});
 		const kbd = document.querySelector('[data-home-kbd]');

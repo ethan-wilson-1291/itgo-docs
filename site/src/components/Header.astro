@@ -1,30 +1,30 @@
 ---
-// Custom header cloned from docs.samita.io.
+// Custom header cloned from docs.itgo.io.
 import { getAppPageData } from '../data/app-pages';
 
 const { starlightRoute } = Astro.locals;
 const appPage = getAppPageData(starlightRoute.entry.id);
 
 const searchPlaceholder = appPage?.searchPlaceholder ?? 'Search the docs';
-const searchHint = appPage?.searchHint ?? 'Search guides across every Samita app.';
+const searchHint = appPage?.searchHint ?? 'Search guides across every ItGo app.';
 const ctaHref =
 	appPage?.installHref ??
-	'https://apps.shopify.com/partners/sami219?utm_source=samita-docs&utm_medium=header';
-const ctaLabel = appPage ? 'Install for free' : 'Get SAMITA';
-const greetingSubject = appPage?.greetingSubject ?? 'a Samita app';
+	'https://apps.shopify.com/partners/itgo219?utm_source=itgo-docs&utm_medium=header';
+const ctaLabel = appPage ? 'Install for free' : 'Get ItGo';
+const greetingSubject = appPage?.greetingSubject ?? 'an ItGo app';
 ---
 
-<div class="samita-header">
-	<div class="samita-header-main">
-		<div class="samita-header-title">
+<div class="itgo-header">
+	<div class="itgo-header-main">
+		<div class="itgo-header-title">
 			<a href="/" class="site-title sl-flex">
-				<img src="/_astro/samita-mark.DGSP1YmB.svg" alt="Samita" width="32" height="41" />
-				<span translate="no">Samita docs</span>
+				<img src="/_astro/itgo-mark.DGSP1YmB.svg" alt="ItGo" width="32" height="41" />
+				<span translate="no">ItGo docs</span>
 			</a>
 		</div>
-		<div class="samita-header-search print:hidden">
-			<samita-search
-				class="samita-search"
+		<div class="itgo-header-search print:hidden">
+			<itgo-search
+				class="itgo-search"
 				data-scope={appPage?.scope}
 				data-placeholder={searchPlaceholder}
 				data-placeholder-all="Search the docs"
@@ -221,13 +221,13 @@ const greetingSubject = appPage?.greetingSubject ?? 'a Samita app';
 						<path d="m9 10-5 5 5 5"></path>
 					</svg>
 				</template>
-			</samita-search>
+			</itgo-search>
 		</div>
-		<div class="samita-header-actions print:hidden">
+		<div class="itgo-header-actions print:hidden">
 			<a
 				class:list={[
-					'samita-header-cta',
-					appPage && 'samita-header-install',
+					'itgo-header-cta',
+					appPage && 'itgo-header-install',
 					'sl-hidden md:sl-flex',
 				]}
 				href={ctaHref}
@@ -281,7 +281,7 @@ const greetingSubject = appPage?.greetingSubject ?? 'a Samita app';
 				)}
 			</a>
 			<div class="sl-hidden md:sl-flex">
-				<samita-theme-switch class="theme-switch" role="group" aria-label="Color theme">
+				<itgo-theme-switch class="theme-switch" role="group" aria-label="Color theme">
 					<button type="button" data-theme-value="light" aria-pressed="false" title="Light">
 						<svg
 							class="icon"
@@ -348,7 +348,7 @@ const greetingSubject = appPage?.greetingSubject ?? 'a Samita app';
 						</svg>
 						<span class="sr-only">Dark</span>
 					</button>
-				</samita-theme-switch>
+				</itgo-theme-switch>
 			</div>
 		</div>
 	</div>
@@ -372,7 +372,7 @@ const greetingSubject = appPage?.greetingSubject ?? 'a Samita app';
 			<path d="m6 6 12 12"></path>
 		</svg>
 	</button>
-	<aside class="chat-greeting-card" aria-label="Message from Samita support">
+	<aside class="chat-greeting-card" aria-label="Message from ItGo support">
 		<img
 			src="/_astro/agent-1.BDmNbglU_Z28UTF5.webp"
 			srcset="/_astro/agent-1.BDmNbglU_Z28UTF5.webp 1x, /_astro/agent-1.BDmNbglU_1HC2X6.webp 2x"
@@ -432,7 +432,7 @@ const greetingSubject = appPage?.greetingSubject ?? 'a Samita app';
 		const systemTheme = () =>
 			matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 		const updateButtons = (theme) => {
-			document.querySelectorAll('samita-theme-switch button').forEach((button) => {
+			document.querySelectorAll('itgo-theme-switch button').forEach((button) => {
 				button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));
 			});
 		};
@@ -447,7 +447,7 @@ const greetingSubject = appPage?.greetingSubject ?? 'a Samita app';
 		matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
 			if (normalize(readTheme()) === 'auto') applyTheme('auto');
 		});
-		class SamitaThemeSwitch extends HTMLElement {
+		class ItGoThemeSwitch extends HTMLElement {
 			connectedCallback() {
 				this.addEventListener('click', (event) => {
 					const button = event.target.closest('button[data-theme-value]');
@@ -455,8 +455,8 @@ const greetingSubject = appPage?.greetingSubject ?? 'a Samita app';
 				});
 			}
 		}
-		if (!customElements.get('samita-theme-switch')) {
-			customElements.define('samita-theme-switch', SamitaThemeSwitch);
+		if (!customElements.get('itgo-theme-switch')) {
+			customElements.define('itgo-theme-switch', ItGoThemeSwitch);
 		}
 	})();
 </script>
@@ -482,7 +482,7 @@ const greetingSubject = appPage?.greetingSubject ?? 'a Samita app';
 			}
 		};
 
-		class SamitaSearch extends HTMLElement {
+		class ItGoSearch extends HTMLElement {
 			connectedCallback() {
 				this.trigger = this.querySelector('[data-search-open]');
 				this.dialog = this.querySelector('dialog');
@@ -510,7 +510,7 @@ const greetingSubject = appPage?.greetingSubject ?? 'a Samita app';
 					const query = this.input.value.trim();
 					this.close();
 					window.location.href =
-						'mailto:support@samita.io' +
+						'mailto:support@itgo.io' +
 						(query ? `?subject=${encodeURIComponent(`Search: ${query}`)}` : '');
 				});
 				this.dialog.addEventListener('click', (event) => {
@@ -537,7 +537,7 @@ const greetingSubject = appPage?.greetingSubject ?? 'a Samita app';
 				window.addEventListener('resize', () => {
 					if (this.dialog.open) this.place();
 				});
-				document.addEventListener('samita:search', (event) => {
+				document.addEventListener('itgo:search', (event) => {
 					this.open(event.detail?.query, event.detail?.anchor);
 				});
 				document.body.append(this.dialog);
@@ -743,22 +743,22 @@ const greetingSubject = appPage?.greetingSubject ?? 'a Samita app';
 			}
 		}
 
-		if (!customElements.get('samita-search')) {
-			customElements.define('samita-search', SamitaSearch);
+		if (!customElements.get('itgo-search')) {
+			customElements.define('itgo-search', ItGoSearch);
 		}
 	})();
 </script>
 
 <script is:inline>
 	(() => {
-		const SESSION_KEY = 'samita-greeting-shown';
-		const DISMISS_KEY = 'samita-greeting-dismissed';
+		const SESSION_KEY = 'itgo-greeting-shown';
+		const DISMISS_KEY = 'itgo-greeting-dismissed';
 		const openSupport = () => {
 			if (window.$crisp && typeof window.$crisp.push === 'function') {
 				window.$crisp.push(['do', 'chat:open']);
 				return;
 			}
-			window.location.href = 'mailto:support@samita.io';
+			window.location.href = 'mailto:support@itgo.io';
 		};
 		const read = (storage, key) => {
 			try {

@@ -1,0 +1,72 @@
+---
+title: 'How a task works'
+description: 'What a bulk edit task is made of and how the task form is organised.'
+lastUpdated: 2026-11-24
+prev:
+  link: /bulk-price-editor-itgo/whats-new
+  label: "What's New"
+next:
+  link: /bulk-price-editor-itgo/create-a-task/choose-a-field
+  label: 'Choose a field to edit'
+head:
+  - tag: title
+    content: 'How a task works – SA Bulk Product Editor & Price'
+---
+
+A **task** is one bulk edit. It has four parts:
+
+| Part | Where you set it | What it controls |
+| --- | --- | --- |
+| **Field to edit** | Chosen on the **Choose a Field to Edit** page, then configured in the **Field to edit** card | Which product or variant field changes, and how (for example *Decrease by percentage 20%*). |
+| **Apply to products** | The **Apply to products** card, plus **Exclude products** and **Apply to variants** | Which products, and optionally which variants, receive the change. |
+| **Start time** and **Revert time** | The schedule card | When the change runs, whether it repeats, and whether it is undone automatically. |
+| **Preview** | The right-hand column | A live look at the current value and the new value for each matching product. |
+
+<p>
+	<img
+		src="/_astro/task-create-overview.DckSgh-C_148eC0.webp"
+		alt="The Create task page: Task name and Field to edit on the left, the demo banner and Preview on the right"
+		width="1601"
+		height="1094"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+<p>
+	<em>The Create task page</em>
+</p>
+
+## The flow
+
+<div class="gb-steps">
+
+1. ### Choose a field
+
+   Click **New bulk edit** and pick a field. Every task edits exactly one field. See [Choose a field to edit](/bulk-price-editor-itgo/create-a-task/choose-a-field).
+
+2. ### Configure the edit
+
+   Name the task, choose an **Edit method** and enter the value. Some fields have extra options such as rounding or a linked compare-at price. See [Configure the edit](/bulk-price-editor-itgo/create-a-task/configure-the-edit).
+
+3. ### Select products
+
+   Choose **All products**, **Collections**, **Specific products** or **Match conditions**. For variant fields you can also filter variants. See [Select products and variants](/bulk-price-editor-itgo/create-a-task/select-products).
+
+4. ### Check the preview
+
+   Confirm that the **Preview** shows the products you expect with the right new values. See [Preview the changes](/bulk-price-editor-itgo/create-a-task/preview).
+
+5. ### Schedule and save
+
+   Decide when the task starts, whether it reverts, and click **Save**. See [Schedule, revert and save](/bulk-price-editor-itgo/create-a-task/schedule-and-save).
+
+</div>
+
+## Good to know
+
+* **Task name** can be up to 100 characters. It is shown in the task list and in notification emails. You can rename a task later.
+* Everything you enter is applied only when you click **Save**. Leaving the page discards unsaved changes.
+* After a task has run you cannot change its rules. Use **Duplicate** to create an editable copy. Tasks that are saved with **Manual** start or that are **Scheduled** can still be edited. See [Edit a scheduled or manual task](/bulk-price-editor-itgo/manage-tasks/edit-a-task).
+* The number of products a single task can update depends on your plan. See [Plans and pricing](/bulk-price-editor-itgo/settings-and-plans/plans-and-pricing).
+* To change several fields in one task with values from a CSV or Excel file, use **Edit with a spreadsheet** instead. See [Edit with a spreadsheet](/bulk-price-editor-itgo/edit-with-a-spreadsheet/overview).

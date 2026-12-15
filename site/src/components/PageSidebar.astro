@@ -1,12 +1,12 @@
 ---
 import MobileTableOfContents from '@astrojs/starlight/components/MobileTableOfContents.astro';
 import TableOfContents from '@astrojs/starlight/components/TableOfContents.astro';
-import { isSamitaDocPage } from '../data/app-pages';
+import { isItGoDocPage } from '../data/app-pages';
 import PageFeedback from './PageFeedback.astro';
 
 const { starlightRoute } = Astro.locals;
 const { toc, entry } = starlightRoute;
-const isDocPage = isSamitaDocPage(entry.id);
+const isDocPage = isItGoDocPage(entry.id);
 ---
 
 {toc && (

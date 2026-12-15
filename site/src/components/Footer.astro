@@ -2,11 +2,11 @@
 import EditLink from '@astrojs/starlight/components/EditLink.astro';
 import LastUpdated from '@astrojs/starlight/components/LastUpdated.astro';
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
-import { isSamitaDocPage } from '../data/app-pages';
+import { isItGoDocPage } from '../data/app-pages';
 import PageFeedback from './PageFeedback.astro';
 
 const { entry } = Astro.locals.starlightRoute;
-const isDocPage = isSamitaDocPage(entry.id);
+const isDocPage = isItGoDocPage(entry.id);
 ---
 
 {isDocPage && <PageFeedback variant="inline" />}

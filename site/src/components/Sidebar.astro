@@ -27,7 +27,7 @@ const appSwitcherExtra = activeAppSwitcher.items.filter(
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isCurrent = (href: string) => href.replace(/\/+$/, '') === currentPath;
 const isAppCurrent = (href: string) =>
-	href === '/bulk-price-editor-sami'
+	href === '/bulk-price-editor-itgo'
 		? isCurrent(href) || currentPath.startsWith(`${href}/`)
 		: isCurrent(href);
 ---
@@ -131,7 +131,7 @@ const isAppCurrent = (href: string) =>
 		<div class="md:sl-hidden">
 			<div class="mobile-preferences sl-flex">
 				<div class="social-icons"></div>
-				<samita-theme-switch class="theme-switch" role="group" aria-label="Color theme">
+				<itgo-theme-switch class="theme-switch" role="group" aria-label="Color theme">
 					<button type="button" data-theme-value="light" aria-pressed="false" title="Light">
 						<svg
 							class="icon"
@@ -198,7 +198,7 @@ const isAppCurrent = (href: string) =>
 						</svg>
 						<span class="sr-only">Dark</span>
 					</button>
-				</samita-theme-switch>
+				</itgo-theme-switch>
 			</div>
 		</div>
 	</Fragment>
@@ -236,7 +236,7 @@ const isAppCurrent = (href: string) =>
 		}
 
 		const storageKey = () =>
-			`samita-nav-collapsed:${document.querySelector('.app-switcher')?.getAttribute('data-app') ?? ''}`;
+			`itgo-nav-collapsed:${document.querySelector('.app-switcher')?.getAttribute('data-app') ?? ''}`;
 		const readCollapsed = () => {
 			try {
 				return JSON.parse(localStorage.getItem(storageKey()) ?? '[]');

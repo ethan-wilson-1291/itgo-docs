@@ -1,0 +1,94 @@
+---
+title: 'Revert changes'
+description: 'Undo a completed task immediately or on a schedule, and understand what revert restores.'
+lastUpdated: 2026-11-24
+prev:
+  link: /bulk-price-editor-itgo/manage-tasks/run-pause-continue
+  label: 'Run, pause and continue a task'
+next:
+  link: /bulk-price-editor-itgo/manage-tasks/reschedule
+  label: 'Reschedule or cancel a schedule'
+head:
+  - tag: title
+    content: 'Revert changes – SA Bulk Product Editor & Price'
+---
+
+Every task stores the original value of each field it changes. Reverting writes those original values back.
+
+## Revert now
+
+On the task details page click **Revert now** (in the Tasks list the action is called **Revert**). It is available when the task is **Completed** or **Partially complete** and has not been reverted yet.
+
+<p>
+	<img
+		src="/_astro/revert-confirm.C-Jf3iZC_iBTvy.webp"
+		alt="Confirm revert dialog: Are you sure you want to revert this edit? All modified fields will be restored to their previous values."
+		width="1272"
+		height="388"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+<p>
+	<em>Confirm revert</em>
+</p>
+
+Confirm with **Revert**. The **Revert status** card shows **Revert in progress**, then **Completed** with **Products reverted**.
+
+<p>
+	<img
+		src="/_astro/revert-status-completed.Bynz5Noh_Z1t7c4s.webp"
+		alt="Revert status card showing Completed, Reverted on date and Products reverted 6/6"
+		width="665"
+		height="326"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+<p>
+	<em>Revert completed</em>
+</p>
+
+## Scheduled revert
+
+When you create a task, tick **Schedule the revert** and pick a date and time at least 5 minutes after the start. See [Schedule, revert and save](/bulk-price-editor-itgo/create-a-task/schedule-and-save).
+
+After the task is saved you can still change your mind:
+
+* **Reschedule revert** opens a dialog with a new **Date** and **Time**.
+* **Cancel revert schedule** removes the scheduled revert. You can add one again later with **Schedule** in the **Revert status** card.
+
+<p>
+	<img
+		src="/_astro/reschedule-modal.CjBvmdTT_Z1NbHkh.webp"
+		alt="Reschedule revert dialog with Date, Time and a calendar"
+		width="1272"
+		height="420"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+<p>
+	<em>Reschedule revert</em>
+</p>
+
+## What revert does
+
+* It restores the value each product or variant had **when the task ran**, for every field the task changed (for example price and compare-at price together).
+* It writes those values even if someone changed the product manually after the task. Manual edits made in between are overwritten. See the FAQ [Why do my manual edits keep reverting?](/bulk-price-editor-itgo/faqs/manual-edits-keep-reverting).
+* Products that were deleted in Shopify after the task cannot be reverted. The revert finishes as **Revert partially completed** and the error banner lists the products. See [Task errors and warnings](/bulk-price-editor-itgo/manage-tasks/errors).
+* Tags: tags the task added are removed and tags it removed are added back. Collections and sales channels are restored in the same way.
+* Metafields that did not exist before the task are removed again.
+* Spreadsheet tasks restore only the fields they sent to each product or variant. See [Spreadsheet task results](/bulk-price-editor-itgo/edit-with-a-spreadsheet/results#revert).
+
+## What cannot be reverted
+
+* **Delete product**, **Delete variants by option value** and **Remove product options** delete data permanently. These tasks have no revert.
+* A task that has already been reverted cannot be reverted again. Duplicate it to run the change once more.
+
+:::note
+If the task did not run the way you expected, contact support **before** reverting. Reverting writes the stored originals, so we can check what happened while the data is still in place.
+:::

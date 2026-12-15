@@ -7,7 +7,7 @@ interface Props {
 
 const { variant } = Astro.props;
 const { entry } = Astro.locals.starlightRoute;
-const reportScope = isPrivacyPolicyPage(entry.id) ? 'Samita docs' : 'Bulk Price Editor docs';
+const reportScope = isPrivacyPolicyPage(entry.id) ? 'ItGo docs' : 'Bulk Price Editor docs';
 ---
 
 <section
@@ -44,8 +44,8 @@ const reportScope = isPrivacyPolicyPage(entry.id) ? 'Samita docs' : 'Bulk Price 
 
 <script is:inline>
 	(() => {
-		if (window.__samitaPageFeedback) return;
-		window.__samitaPageFeedback = true;
+		if (window.__itgoPageFeedback) return;
+		window.__itgoPageFeedback = true;
 
 		const report = (subject) => {
 			if (window.$crisp && typeof window.$crisp.push === 'function') {
@@ -53,7 +53,7 @@ const reportScope = isPrivacyPolicyPage(entry.id) ? 'Samita docs' : 'Bulk Price 
 				window.$crisp.push(['do', 'chat:open']);
 				return;
 			}
-			window.location.href = 'mailto:support@samita.io?subject=' + encodeURIComponent(subject);
+			window.location.href = 'mailto:support@itgo.io?subject=' + encodeURIComponent(subject);
 		};
 
 		document.addEventListener('click', (event) => {
