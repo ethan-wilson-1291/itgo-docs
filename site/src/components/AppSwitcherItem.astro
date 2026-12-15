@@ -1,0 +1,49 @@
+---
+import type { AppSwitcherItem as AppSwitcherItemData } from '../data/bulk-price-editor-nav';
+
+interface Props {
+	item: AppSwitcherItemData;
+	current?: boolean;
+}
+
+const { item, current = false } = Astro.props;
+---
+
+<a
+	role="listitem"
+	href={item.href}
+	class="app-switcher-item"
+	title={item.title}
+	aria-current={current ? 'page' : undefined}
+>
+	<span
+		class:list={[
+			'app-switcher-icon',
+			!item.color && item.icon && 'is-neutral',
+			!item.color && !item.icon && 'is-brand',
+		]}
+		style={item.color ? `--app: ${item.color}` : undefined}
+	>
+		{item.icon ? (
+			<Fragment set:html={item.icon} />
+		) : item.img ? (
+			<Fragment set:html={item.img} />
+		) : null}
+	</span>
+	<span class="app-switcher-name">{item.name}</span>
+	{current && <svg
+		class="icon app-switcher-check"
+		xmlns="http://www.w3.org/2000/svg"
+		width="1rem"
+		height="1rem"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
+		<path d="M20 6 9 17l-5-5"></path>
+	</svg>}
+</a>

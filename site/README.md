@@ -5,14 +5,15 @@ A clone of [docs.samita.io](https://docs.samita.io), built with the workspace
 
 ## Scope
 
-- English homepage, the Bulk Price Editor landing page (`/bulk-price-editor-sami/`), and its
-  Getting started (`/bulk-price-editor-sami/getting-started/`), What's New
+- English homepage, the Bulk Price Editor landing page (`/bulk-price-editor-sami/`), its Getting
+  started (`/bulk-price-editor-sami/getting-started/`), What's New
   (`/bulk-price-editor-sami/whats-new/`), Create a task
   (`/bulk-price-editor-sami/create-a-task/overview/`), Field guides
   (`/bulk-price-editor-sami/field-guides/price-and-compare-at-price/`), Manage tasks
   (`/bulk-price-editor-sami/manage-tasks/tasks-list-and-statuses/`), and FAQs
-  (`/bulk-price-editor-sami/faqs/task-completed-but-no-changes/`) sections. No translations (the
-  live site's language selector is intentionally omitted).
+  (`/bulk-price-editor-sami/faqs/task-completed-but-no-changes/`) sections, and the Privacy
+  Policy page (`/privacy-policy/`). No translations (the live site's language selector is
+  intentionally omitted).
 - Markup, custom CSS, Inter font files, app icons, and agent avatars mirror the live pages.
 - Pagefind search, light/system/dark theme switch, the chat greeting, the app directory, support
   section, and site footer are functional.

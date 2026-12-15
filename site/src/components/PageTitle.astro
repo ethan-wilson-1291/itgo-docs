@@ -28,8 +28,9 @@ import multipleTasksSameTimeSource from '../content/docs/bulk-price-editor-sami/
 import onlySomeProductsUpdatedSource from '../content/docs/bulk-price-editor-sami/faqs/only-some-products-updated.mdx?raw';
 import taskCompletedButNoChangesSource from '../content/docs/bulk-price-editor-sami/faqs/task-completed-but-no-changes.mdx?raw';
 import taskStuckPendingOrScheduledSource from '../content/docs/bulk-price-editor-sami/faqs/task-stuck-pending-or-scheduled.mdx?raw';
-import { isBulkPriceEditorPage } from '../data/app-pages';
-import { sidebarNav } from '../data/bulk-price-editor-nav';
+import privacyPolicySource from '../content/docs/privacy-policy.mdx?raw';
+import { isBulkPriceEditorPage, isPrivacyPolicyPage } from '../data/app-pages';
+import { privacyPolicyNav, sidebarNav } from '../data/bulk-price-editor-nav';
 
 const { starlightRoute } = Astro.locals;
 const { entry } = starlightRoute;
@@ -69,22 +70,29 @@ const markdownSources: Record<string, string> = {
 	'bulk-price-editor-sami/faqs/how-long-does-a-task-take': howLongDoesATaskTakeSource,
 	'bulk-price-editor-sami/faqs/task-stuck-pending-or-scheduled': taskStuckPendingOrScheduledSource,
 	'bulk-price-editor-sami/faqs/only-some-products-updated': onlySomeProductsUpdatedSource,
+	'privacy-policy': privacyPolicySource,
 };
 
 const navItem = [
 	...sidebarNav.top,
 	...sidebarNav.sections.flatMap((section) => section.items),
+	privacyPolicyNav,
 ].find((item) => item.href.replace(/\/+$/, '') === currentPath);
 const pageIcon = navItem?.icon
 	.replace('class="icon nav-icon"', 'class="icon page-title-icon"')
 	.replace('stroke-width="1.75"', 'stroke-width="1.6"');
 
 const markdownSource = markdownSources[entry.id];
+const isBulkPriceEditor = isBulkPriceEditorPage(entry.id);
+const isPrivacyPolicy = isPrivacyPolicyPage(entry.id);
 
 const appPage =
-	isBulkPriceEditorPage(entry.id) && markdownSource
+	(isBulkPriceEditor || isPrivacyPolicy) && markdownSource
 		? {
-				breadcrumb: 'Sami Bulk Price Editor',
+				breadcrumbHref: isPrivacyPolicy ? privacyPolicyNav.href : '/bulk-price-editor-sami',
+				breadcrumb: isPrivacyPolicy ? privacyPolicyNav.label : 'Sami Bulk Price Editor',
+				crumbs: isPrivacyPolicy ? 'Privacy Policy' : 'Bulk Price Editor',
+				appFilter: isBulkPriceEditor ? 'bulk-price-editor-sami' : undefined,
 				title: isAppHome ? 'Welcome to Sami Bulk Price Editor' : entry.data.title,
 				listingName: isAppHome ? 'SA Bulk Product Editor & Price' : undefined,
 				listingHref: isAppHome
@@ -102,13 +110,14 @@ const appPage =
 	<div class="page-head">
 		<div class="page-head-row" data-pagefind-ignore="all">
 			<nav class="page-crumbs" aria-label="Breadcrumb">
-				<a href="/bulk-price-editor-sami">{appPage.breadcrumb}</a>
+				<a href={appPage.breadcrumbHref}>{appPage.breadcrumb}</a>
 			</nav>
 			<page-actions
 				class="page-actions"
 				data-markdown={appPage.markdown}
 				data-copy-text="Copy page"
 				data-copied-text="Copied"
+				data-report-scope={isPrivacyPolicy ? 'Samita docs' : 'Bulk Price Editor docs'}
 			>
 				<button type="button" class="page-actions-copy" data-copy>
 					<svg
@@ -310,8 +319,8 @@ const appPage =
 		<h1
 			id="_top"
 			class="has-icon"
-			data-pagefind-meta="crumbs:Bulk Price Editor"
-			data-pagefind-filter="app:bulk-price-editor-sami"
+			data-pagefind-meta={`crumbs:${appPage.crumbs}`}
+			data-pagefind-filter={appPage.appFilter ? `app:${appPage.appFilter}` : undefined}
 		>
 			{pageIcon && <Fragment set:html={pageIcon} />}
 			<span>{appPage.title}</span>
@@ -413,9 +422,9 @@ const appPage =
 
 				this.querySelector('[data-report-issue]')?.addEventListener('click', () => {
 					if (details) details.open = false;
+					const scope = this.dataset.reportScope ?? 'Bulk Price Editor docs';
 					window.location.href =
-						'mailto:support@samita.io?subject=' +
-						encodeURIComponent('Report an issue: Bulk Price Editor docs');
+						'mailto:support@samita.io?subject=' + encodeURIComponent(`Report an issue: ${scope}`);
 				});
 
 				document.addEventListener('click', (event) => {

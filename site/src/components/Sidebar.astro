@@ -2,13 +2,28 @@
 import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
 import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
 import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
-import { isBulkPriceEditorPage } from '../data/app-pages';
-import { appSwitcher, sidebarNav } from '../data/bulk-price-editor-nav';
+import { isBulkPriceEditorPage, isPrivacyPolicyPage } from '../data/app-pages';
+import {
+	appSwitcher,
+	privacyPolicyAppSwitcher,
+	privacyPolicyNav,
+	sidebarNav,
+} from '../data/bulk-price-editor-nav';
+import AppSwitcherItem from './AppSwitcherItem.astro';
 
 const { starlightRoute } = Astro.locals;
 const { entry, sidebar } = starlightRoute;
 
 const isAppPage = isBulkPriceEditorPage(entry.id);
+const isPrivacyPolicy = isPrivacyPolicyPage(entry.id);
+const isDocPage = isAppPage || isPrivacyPolicy;
+const activeAppSwitcher = isPrivacyPolicy ? privacyPolicyAppSwitcher : appSwitcher;
+const appSwitcherItems = activeAppSwitcher.items.filter(
+	(item) => item.href !== '/privacy-policy' && item.href !== '/',
+);
+const appSwitcherExtra = activeAppSwitcher.items.filter(
+	(item) => item.href === '/privacy-policy' || item.href === '/',
+);
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isCurrent = (href: string) => href.replace(/\/+$/, '') === currentPath;
 const isAppCurrent = (href: string) =>
@@ -17,16 +32,16 @@ const isAppCurrent = (href: string) =>
 		: isCurrent(href);
 ---
 
-{isAppPage ? (
+{isDocPage ? (
 	<Fragment>
-		<details class="app-switcher" data-app={appSwitcher.appId}>
-			<summary class="app-switcher-button" title={appSwitcher.title}>
+		<details class="app-switcher" data-app={activeAppSwitcher.appId}>
+			<summary class="app-switcher-button" title={activeAppSwitcher.title}>
 				<span
 					class="app-switcher-icon"
-					style={`--app: ${appSwitcher.color}`}
-					set:html={appSwitcher.icon}
+					style={activeAppSwitcher.color ? `--app: ${activeAppSwitcher.color}` : undefined}
+					set:html={activeAppSwitcher.icon}
 				/>
-				<span class="app-switcher-label">{appSwitcher.label}</span>
+				<span class="app-switcher-label">{activeAppSwitcher.label}</span>
 				<svg
 					class="icon app-switcher-chevron"
 					xmlns="http://www.w3.org/2000/svg"
@@ -45,88 +60,73 @@ const isAppCurrent = (href: string) =>
 				</svg>
 			</summary>
 			<div class="app-switcher-menu" role="list">
-				{appSwitcher.items.map((item) => <a
-					role="listitem"
-					href={item.href}
-					class="app-switcher-item"
-					title={item.title}
-					aria-current={isAppCurrent(item.href) ? 'page' : undefined}
-				>
-					<span
-						class:list={[
-							'app-switcher-icon',
-							!item.color && item.icon && 'is-neutral',
-							!item.color && !item.icon && 'is-brand',
-						]}
-						style={item.color ? `--app: ${item.color}` : undefined}
-					>
-						{item.icon ? (
-							<Fragment set:html={item.icon} />
-						) : item.img ? (
-							<Fragment set:html={item.img} />
-						) : null}
-					</span>
-					<span class="app-switcher-name">{item.name}</span>
-					{isAppCurrent(item.href) && <svg
-						class="icon app-switcher-check"
-						xmlns="http://www.w3.org/2000/svg"
-						width="1rem"
-						height="1rem"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<path d="M20 6 9 17l-5-5"></path>
-					</svg>}
-				</a>)}
+				{appSwitcherItems.map((item) => (
+					<AppSwitcherItem item={item} current={isAppCurrent(item.href)} />
+				))}
+				<div class="app-switcher-extra">
+					{appSwitcherExtra.map((item) => (
+						<AppSwitcherItem item={item} current={isAppCurrent(item.href)} />
+					))}
+				</div>
 			</div>
 		</details>
 
-		<ul class="nav-list nav-root">
-			{sidebarNav.top.map((item) => <li>
-				<a
-					href={item.href}
-					class="nav-link"
-					aria-current={isCurrent(item.href) ? 'page' : undefined}
+		{isPrivacyPolicy ? (
+			<ul class="nav-list nav-root">
+				<li>
+					<a
+						href={privacyPolicyNav.href}
+						class="nav-link"
+						aria-current={isCurrent(privacyPolicyNav.href) ? 'page' : undefined}
+					>
+						<Fragment set:html={privacyPolicyNav.icon} />
+						<span>{privacyPolicyNav.label}</span>
+					</a>
+				</li>
+			</ul>
+		) : (
+			<ul class="nav-list nav-root">
+				{sidebarNav.top.map((item) => <li>
+					<a
+						href={item.href}
+						class="nav-link"
+						aria-current={isCurrent(item.href) ? 'page' : undefined}
+					>
+						<Fragment set:html={item.icon} />
+						<span>{item.label}</span>
+					</a>
+				</li>)}
+				{sidebarNav.sections.filter((section) => !section.hidden).map((section, index) => <li
+					class="nav-section"
+					data-section={section.label}
 				>
-					<Fragment set:html={item.icon} />
-					<span>{item.label}</span>
-				</a>
-			</li>)}
-			{sidebarNav.sections.filter((section) => !section.hidden).map((section, index) => <li
-				class="nav-section"
-				data-section={section.label}
-			>
-				<button
-					type="button"
-					class="nav-section-label"
-					aria-expanded="true"
-					aria-controls={`nav-section-${index + 1}`}
-					data-section-toggle
-				>
-					<span>{section.label}</span>
-					<Fragment set:html={section.icon} />
-				</button>
-				<div id={`nav-section-${index + 1}`} class="nav-section-body">
-					<ul class="nav-list">
-						{section.items.filter((item) => !item.hidden).map((item) => <li>
-							<a
-								href={item.href}
-								class="nav-link"
-								aria-current={isCurrent(item.href) ? 'page' : undefined}
-							>
-								<Fragment set:html={item.icon} />
-								<span>{item.label}</span>
-							</a>
-						</li>)}
-					</ul>
-				</div>
-			</li>)}
-		</ul>
+					<button
+						type="button"
+						class="nav-section-label"
+						aria-expanded="true"
+						aria-controls={`nav-section-${index + 1}`}
+						data-section-toggle
+					>
+						<span>{section.label}</span>
+						<Fragment set:html={section.icon} />
+					</button>
+					<div id={`nav-section-${index + 1}`} class="nav-section-body">
+						<ul class="nav-list">
+							{section.items.filter((item) => !item.hidden).map((item) => <li>
+								<a
+									href={item.href}
+									class="nav-link"
+									aria-current={isCurrent(item.href) ? 'page' : undefined}
+								>
+									<Fragment set:html={item.icon} />
+									<span>{item.label}</span>
+								</a>
+							</li>)}
+						</ul>
+					</div>
+				</li>)}
+			</ul>
+		)}
 
 		<div class="md:sl-hidden">
 			<div class="mobile-preferences sl-flex">

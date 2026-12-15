@@ -1,12 +1,12 @@
 ---
 import MobileTableOfContents from '@astrojs/starlight/components/MobileTableOfContents.astro';
 import TableOfContents from '@astrojs/starlight/components/TableOfContents.astro';
-import { isBulkPriceEditorPage } from '../data/app-pages';
+import { isSamitaDocPage } from '../data/app-pages';
 import PageFeedback from './PageFeedback.astro';
 
 const { starlightRoute } = Astro.locals;
 const { toc, entry } = starlightRoute;
-const isAppPage = isBulkPriceEditorPage(entry.id);
+const isDocPage = isSamitaDocPage(entry.id);
 ---
 
 {toc && (
@@ -15,7 +15,7 @@ const isAppPage = isBulkPriceEditorPage(entry.id);
 		<div class="right-sidebar-panel sl-hidden lg:sl-block">
 			<div class="sl-container">
 				<TableOfContents />
-				{isAppPage && <PageFeedback variant="aside" />}
+				{isDocPage && <PageFeedback variant="aside" />}
 			</div>
 		</div>
 	</>

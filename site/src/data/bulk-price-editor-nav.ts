@@ -24,7 +24,16 @@ export interface AppSwitcherItem {
 	img?: string;
 }
 
-export const appSwitcher = {
+export interface AppSwitcherData {
+	appId: string;
+	label: string;
+	title: string;
+	color?: string;
+	icon: string;
+	items: AppSwitcherItem[];
+}
+
+export const appSwitcher: AppSwitcherData = {
 	appId: 'bulk-price-editor-sami',
 	label: 'Bulk Price Editor',
 	title: 'Sami Bulk Price Editor',
@@ -98,6 +107,20 @@ export const appSwitcher = {
 			img: '<img src="/_astro/samita-mark.DGSP1YmB.svg" width="14" height="18" alt="">',
 		},
 	],
+};
+
+export const privacyPolicyNav: NavLink = {
+	label: 'Privacy Policy',
+	href: '/privacy-policy',
+	icon: '<svg class="icon nav-icon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',
+};
+
+export const privacyPolicyAppSwitcher: AppSwitcherData = {
+	appId: 'privacy-policy',
+	label: 'Privacy Policy',
+	title: 'Privacy Policy',
+	icon: '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="1rem" height="1rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',
+	items: appSwitcher.items,
 };
 
 export const sidebarNav: { top: NavLink[]; sections: NavSection[] } = {

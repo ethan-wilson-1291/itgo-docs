@@ -29,5 +29,6 @@ export default new Map([
 ["src/content/docs/bulk-price-editor-sami/manage-tasks/task-details.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Fdocs%2Fbulk-price-editor-sami%2Fmanage-tasks%2Ftask-details.mdx&astroContentModuleFlag=true")],
 ["src/content/docs/bulk-price-editor-sami/manage-tasks/tasks-list-and-statuses.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Fdocs%2Fbulk-price-editor-sami%2Fmanage-tasks%2Ftasks-list-and-statuses.mdx&astroContentModuleFlag=true")],
 ["src/content/docs/bulk-price-editor-sami/whats-new.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Fdocs%2Fbulk-price-editor-sami%2Fwhats-new.mdx&astroContentModuleFlag=true")],
-["src/content/docs/index.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Fdocs%2Findex.mdx&astroContentModuleFlag=true")]]);
+["src/content/docs/index.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Fdocs%2Findex.mdx&astroContentModuleFlag=true")],
+["src/content/docs/privacy-policy.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Fdocs%2Fprivacy-policy.mdx&astroContentModuleFlag=true")]]);
 		

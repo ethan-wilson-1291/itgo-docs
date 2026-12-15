@@ -1,10 +1,14 @@
 ---
+import { isPrivacyPolicyPage } from '../data/app-pages';
+
 interface Props {
 	variant: 'aside' | 'inline';
 }
 
 const { variant } = Astro.props;
 const questionId = `page-feedback-question-${variant}`;
+const { entry } = Astro.locals.starlightRoute;
+const reportScope = isPrivacyPolicyPage(entry.id) ? 'Samita docs' : 'Bulk Price Editor docs';
 ---
 
 <section
@@ -14,6 +18,7 @@ const questionId = `page-feedback-question-${variant}`;
 		variant === 'aside' ? 'is-aside' : 'is-inline hide-on-wide',
 	]}
 	data-pagefind-ignore="all"
+	data-report-scope={reportScope}
 	aria-label="Page feedback"
 >
 	<page-feedback class="page-feedback-vote">
@@ -151,13 +156,17 @@ const questionId = `page-feedback-question-${variant}`;
 				return;
 			}
 
+			const scope =
+				target.closest('[data-report-scope]')?.getAttribute('data-report-scope') ??
+				'Bulk Price Editor docs';
+
 			if (target.closest('.page-feedback [data-report-issue]')) {
-				report('Report an issue: Bulk Price Editor docs');
+				report(`Report an issue: ${scope}`);
 				return;
 			}
 
 			if (target.closest('[data-report-missing]')) {
-				report('What was missing: Bulk Price Editor docs');
+				report(`What was missing: ${scope}`);
 			}
 		});
 	})();

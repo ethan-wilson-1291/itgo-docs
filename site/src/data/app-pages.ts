@@ -9,9 +9,18 @@ export interface AppPageData {
 }
 
 export const BULK_PRICE_EDITOR_APP = 'bulk-price-editor-sami';
+export const PRIVACY_POLICY_PAGE = 'privacy-policy';
 
 export function isBulkPriceEditorPage(entryId: string) {
 	return entryId === BULK_PRICE_EDITOR_APP || entryId.startsWith(`${BULK_PRICE_EDITOR_APP}/`);
+}
+
+export function isPrivacyPolicyPage(entryId: string) {
+	return entryId === PRIVACY_POLICY_PAGE;
+}
+
+export function isSamitaDocPage(entryId: string) {
+	return isBulkPriceEditorPage(entryId) || isPrivacyPolicyPage(entryId);
 }
 
 export function getAppPageData(entryId: string) {
