@@ -6,19 +6,20 @@ A clone of [docs.samita.io](https://docs.samita.io), built with the workspace
 ## Scope
 
 - English homepage, the Bulk Price Editor landing page (`/bulk-price-editor-sami/`), and its
-  Getting started page (`/bulk-price-editor-sami/getting-started/`). No translations (the live
-  site's language selector is intentionally omitted).
+  Getting started (`/bulk-price-editor-sami/getting-started/`) and What's New
+  (`/bulk-price-editor-sami/whats-new/`) pages. No translations (the live site's language selector
+  is intentionally omitted).
 - Markup, custom CSS, Inter font files, app icons, and agent avatars mirror the live pages.
 - Pagefind search, light/system/dark theme switch, the chat greeting, the app directory, support
   section, and site footer are functional.
 - Bulk Price Editor pages include the live page's app switcher, full section sidebar, page actions
   (“Copy page”, “Open in Claude”, “Open in ChatGPT”), table of contents, and page feedback. The
-  landing page's dashboard screenshot is omitted; the Getting started page's screenshots are
-  included.
+  landing page's dashboard screenshot is omitted; the Getting started and What's New pages'
+  screenshots are included.
 - The live site's Crisp support chat is not loaded. “Chat with support”, “Report an issue”, and
   feedback actions open `mailto:support@samita.io` instead.
 - Links to documentation pages that are not part of this clone point at the original doc paths
-  (e.g. `/bulk-price-editor-sami/whats-new`), so they 404 locally.
+  (e.g. `/bulk-price-editor-sami/create-a-task/overview`), so they 404 locally.
 
 ## Commands
 
