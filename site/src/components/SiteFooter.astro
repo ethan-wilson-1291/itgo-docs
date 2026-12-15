@@ -3,11 +3,6 @@
 const appStoreLinks = {
 	samiSales: [
 		{
-			label: 'BXGY & Flash Sale',
-			href: 'https://apps.shopify.com/countdown-timer-bar-samita?utm_source=samita-docs&utm_medium=footer&utm_campaign=samita-countdown-timer-bar',
-			title: 'SA Free Gift BXGY & Flash Sale on the Shopify App Store',
-		},
-		{
 			label: 'Bulk Price Editor',
 			href: 'https://apps.shopify.com/bulk-price-editor-sami?utm_source=samita-docs&utm_medium=footer&utm_campaign=bulk-price-editor-sami',
 			title: 'Sami Bulk Price Editor on the Shopify App Store',
@@ -21,28 +16,6 @@ const appStoreLinks = {
 			label: 'Order Limit',
 			href: 'https://apps.shopify.com/samita-order-limits?utm_source=samita-docs&utm_medium=footer&utm_campaign=order-limit',
 			title: 'Order Limit on the Shopify App Store',
-		},
-	],
-	samita: [
-		{
-			label: 'B2B Lock',
-			href: 'https://apps.shopify.com/b2b-wholesale-lock-hide-price?utm_source=samita-docs&utm_medium=footer&utm_campaign=b2b-lock-password-protect',
-			title: 'Sami B2B Lock, Password Protect on the Shopify App Store',
-		},
-		{
-			label: 'Wholesale B2B',
-			href: 'https://apps.shopify.com/wholesale-sami?utm_source=samita-docs&utm_medium=footer&utm_campaign=samita-wholesale-b2b',
-			title: 'Samita Wholesale B2B on the Shopify App Store',
-		},
-		{
-			label: 'Request a Quote',
-			href: 'https://apps.shopify.com/request-for-quote?utm_source=samita-docs&utm_medium=footer&utm_campaign=sa-request-a-quote',
-			title: 'SA Request a Quote on the Shopify App Store',
-		},
-		{
-			label: 'B2B Onboarding',
-			href: 'https://apps.shopify.com/sami-b2b-onboarding?utm_source=samita-docs&utm_medium=footer&utm_campaign=sami-b2b-onboarding',
-			title: 'Sami B2B Onboarding on the Shopify App Store',
 		},
 	],
 };
@@ -61,33 +34,6 @@ const appStoreLinks = {
 			<h2 id="site-footer-samisales">SamiSales</h2>
 			<ul>
 				{appStoreLinks.samiSales.map((link) => <li>
-					<a href={link.href} target="_blank" rel="noopener" title={link.title}>
-						{link.label}
-						<svg
-							class="icon site-footer-external"
-							xmlns="http://www.w3.org/2000/svg"
-							width="0.75rem"
-							height="0.75rem"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							aria-hidden="true"
-						>
-							<path d="M7 7h10v10" />
-							<path d="M7 17 17 7" />
-						</svg>
-						<span class="sr-only">(opens in a new tab)</span>
-					</a>
-				</li>)}
-			</ul>
-		</nav>
-		<nav aria-labelledby="site-footer-samita">
-			<h2 id="site-footer-samita">Samita</h2>
-			<ul>
-				{appStoreLinks.samita.map((link) => <li>
 					<a href={link.href} target="_blank" rel="noopener" title={link.title}>
 						{link.label}
 						<svg

@@ -4,16 +4,6 @@ import SiteFooter from './SiteFooter.astro';
 
 const samiSalesApps = [
 	{
-		href: '/samita-countdown-timer-bar',
-		app: '#e8641c',
-		appTo: '#d6336c',
-		icon: 'sami-product-labels.bcat1aUe_Z3uiSQ.webp',
-		icon2x: 'sami-product-labels.bcat1aUe_b0zTA.webp',
-		name: 'SA Free Gift BXGY & Flash Sale',
-		desc: 'Flash sales, discounts and countdown timers',
-		badge: true,
-	},
-	{
 		href: '/bulk-price-editor-sami',
 		app: '#c98500',
 		appTo: '#e8641c',
@@ -44,49 +34,6 @@ const samiSalesApps = [
 		badge: true,
 	},
 ];
-
-const samitaApps = [
-	{
-		href: '/b2b-lock-password-protect',
-		app: '#12a172',
-		appTo: '#0e8fa3',
-		icon: 'b2b-lock-password-protect.DtWxdIpy_Z2iRlfN.webp',
-		icon2x: 'b2b-lock-password-protect.DtWxdIpy_Z1YA5Iu.webp',
-		name: 'Sami B2B Lock, Password Protect',
-		desc: 'Unlock exclusive pages, prices, and products for B2B customers',
-		badge: true,
-	},
-	{
-		href: '/samita-wholesale-b2b',
-		app: '#2f6fdb',
-		appTo: '#7c4ddb',
-		icon: 'sami-product-labels.bcat1aUe_Z3uiSQ.webp',
-		icon2x: 'sami-product-labels.bcat1aUe_b0zTA.webp',
-		name: 'Sami B2B Wholesale Pricing',
-		desc: 'All-in-1 Wholesale B2B: Volume discount, b2b registration, tax',
-		badge: true,
-	},
-	{
-		href: '/sa-request-a-quote',
-		app: '#7c4ddb',
-		appTo: '#d6336c',
-		icon: 'sa-request-a-quote.B4vtPp0-_1WmlqK.webp',
-		icon2x: 'sa-request-a-quote.B4vtPp0-_Z1en1TG.webp',
-		name: 'SA Request a Quote, Hide Price',
-		desc: 'Quote request solution and hide price for your B2B store',
-		badge: true,
-	},
-	{
-		href: '/sami-b2b-onboarding',
-		app: '#0e8fa3',
-		appTo: '#2f6fdb',
-		icon: 'sami-b2b-onboarding.B_gSNpEO_2qWR8g.webp',
-		icon2x: 'sami-b2b-onboarding.B_gSNpEO_Z2oImRe.webp',
-		name: 'Sami B2B Registration & Signup',
-		desc: 'Wholesale registration form, company approval & B2B accounts',
-		badge: false,
-	},
-];
 ---
 
 <div class="home not-content">
@@ -96,14 +43,6 @@ const samitaApps = [
 			<h3 class="home-brand-name">SamiSales</h3>
 			<ul class="home-apps">
 				{samiSalesApps.map((app) => (
-					<AppCard {...app} />
-				))}
-			</ul>
-		</div>
-		<div class="home-brand">
-			<h3 class="home-brand-name">Samita</h3>
-			<ul class="home-apps">
-				{samitaApps.map((app) => (
 					<AppCard {...app} />
 				))}
 			</ul>
