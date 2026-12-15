@@ -1141,28 +1141,6 @@ starlight-toc a[aria-current='true'] {
 	font-size: 0.9375rem;
 	display: flex;
 }
-.page-feedback-ask,
-.page-feedback-thanks {
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.5rem 1rem;
-	margin: 0;
-	display: flex;
-}
-.page-feedback-ask p {
-	color: var(--sl-color-white);
-	margin: 0;
-	font-weight: 600;
-}
-.page-feedback-ask[hidden],
-.page-feedback-thanks[hidden] {
-	display: none;
-}
-.page-feedback-buttons {
-	gap: 0.5rem;
-	display: flex;
-}
-.page-feedback-buttons button,
 .page-feedback-report {
 	border: 1px solid var(--sl-color-gray-5);
 	border-radius: var(--samita-radius-sm);
@@ -1182,13 +1160,6 @@ starlight-toc a[aria-current='true'] {
 		background-color 0.15s;
 	display: inline-flex;
 }
-.page-feedback-buttons button:hover,
-.page-feedback-buttons button:focus-visible {
-	border-color: var(--sl-color-accent);
-	background-color: var(--sl-color-accent-low);
-	color: var(--sl-color-text-accent);
-	outline: none;
-}
 .page-feedback-report {
 	color: var(--sl-color-gray-3);
 	border-color: #0000;
@@ -1198,24 +1169,6 @@ starlight-toc a[aria-current='true'] {
 	background-color: var(--samita-hover);
 	color: var(--sl-color-white);
 	outline: none;
-}
-.page-feedback-thanks {
-	color: var(--sl-color-gray-2);
-	gap: 0.5rem;
-}
-.page-feedback-thanks > svg {
-	color: var(--sl-color-text-accent);
-}
-.page-feedback-link {
-	color: var(--sl-color-text-accent);
-	font: inherit;
-	text-underline-offset: 3px;
-	cursor: pointer;
-	background: 0 0;
-	border: 0;
-	padding: 0;
-	font-weight: 600;
-	text-decoration: underline;
 }
 .page-feedback.is-aside {
 	border: 0;
@@ -1227,67 +1180,6 @@ starlight-toc a[aria-current='true'] {
 	padding: 1.25rem 0 0;
 	font-size: 0.8125rem;
 	display: grid;
-}
-.page-feedback-vote {
-	display: block;
-}
-.page-feedback.is-aside .page-feedback-ask {
-	flex-wrap: nowrap;
-	gap: 0.75rem;
-}
-.page-feedback.is-aside .page-feedback-ask p {
-	color: var(--sl-color-gray-2);
-	font-size: 0.8125rem;
-	font-weight: 500;
-}
-.page-feedback.is-aside .page-feedback-buttons {
-	border: 1px solid var(--sl-color-gray-5);
-	background-color: var(--samita-surface);
-	box-shadow: var(--samita-shadow-sm);
-	border-radius: 999px;
-	flex: none;
-	gap: 2px;
-	padding: 2px;
-}
-.page-feedback.is-aside .page-feedback-buttons button {
-	width: 2.125rem;
-	height: 1.75rem;
-	color: var(--sl-color-gray-3);
-	border: 0;
-	border-radius: 999px;
-	justify-content: center;
-	padding: 0;
-}
-.page-feedback.is-aside .page-feedback-buttons button:hover,
-.page-feedback.is-aside .page-feedback-buttons button:focus-visible {
-	background-color: var(--sl-color-accent-low);
-	color: var(--sl-color-text-accent);
-}
-.page-feedback.is-aside .page-feedback-buttons button[data-vote='no']:hover,
-.page-feedback.is-aside .page-feedback-buttons button[data-vote='no']:focus-visible {
-	color: #dc2626;
-	background-color: #dc26261a;
-}
-.page-feedback.is-aside .page-feedback-label {
-	clip: rect(0 0 0 0);
-	white-space: nowrap;
-	width: 1px;
-	height: 1px;
-	position: absolute;
-	overflow: hidden;
-}
-.page-feedback.is-aside .page-feedback-thanks {
-	align-items: flex-start;
-	font-size: 0.8125rem;
-	line-height: 1.5;
-}
-.page-feedback.is-aside .page-feedback-thanks > svg {
-	flex: none;
-	margin-top: 0.125rem;
-}
-.page-feedback.is-aside .page-feedback-link {
-	font-weight: 500;
-	text-decoration-thickness: 1px;
 }
 .page-feedback.is-aside .page-feedback-report {
 	height: auto;
@@ -1315,7 +1207,6 @@ starlight-toc a[aria-current='true'] {
 }
 @media (prefers-reduced-motion: reduce) {
 	.samita-header-install,
-	.page-feedback-buttons button,
 	.page-feedback-report {
 		transition: none;
 	}
