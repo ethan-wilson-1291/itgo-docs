@@ -5,11 +5,13 @@ export interface NavLink {
 	label: string;
 	href: string;
 	icon: string;
+	hidden?: boolean;
 }
 
 export interface NavSection {
 	label: string;
 	icon: string;
+	hidden?: boolean;
 	items: NavLink[];
 }
 
@@ -156,6 +158,7 @@ export const sidebarNav: { top: NavLink[]; sections: NavSection[] } = {
 		{
 			label: 'Edit with a spreadsheet',
 			icon: '<svg class="icon nav-section-chevron" xmlns="http://www.w3.org/2000/svg" width="0.875rem" height="0.875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+			hidden: true,
 			items: [
 				{
 					label: 'Edit with a spreadsheet',
@@ -177,6 +180,7 @@ export const sidebarNav: { top: NavLink[]; sections: NavSection[] } = {
 		{
 			label: 'Export products',
 			icon: '<svg class="icon nav-section-chevron" xmlns="http://www.w3.org/2000/svg" width="0.875rem" height="0.875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+			hidden: true,
 			items: [
 				{
 					label: 'Export products',
@@ -223,11 +227,13 @@ export const sidebarNav: { top: NavLink[]; sections: NavSection[] } = {
 					label: 'Title, handle, vendor, type and SEO',
 					href: '/bulk-price-editor-sami/field-guides/text-fields',
 					icon: '<svg class="icon nav-icon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h8"/><path d="M4 18V6"/><path d="M12 18V6"/><path d="m17 12 3-2v8"/></svg>',
+					hidden: true,
 				},
 				{
 					label: 'Description',
 					href: '/bulk-price-editor-sami/field-guides/description',
 					icon: '<svg class="icon nav-icon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H3"/><path d="M15 12H3"/><path d="M17 19H3"/></svg>',
+					hidden: true,
 				},
 				{
 					label: 'Tags',

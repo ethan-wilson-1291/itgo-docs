@@ -97,7 +97,7 @@ const isAppCurrent = (href: string) =>
 					<span>{item.label}</span>
 				</a>
 			</li>)}
-			{sidebarNav.sections.map((section, index) => <li
+			{sidebarNav.sections.filter((section) => !section.hidden).map((section, index) => <li
 				class="nav-section"
 				data-section={section.label}
 			>
@@ -113,7 +113,7 @@ const isAppCurrent = (href: string) =>
 				</button>
 				<div id={`nav-section-${index + 1}`} class="nav-section-body">
 					<ul class="nav-list">
-						{section.items.map((item) => <li>
+						{section.items.filter((item) => !item.hidden).map((item) => <li>
 							<a
 								href={item.href}
 								class="nav-link"
