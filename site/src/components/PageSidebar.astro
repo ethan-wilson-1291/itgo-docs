@@ -1,11 +1,12 @@
 ---
 import MobileTableOfContents from '@astrojs/starlight/components/MobileTableOfContents.astro';
 import TableOfContents from '@astrojs/starlight/components/TableOfContents.astro';
+import { isBulkPriceEditorPage } from '../data/app-pages';
 import PageFeedback from './PageFeedback.astro';
 
 const { starlightRoute } = Astro.locals;
 const { toc, entry } = starlightRoute;
-const isAppHome = entry.id === 'bulk-price-editor-sami';
+const isAppPage = isBulkPriceEditorPage(entry.id);
 ---
 
 {toc && (
@@ -14,7 +15,7 @@ const isAppHome = entry.id === 'bulk-price-editor-sami';
 		<div class="right-sidebar-panel sl-hidden lg:sl-block">
 			<div class="sl-container">
 				<TableOfContents />
-				{isAppHome && <PageFeedback variant="aside" />}
+				{isAppPage && <PageFeedback variant="aside" />}
 			</div>
 		</div>
 	</>

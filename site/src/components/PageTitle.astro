@@ -1,24 +1,47 @@
 ---
 import bulkPriceEditorSource from '../content/docs/bulk-price-editor-sami.mdx?raw';
+import gettingStartedSource from '../content/docs/bulk-price-editor-sami/getting-started.mdx?raw';
+import { isBulkPriceEditorPage } from '../data/app-pages';
+import { sidebarNav } from '../data/bulk-price-editor-nav';
 
 const { starlightRoute } = Astro.locals;
 const { entry } = starlightRoute;
 
 const isAppHome = entry.id === 'bulk-price-editor-sami';
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const pageUrl = `https://docs.samita.io${currentPath}`;
+const encodedPageUrl = encodeURIComponent(pageUrl);
 
-const appPage = isAppHome
-	? {
-			breadcrumb: 'Sami Bulk Price Editor',
-			title: 'Welcome to Sami Bulk Price Editor',
-			listingName: 'SA Bulk Product Editor & Price',
-			listingHref:
-				'https://apps.shopify.com/bulk-price-editor-sami?utm_source=samita-docs&utm_medium=app-home&utm_campaign=bulk-price-editor-sami',
-			lead: 'Bulk edit prices, titles, tags, inventory settings and more across your Shopify products, with preview, scheduling and one-click revert.',
-			markdown:
-				bulkPriceEditorSource.replace(/^---[\s\S]*?\n---\n*/, '') +
-				'\n\nSource: https://docs.samita.io/bulk-price-editor-sami',
-		}
-	: undefined;
+const markdownSources: Record<string, string> = {
+	'bulk-price-editor-sami': bulkPriceEditorSource,
+	'bulk-price-editor-sami/getting-started': gettingStartedSource,
+};
+
+const navItem = [
+	...sidebarNav.top,
+	...sidebarNav.sections.flatMap((section) => section.items),
+].find((item) => item.href.replace(/\/+$/, '') === currentPath);
+const pageIcon = navItem?.icon
+	.replace('class="icon nav-icon"', 'class="icon page-title-icon"')
+	.replace('stroke-width="1.75"', 'stroke-width="1.6"');
+
+const markdownSource = markdownSources[entry.id];
+
+const appPage =
+	isBulkPriceEditorPage(entry.id) && markdownSource
+		? {
+				breadcrumb: 'Sami Bulk Price Editor',
+				title: isAppHome ? 'Welcome to Sami Bulk Price Editor' : entry.data.title,
+				listingName: isAppHome ? 'SA Bulk Product Editor & Price' : undefined,
+				listingHref: isAppHome
+					? 'https://apps.shopify.com/bulk-price-editor-sami?utm_source=samita-docs&utm_medium=app-home&utm_campaign=bulk-price-editor-sami'
+					: undefined,
+				lead: isAppHome
+					? 'Bulk edit prices, titles, tags, inventory settings and more across your Shopify products, with preview, scheduling and one-click revert.'
+					: entry.data.description,
+				markdown: markdownSource.replace(/^---[\s\S]*?\n---\n*/, '') + `\n\nSource: ${pageUrl}`,
+			}
+		: undefined;
 ---
 
 {appPage ? (
@@ -110,7 +133,7 @@ const appPage = isAppHome
 						</button>
 						<a
 							class="page-actions-item"
-							href="https://claude.ai/new?q=Read%20https%3A%2F%2Fdocs.samita.io%2Fbulk-price-editor-sami%20so%20I%20can%20ask%20questions%20about%20it."
+							href={`https://claude.ai/new?q=Read%20${encodedPageUrl}%20so%20I%20can%20ask%20questions%20about%20it.`}
 							target="_blank"
 							rel="noopener"
 						>
@@ -156,7 +179,7 @@ const appPage = isAppHome
 						</a>
 						<a
 							class="page-actions-item"
-							href="https://chatgpt.com/?hints=search&q=Read%20https%3A%2F%2Fdocs.samita.io%2Fbulk-price-editor-sami%20so%20I%20can%20ask%20questions%20about%20it."
+							href={`https://chatgpt.com/?hints=search&q=Read%20${encodedPageUrl}%20so%20I%20can%20ask%20questions%20about%20it.`}
 							target="_blank"
 							rel="noopener"
 						>
@@ -236,29 +259,13 @@ const appPage = isAppHome
 			data-pagefind-meta="crumbs:Bulk Price Editor"
 			data-pagefind-filter="app:bulk-price-editor-sami"
 		>
-			<svg
-				class="icon page-title-icon"
-				xmlns="http://www.w3.org/2000/svg"
-				width="1em"
-				height="1em"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.6"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				aria-hidden="true"
-			>
-				<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path>
-				<path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path>
-				<path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path>
-				<path
-					d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"
-				></path>
-			</svg>
+			{pageIcon && <Fragment set:html={pageIcon} />}
 			<span>{appPage.title}</span>
 		</h1>
-		<p class="app-listing" data-pagefind-ignore="all">
+		{appPage.listingHref && appPage.listingName && <p
+			class="app-listing"
+			data-pagefind-ignore="all"
+		>
 			<a href={appPage.listingHref} target="_blank" rel="noopener">
 				<svg
 					class="icon"
@@ -309,7 +316,7 @@ const appPage = isAppHome
 				</svg>
 				Built for Shopify
 			</span>
-		</p>
+		</p>}
 		<p class="page-lead">{appPage.lead}</p>
 	</div>
 ) : (

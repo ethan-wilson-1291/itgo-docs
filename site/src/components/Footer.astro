@@ -2,13 +2,14 @@
 import EditLink from '@astrojs/starlight/components/EditLink.astro';
 import LastUpdated from '@astrojs/starlight/components/LastUpdated.astro';
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
+import { isBulkPriceEditorPage } from '../data/app-pages';
 import PageFeedback from './PageFeedback.astro';
 
 const { entry } = Astro.locals.starlightRoute;
-const isAppHome = entry.id === 'bulk-price-editor-sami';
+const isAppPage = isBulkPriceEditorPage(entry.id);
 ---
 
-{isAppHome && <PageFeedback variant="inline" />}
+{isAppPage && <PageFeedback variant="inline" />}
 
 <footer class="sl-flex">
 	<div class="meta sl-flex">

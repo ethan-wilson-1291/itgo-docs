@@ -1,9 +1,9 @@
 ---
 // Custom header cloned from docs.samita.io.
-import { appPages } from '../data/app-pages';
+import { getAppPageData } from '../data/app-pages';
 
 const { starlightRoute } = Astro.locals;
-const appPage = appPages[starlightRoute.entry.id];
+const appPage = getAppPageData(starlightRoute.entry.id);
 
 const searchPlaceholder = appPage?.searchPlaceholder ?? 'Search the docs';
 const searchHint = appPage?.searchHint ?? 'Search guides across every Samita app.';

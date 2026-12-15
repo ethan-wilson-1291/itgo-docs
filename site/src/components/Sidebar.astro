@@ -2,17 +2,22 @@
 import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
 import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
 import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
+import { isBulkPriceEditorPage } from '../data/app-pages';
 import { appSwitcher, sidebarNav } from '../data/bulk-price-editor-nav';
 
 const { starlightRoute } = Astro.locals;
 const { entry, sidebar } = starlightRoute;
 
-const isAppHome = entry.id === 'bulk-price-editor-sami';
+const isAppPage = isBulkPriceEditorPage(entry.id);
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isCurrent = (href: string) => href.replace(/\/+$/, '') === currentPath;
+const isAppCurrent = (href: string) =>
+	href === '/bulk-price-editor-sami'
+		? isCurrent(href) || currentPath.startsWith(`${href}/`)
+		: isCurrent(href);
 ---
 
-{isAppHome ? (
+{isAppPage ? (
 	<Fragment>
 		<details class="app-switcher" data-app={appSwitcher.appId}>
 			<summary class="app-switcher-button" title={appSwitcher.title}>
@@ -45,7 +50,7 @@ const isCurrent = (href: string) => href.replace(/\/+$/, '') === currentPath;
 					href={item.href}
 					class="app-switcher-item"
 					title={item.title}
-					aria-current={isCurrent(item.href) ? 'page' : undefined}
+					aria-current={isAppCurrent(item.href) ? 'page' : undefined}
 				>
 					<span
 						class:list={[
@@ -62,7 +67,7 @@ const isCurrent = (href: string) => href.replace(/\/+$/, '') === currentPath;
 						) : null}
 					</span>
 					<span class="app-switcher-name">{item.name}</span>
-					{isCurrent(item.href) && <svg
+					{isAppCurrent(item.href) && <svg
 						class="icon app-switcher-check"
 						xmlns="http://www.w3.org/2000/svg"
 						width="1rem"

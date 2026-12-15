@@ -8,6 +8,16 @@ export interface AppPageData {
 	greetingSubject: string;
 }
 
+export const BULK_PRICE_EDITOR_APP = 'bulk-price-editor-sami';
+
+export function isBulkPriceEditorPage(entryId: string) {
+	return entryId === BULK_PRICE_EDITOR_APP || entryId.startsWith(`${BULK_PRICE_EDITOR_APP}/`);
+}
+
+export function getAppPageData(entryId: string) {
+	return appPages[entryId.split('/')[0] ?? ''];
+}
+
 export const appPages: Record<string, AppPageData | undefined> = {
 	'bulk-price-editor-sami': {
 		scope: 'bulk-price-editor-sami',
