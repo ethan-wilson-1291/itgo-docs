@@ -423,8 +423,13 @@ const appPage =
 				this.querySelector('[data-report-issue]')?.addEventListener('click', () => {
 					if (details) details.open = false;
 					const scope = this.dataset.reportScope ?? 'Bulk Price Editor docs';
-					window.location.href =
-						'mailto:support@samita.io?subject=' + encodeURIComponent(`Report an issue: ${scope}`);
+					const subject = `Report an issue: ${scope}`;
+					if (window.$crisp && typeof window.$crisp.push === 'function') {
+						window.$crisp.push(['set', 'message:text', [subject]]);
+						window.$crisp.push(['do', 'chat:open']);
+						return;
+					}
+					window.location.href = 'mailto:support@samita.io?subject=' + encodeURIComponent(subject);
 				});
 
 				document.addEventListener('click', (event) => {

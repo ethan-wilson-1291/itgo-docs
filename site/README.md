@@ -21,8 +21,9 @@ A clone of [docs.samita.io](https://docs.samita.io), built with the workspace
   (“Copy page”, “Open in Claude”, “Open in ChatGPT”), table of contents, and page feedback. The
   landing page's dashboard screenshot is omitted; the Getting started, What's New, Create a task,
   Field guides, and Manage tasks pages' screenshots are included.
-- The live site's Crisp support chat is not loaded. “Chat with support”, “Report an issue”, and
-  feedback actions open `mailto:support@samita.io` instead.
+- Crisp support chat is loaded globally with the `site: "Document page"` session property.
+  “Chat with support” buttons and the chat greeting open Crisp; “Report an issue” and feedback
+  actions open Crisp with a prefilled message, falling back to `mailto:support@samita.io`.
 - Links to documentation pages that are not part of this clone point at the original doc paths
   (e.g. `/bulk-price-editor-sami/edit-with-a-spreadsheet/overview`), so they 404 locally.
 

@@ -754,6 +754,10 @@ const greetingSubject = appPage?.greetingSubject ?? 'a Samita app';
 		const SESSION_KEY = 'samita-greeting-shown';
 		const DISMISS_KEY = 'samita-greeting-dismissed';
 		const openSupport = () => {
+			if (window.$crisp && typeof window.$crisp.push === 'function') {
+				window.$crisp.push(['do', 'chat:open']);
+				return;
+			}
 			window.location.href = 'mailto:support@samita.io';
 		};
 		const read = (storage, key) => {

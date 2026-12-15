@@ -139,6 +139,11 @@ const reportScope = isPrivacyPolicyPage(entry.id) ? 'Samita docs' : 'Bulk Price 
 		window.__samitaPageFeedback = true;
 
 		const report = (subject) => {
+			if (window.$crisp && typeof window.$crisp.push === 'function') {
+				window.$crisp.push(['set', 'message:text', [subject]]);
+				window.$crisp.push(['do', 'chat:open']);
+				return;
+			}
 			window.location.href = 'mailto:support@samita.io?subject=' + encodeURIComponent(subject);
 		};
 
