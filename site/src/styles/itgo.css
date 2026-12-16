@@ -210,6 +210,8 @@ header.header {
 	letter-spacing: -0.015em;
 	text-decoration: none;
 	color: var(--sl-color-white);
+	align-items: center;
+	justify-content: flex-start;
 	gap: 0.625rem;
 	font-size: 1.125rem;
 	font-weight: 700;
@@ -1623,56 +1625,83 @@ starlight-toc a[aria-current='true'] {
 	display: grid;
 }
 .home-app {
-	--app-soft: color-mix(in srgb, var(--app) 11%, var(--itgo-surface));
 	border: 1px solid var(--sl-color-gray-5);
 	background-color: var(--itgo-surface);
-	border-radius: 16px;
+	border-radius: 1rem;
 	flex-direction: column;
 	height: 100%;
-	padding: 1.25rem 1.25rem 1.375rem;
 	text-decoration: none;
 	transition:
-		border-color 0.15s,
-		box-shadow 0.15s;
+		border-color 0.2s,
+		box-shadow 0.2s,
+		transform 0.2s;
 	display: flex;
+	position: relative;
+	overflow: hidden;
 }
 .home-app:hover {
 	border-color: color-mix(in srgb, var(--app) 55%, var(--sl-color-gray-5));
 	box-shadow:
 		0 1px 2px #10281e0a,
-		0 14px 30px -16px color-mix(in srgb, var(--app) 45%, transparent);
+		0 18px 36px -20px color-mix(in srgb, var(--app) 45%, transparent);
+	transform: translateY(-0.1875rem);
 }
 .home-app:focus-visible {
 	outline: 2px solid var(--app);
 	outline-offset: 2px;
 }
-.home-app-top {
-	justify-content: space-between;
-	align-items: flex-start;
-	margin-bottom: 1.125rem;
+.home-app-cover {
+	background-color: var(--sl-color-gray-7);
+	border-radius: 0.625rem;
+	margin: 0.5rem 0.5rem 0;
+	overflow: hidden;
+}
+.home-app-cover img {
+	aspect-ratio: 16 / 9.5;
+	object-fit: cover;
+	object-position: left top;
+	width: 100%;
+	height: auto;
+	transition: transform 0.4s;
+	display: block;
+}
+.home-app:hover .home-app-cover img {
+	transform: scale(1.04);
+}
+.home-app-body {
+	flex-direction: column;
+	flex: 1;
+	gap: 0.375rem;
+	padding: 0 1.125rem 1.125rem;
 	display: flex;
+	position: relative;
 }
 .home-app-icon {
-	background-color: var(--app-soft);
+	border: 3px solid var(--itgo-surface);
+	background-color: #fff;
 	width: 3rem;
 	height: 3rem;
-	color: var(--app);
-	border-radius: 12px;
+	margin-top: -1.5rem;
+	margin-bottom: 0.375rem;
+	border-radius: 26%;
+	box-shadow: 0 0.5rem 1rem -0.5rem #07312b59;
+	flex: none;
 	place-items: center;
 	display: grid;
+	overflow: hidden;
 }
-:root:not([data-theme='light']) .home-app-icon {
-	background-color: color-mix(in srgb, var(--app) 20%, transparent);
-	color: color-mix(in srgb, var(--app) 60%, white);
+.home-app-icon img {
+	object-fit: contain;
+	width: 100%;
+	height: 100%;
+	display: block;
 }
 .home-app-badge {
 	color: #303030;
 	background-color: #e3effd;
 	border-radius: 8px;
-	align-self: flex-start;
 	align-items: center;
 	gap: 0.375rem;
-	margin-top: auto;
 	padding: 0.25rem 0.5rem;
 	font-size: 0.8125rem;
 	font-weight: 550;
@@ -1689,16 +1718,23 @@ starlight-toc a[aria-current='true'] {
 	background-color: #508cdc2e;
 }
 .home-app-go {
-	color: var(--sl-color-gray-4);
-	transition:
-		color 0.15s,
-		transform 0.15s;
-}
-.home-app:hover .home-app-go {
 	color: var(--app);
-	transform: translate(2px);
+	width: 1.125rem;
+	height: 1.125rem;
+	flex: none;
+	margin-inline-start: auto;
+	opacity: 0;
+	transition:
+		opacity 0.2s,
+		transform 0.2s;
+	transform: translate(-0.375rem);
 }
-:root:not([data-theme='light']) .home-app:hover .home-app-go {
+.home-app:hover .home-app-go,
+.home-app:focus-visible .home-app-go {
+	opacity: 1;
+	transform: none;
+}
+:root:not([data-theme='light']) .home-app-go {
 	color: color-mix(in srgb, var(--app) 60%, white);
 }
 .home-app-name {
@@ -1715,7 +1751,7 @@ starlight-toc a[aria-current='true'] {
 	align-self: flex-start;
 	font-size: 1.0625rem;
 	font-weight: 700;
-	line-height: 1.35;
+	line-height: 1.25;
 }
 :root:not([data-theme='light']) .home-app-name {
 	color: color-mix(in srgb, var(--app) 65%, white);
@@ -1726,11 +1762,23 @@ starlight-toc a[aria-current='true'] {
 	);
 }
 .home-app-desc {
-	color: var(--sl-color-gray-3);
-	margin-top: 0.375rem;
-	margin-bottom: 1rem;
+	color: var(--sl-color-gray-2);
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	-webkit-box-orient: vertical;
+	margin: 0;
 	font-size: 0.875rem;
-	line-height: 1.55;
+	line-height: 1.5;
+	display: -webkit-box;
+	overflow: hidden;
+}
+.home-app-foot {
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.75rem;
+	margin-top: auto;
+	padding-top: 0.75rem;
+	display: flex;
 }
 .home-help {
 	padding-block: 2.5rem 5rem;
@@ -2008,6 +2056,7 @@ starlight-toc a[aria-current='true'] {
 @media (prefers-reduced-motion: reduce) {
 	.home-search,
 	.home-app,
+	.home-app-cover img,
 	.home-app-go,
 	.home-button,
 	.site-footer a,
