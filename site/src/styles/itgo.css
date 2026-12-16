@@ -208,6 +208,7 @@ header.header {
 }
 .site-title {
 	letter-spacing: -0.015em;
+	text-decoration: none;
 	color: var(--sl-color-white);
 	gap: 0.625rem;
 	font-size: 1.125rem;
@@ -215,7 +216,7 @@ header.header {
 }
 .site-title img {
 	width: auto;
-	height: 2rem;
+	height: 2.5rem;
 }
 .itgo-header-actions {
 	align-items: center;

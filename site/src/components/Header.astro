@@ -6,7 +6,7 @@ const { starlightRoute } = Astro.locals;
 const appPage = getAppPageData(starlightRoute.entry.id);
 
 const searchPlaceholder = appPage?.searchPlaceholder ?? 'Search the docs';
-const searchHint = appPage?.searchHint ?? 'Search guides across every ItGo app.';
+const searchHint = appPage?.searchHint ?? 'Search guides across every ItGo apps.';
 const ctaHref =
 	appPage?.installHref ??
 	'https://apps.shopify.com/partners/itgo?utm_source=itgo-docs&utm_medium=header';
