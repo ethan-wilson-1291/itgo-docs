@@ -9,7 +9,7 @@ export default defineConfig({
 			title: 'ItGo',
 			description:
 				'Step-by-step guides for installing, setting up and troubleshooting ItGo apps on Shopify.',
-			favicon: '/favicon.svg',
+			favicon: '/_astro/logo_48x48_transparent.png',
 			credits: false,
 			customCss: ['./src/styles/itgo.css'],
 			components: {

@@ -55,7 +55,7 @@ export const appSwitcher: AppSwitcherData = {
 		{
 			href: '/',
 			name: 'All apps',
-			img: '<img src="/_astro/itgo-mark.DGSP1YmB.svg" width="14" height="18" alt="">',
+			img: '<img src="/_astro/logo_48x48_transparent.png" width="14" height="14" alt="">',
 		},
 	],
 };
