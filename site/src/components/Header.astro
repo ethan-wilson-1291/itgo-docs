@@ -127,6 +127,27 @@ const greetingSubject = appPage?.greetingSubject ?? 'an ItGo app';
 									you searched for.
 								</p>
 								<div class="search-none-actions">
+									{appPage && <button type="button" class="search-ask is-quiet" data-search-all>
+										<svg
+											class="icon"
+											xmlns="http://www.w3.org/2000/svg"
+											width="1rem"
+											height="1rem"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true"
+										>
+											<rect width="7" height="7" x="3" y="3" rx="1"></rect>
+											<rect width="7" height="7" x="14" y="3" rx="1"></rect>
+											<rect width="7" height="7" x="14" y="14" rx="1"></rect>
+											<rect width="7" height="7" x="3" y="14" rx="1"></rect>
+										</svg>
+										Search all apps
+									</button>}
 									<button type="button" class="search-ask" data-search-ask>
 										<svg
 											class="icon"
@@ -493,6 +514,8 @@ const greetingSubject = appPage?.greetingSubject ?? 'an ItGo app';
 				this.active = -1;
 				this.requestId = 0;
 				this.anchor = null;
+				this.scope = this.dataset.scope ?? '';
+				this.allApps = false;
 
 				const kbd = this.querySelector('[data-search-kbd]');
 				if (kbd && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) kbd.textContent = '⌘K';
@@ -502,9 +525,22 @@ const greetingSubject = appPage?.greetingSubject ?? 'an ItGo app';
 					once: true,
 				});
 				this.querySelector('[data-search-close]').addEventListener('click', () => this.close());
+				this.querySelector('[data-search-all]')?.addEventListener('click', () => {
+					this.allApps = true;
+					this.input.placeholder = this.dataset.placeholderAll ?? '';
+					this.search(this.input.value);
+					this.input.focus();
+				});
 				this.querySelector('[data-search-ask]').addEventListener('click', () => {
 					const query = this.input.value.trim();
 					this.close();
+					const message = `I searched the docs for "${query}" and couldn't find an answer.`;
+					if (window.$crisp && typeof window.$crisp.push === 'function') {
+						window.$crisp.push(['set', 'message:text', [message]]);
+						window.$crisp.push(['do', 'chat:show']);
+						window.$crisp.push(['do', 'chat:open']);
+						return;
+					}
 					window.location.href =
 						'mailto:support@itgo.app' +
 						(query ? `?subject=${encodeURIComponent(`Search: ${query}`)}` : '');
@@ -514,6 +550,10 @@ const greetingSubject = appPage?.greetingSubject ?? 'an ItGo app';
 				});
 				this.dialog.addEventListener('close', () => {
 					document.documentElement.classList.remove('search-open');
+					if (this.allApps) {
+						this.allApps = false;
+						this.input.placeholder = this.dataset.placeholder ?? '';
+					}
 				});
 				this.input.addEventListener('input', () => this.search(this.input.value));
 				this.input.addEventListener('keydown', (event) => this.onKeydown(event));
@@ -603,7 +643,8 @@ const greetingSubject = appPage?.greetingSubject ?? 'an ItGo app';
 					this.showUnavailable();
 					return;
 				}
-				const result = await pagefind.debouncedSearch(term, {}, 120);
+				const filters = this.scope && !this.allApps ? { filters: { app: this.scope } } : {};
+				const result = await pagefind.debouncedSearch(term, filters, 120);
 				if (!result || requestId !== this.requestId) return;
 				const results = await Promise.all(result.results.slice(0, 8).map((item) => item.data()));
 				if (requestId === this.requestId) this.render(results, term);
@@ -648,6 +689,7 @@ const greetingSubject = appPage?.greetingSubject ?? 'an ItGo app';
 				this.unavailable.hidden = true;
 				this.hint.hidden = Boolean(term);
 				this.none.hidden = !term || results.length > 0;
+				this.dialog.querySelector('[data-search-all]')?.toggleAttribute('hidden', this.allApps);
 				this.dialog.querySelector('[data-search-term]').textContent = term;
 				this.input.setAttribute('aria-expanded', String(results.length > 0));
 				this.input.removeAttribute('aria-activedescendant');
