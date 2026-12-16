@@ -3,29 +3,17 @@ interface Props {
 	href: string;
 	app: string;
 	appTo: string;
-	icon: string;
-	icon2x: string;
 	name: string;
 	desc: string;
 	badge?: boolean;
 }
 
-const { href, app, appTo, icon, icon2x, name, desc, badge = false } = Astro.props;
+const { href, app, appTo, name, desc, badge = false } = Astro.props;
 ---
 
 <li>
 	<a class="home-app" href={href} style={`--app: ${app}; --app-to: ${appTo}`}>
 		<span class="home-app-top">
-			<img
-				src={`/_astro/${icon}`}
-				srcset={`/_astro/${icon} 1x, /_astro/${icon2x} 2x`}
-				alt=""
-				loading="lazy"
-				decoding="async"
-				width="48"
-				height="48"
-				class="home-app-logo"
-			/>
 			<svg
 				class="icon home-app-go"
 				xmlns="http://www.w3.org/2000/svg"

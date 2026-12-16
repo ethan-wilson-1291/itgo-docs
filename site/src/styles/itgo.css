@@ -1664,12 +1664,6 @@ starlight-toc a[aria-current='true'] {
 	background-color: color-mix(in srgb, var(--app) 20%, transparent);
 	color: color-mix(in srgb, var(--app) 60%, white);
 }
-.home-app-logo {
-	width: 3rem;
-	height: 3rem;
-	box-shadow: 0 0 0 1px color-mix(in srgb, var(--sl-color-gray-5) 70%, transparent);
-	border-radius: 12px;
-}
 .home-app-badge {
 	color: #303030;
 	background-color: #e3effd;

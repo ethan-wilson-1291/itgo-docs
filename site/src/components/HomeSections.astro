@@ -7,8 +7,6 @@ const itgoSalesApps = [
 		href: '/bulk-price-editor-itgo',
 		app: '#c98500',
 		appTo: '#e8641c',
-		icon: 'itgo-b2b-onboarding.B_gSNpEO_2qWR8g.webp',
-		icon2x: 'itgo-b2b-onboarding.B_gSNpEO_Z2oImRe.webp',
 		name: 'SA Bulk Product Editor & Price',
 		desc: 'Bulk price editor, bulk edit products, schedule & auto-revert',
 		badge: true,
@@ -17,10 +15,9 @@ const itgoSalesApps = [
 ---
 
 <div class="home not-content">
-	<section class="home-wrap home-apps-section" aria-labelledby="home-apps-title">
-		<h2 id="home-apps-title" class="home-title">Browse by app</h2>
+	<section class="home-wrap home-apps-section">
 		<div class="home-brand">
-			<h3 class="home-brand-name">ItGoSales</h3>
+			<h3 class="home-brand-name">Shopify Apps</h3>
 			<ul class="home-apps">
 				{itgoSalesApps.map((app) => (
 					<AppCard {...app} />
