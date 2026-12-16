@@ -90,11 +90,11 @@ const appPage =
 	(isBulkPriceEditor || isPrivacyPolicy) && markdownSource
 		? {
 				breadcrumbHref: isPrivacyPolicy ? privacyPolicyNav.href : '/bulk-price-editor-itgo',
-				breadcrumb: isPrivacyPolicy ? privacyPolicyNav.label : 'ItGo Bulk Price Editor',
-				crumbs: isPrivacyPolicy ? 'Privacy Policy' : 'Bulk Price Editor',
+				breadcrumb: isPrivacyPolicy ? privacyPolicyNav.label : 'ItGo Bulk Product Editor',
+				crumbs: isPrivacyPolicy ? 'Privacy Policy' : 'Bulk Product Editor',
 				appFilter: isBulkPriceEditor ? 'bulk-price-editor-itgo' : undefined,
-				title: isAppHome ? 'Welcome to ItGo Bulk Price Editor' : entry.data.title,
-				listingName: isAppHome ? 'SA Bulk Product Editor & Price' : undefined,
+				title: isAppHome ? 'Welcome to ItGo Bulk Product Editor' : entry.data.title,
+				listingName: isAppHome ? 'Bulk Product Editor' : undefined,
 				listingHref: isAppHome
 					? 'https://apps.shopify.com/bulk-price-editor-itgo?utm_source=itgo-docs&utm_medium=app-home&utm_campaign=bulk-price-editor-itgo'
 					: undefined,
@@ -117,7 +117,7 @@ const appPage =
 				data-markdown={appPage.markdown}
 				data-copy-text="Copy page"
 				data-copied-text="Copied"
-				data-report-scope={isPrivacyPolicy ? 'ItGo' : 'Bulk Price Editor docs'}
+				data-report-scope={isPrivacyPolicy ? 'ItGo' : 'Bulk Product Editor docs'}
 			>
 				<button type="button" class="page-actions-copy" data-copy>
 					<svg
@@ -422,7 +422,7 @@ const appPage =
 
 				this.querySelector('[data-report-issue]')?.addEventListener('click', () => {
 					if (details) details.open = false;
-					const scope = this.dataset.reportScope ?? 'Bulk Price Editor docs';
+					const scope = this.dataset.reportScope ?? 'Bulk Product Editor docs';
 					const subject = `Report an issue: ${scope}`;
 					if (window.$crisp && typeof window.$crisp.push === 'function') {
 						window.$crisp.push(['set', 'message:text', [subject]]);

@@ -5,7 +5,7 @@ A clone of [docs.itgo.app](https://docs.itgo.app), built with the workspace
 
 ## Scope
 
-- English homepage, the Bulk Price Editor landing page (`/bulk-price-editor-itgo/`), its Getting
+- English homepage, the Bulk Product Editor landing page (`/bulk-price-editor-itgo/`), its Getting
   started (`/bulk-price-editor-itgo/getting-started/`), What's New
   (`/bulk-price-editor-itgo/whats-new/`), Create a task
   (`/bulk-price-editor-itgo/create-a-task/overview/`), Field guides
@@ -17,7 +17,7 @@ A clone of [docs.itgo.app](https://docs.itgo.app), built with the workspace
 - Markup, custom CSS, Inter font files, app icons, and agent avatars mirror the live pages.
 - Pagefind search, light/system/dark theme switch, the chat greeting, the app directory, support
   section, and site footer are functional.
-- Bulk Price Editor pages include the live page's app switcher, full section sidebar, page actions
+- Bulk Product Editor pages include the live page's app switcher, full section sidebar, page actions
   (“Copy page”, “Open in Claude”, “Open in ChatGPT”), table of contents, and page feedback. The
   landing page's dashboard screenshot is omitted; the Getting started, What's New, Create a task,
   Field guides, and Manage tasks pages' screenshots are included.

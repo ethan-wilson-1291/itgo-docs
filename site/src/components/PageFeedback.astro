@@ -7,7 +7,7 @@ interface Props {
 
 const { variant } = Astro.props;
 const { entry } = Astro.locals.starlightRoute;
-const reportScope = isPrivacyPolicyPage(entry.id) ? 'ItGo' : 'Bulk Price Editor docs';
+const reportScope = isPrivacyPolicyPage(entry.id) ? 'ItGo' : 'Bulk Product Editor docs';
 ---
 
 <section
@@ -62,7 +62,7 @@ const reportScope = isPrivacyPolicyPage(entry.id) ? 'ItGo' : 'Bulk Price Editor 
 
 			const scope =
 				target.closest('[data-report-scope]')?.getAttribute('data-report-scope') ??
-				'Bulk Price Editor docs';
+				'Bulk Product Editor docs';
 			report(`Report an issue: ${scope}`);
 		});
 	})();

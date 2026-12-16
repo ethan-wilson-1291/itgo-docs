@@ -30,10 +30,10 @@ export function getAppPageData(entryId: string) {
 export const appPages: Record<string, AppPageData | undefined> = {
 	'bulk-price-editor-itgo': {
 		scope: 'bulk-price-editor-itgo',
-		searchPlaceholder: 'Search Bulk Price Editor',
-		searchHint: 'Search guides in Bulk Price Editor.',
+		searchPlaceholder: 'Search Bulk Product Editor',
+		searchHint: 'Search guides in Bulk Product Editor.',
 		installHref:
 			'https://apps.shopify.com/bulk-price-editor-itgo?utm_source=itgo-docs&utm_medium=header&utm_campaign=bulk-price-editor-itgo',
-		greetingSubject: 'Bulk Price Editor',
+		greetingSubject: 'Bulk Product Editor',
 	},
 };

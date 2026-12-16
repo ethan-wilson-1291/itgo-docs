@@ -1,4 +1,4 @@
-// Sidebar and app-switcher data cloned from the live ItGo Bulk Price Editor docs page.
+// Sidebar and app-switcher data cloned from the live ItGo Bulk Product Editor docs page.
 // Icons are the inline SVGs used by https://docs.itgo.app/bulk-price-editor-itgo.
 
 export interface NavLink {
@@ -35,15 +35,15 @@ export interface AppSwitcherData {
 
 export const appSwitcher: AppSwitcherData = {
 	appId: 'bulk-price-editor-itgo',
-	label: 'Bulk Price Editor',
-	title: 'ItGo Bulk Price Editor',
+	label: 'Bulk Product Editor',
+	title: 'ItGo Bulk Product Editor',
 	color: '#c98500',
 	icon: '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="1rem" height="1rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z"/><path d="M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193"/><circle cx="10.5" cy="6.5" r=".5" fill="currentColor"/></svg>',
 	items: [
 		{
 			href: '/bulk-price-editor-itgo',
-			title: 'ItGo Bulk Price Editor',
-			name: 'Bulk Price Editor',
+			title: 'ItGo Bulk Product Editor',
+			name: 'Bulk Product Editor',
 			color: '#c98500',
 			icon: '<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="0.875rem" height="0.875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z"/><path d="M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193"/><circle cx="10.5" cy="6.5" r=".5" fill="currentColor"/></svg>',
 		},
@@ -77,7 +77,7 @@ export const privacyPolicyAppSwitcher: AppSwitcherData = {
 export const sidebarNav: { top: NavLink[]; sections: NavSection[] } = {
 	top: [
 		{
-			label: 'Welcome to ItGo Bulk Price Editor',
+			label: 'Welcome to ItGo Bulk Product Editor',
 			href: '/bulk-price-editor-itgo',
 			icon: '<svg class="icon nav-icon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>',
 		},
