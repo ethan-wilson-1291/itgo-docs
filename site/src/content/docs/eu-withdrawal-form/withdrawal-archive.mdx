@@ -1,0 +1,124 @@
+---
+title: 'Withdrawal Archive'
+description: 'How the withdrawal archive (BASIC+) works: what gets archived, the daily run, the Archive page, PDF export, retention and purge — plus how it relates to automatic deletion and the data export.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/withdrawal-management
+  label: 'Withdrawal Management'
+next:
+  link: /eu-withdrawal-form/settings
+  label: 'Understanding Settings'
+head:
+  - tag: title
+    content: 'Withdrawal Archive – EU Withdrawal Form'
+---
+
+Goal: keep completed withdrawals as documents instead of deleting them — without leaving years of old requests in the **Withdrawals** list.
+
+The archive is a **BASIC+** feature. While it is active, the app moves older, completed requests out of the Withdrawals list into an encrypted, versioned archive in the EU, where they stay readable on their own **Archive** page. Automatic deletion does not run while the archive is enabled.
+
+## What gets archived
+
+- Only **completed** requests — status **Closed**, **Declined** or **Canceled**.
+- The daily archive run picks up completed requests that are **at least 6 months old**.
+- Requests that are still **Requested** or **Open** are never archived; they stay in the Withdrawals list until you complete them.
+- A request that is still flagged for manual review is archived only after that flag is cleared.
+- Archived records keep all their data, including the delivery status of the customer email and the audit trail. The row disappears from the **Withdrawals** list.
+
+The app archives automatically once per day.
+
+## Enable the archive
+
+Settings → **Legal** → **Withdrawal archive**. Toggle and retention period are **BASIC+**; below that the page shows an upgrade banner.
+
+Automatic deletion and the archive are mutually exclusive:
+
+- Enabling the archive switches **automatic deletion off** — the app confirms it is "switched off while the archive is enabled".
+- Switching the archive off switches **automatic deletion back on** with the stored retention period; nothing is deleted before a fresh 14-day warning email has been delivered. Requests already in the archive stay there and are not archived twice when you switch the archive on again.
+
+## Archive requests manually
+
+You do not have to wait for the 6-month run:
+
+1. Open **Withdrawals** and select the requests.
+2. Choose the bulk action **Archive** and confirm.
+
+Only completed requests are archived. Requests that are not completed are skipped, and the app reports how many were skipped. The bulk action needs BASIC+ and an enabled archive; otherwise the app shows a message instead of archiving.
+
+## The Archive page
+
+**Archive** in the left navigation lists the archived requests:
+
+- **Search**: by customer, ID or order number; the page-size selector is the only other control.
+- **Detail page**: click a record for the full data — customer, items, notes, email status and (where your plan includes it) the audit trail.
+- **Export PDF**: every archived record has its own PDF export (`withdrawal-<id>.pdf`), the same document as for a regular withdrawal.
+- A single archived record **cannot be deleted individually**. Records leave the archive when their retention period ends, or through the Danger Zone purge.
+- **Empty state**: if nothing has been archived yet, the page says so and explains that completed requests older than 6 months show up after the next archive run.
+- If the archive is **not enabled**, the page offers to enable it and links to Settings; on a plan below Basic it shows the upgrade banner instead.
+
+## Retention and purge
+
+| Setting              | Description                                          | Default | Plan   |
+| -------------------- | ---------------------------------------------------- | ------- | ------ |
+| **Retention period** | How long archived batches are kept: 6, 8 or 10 years | 8 years | BASIC+ |
+
+- Each daily run also removes batches whose retention period has expired; those records are permanently deleted.
+- The **Danger Zone** has a separate purge that permanently removes **all** archived batches, including earlier versions. There is no way to restore them.
+
+## A short section on automatic deletion
+
+Automatic deletion is a setting under Settings → **Legal**: while **Automatic deletion of withdrawals** is on, the app deletes requests strictly by age, regardless of status, so an old request that was never completed is deleted as well. The archive exists as the alternative to it.
+
+| Setting                                                                                         | Description                                                                                                                                                            | Default | Plan                                                                       |
+| ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------- |
+| **Automatic deletion of withdrawals** (while off: **Enable automatic deletion of withdrawals**) | Deletes requests older than the retention period — each one only after a 14-day warning email has been delivered; deletion runs only while this setting is switched on | —       | All plans: cannot be switched off once on (FREE: period fixed at 6 months) |
+| **Retention period**                                                                            | 6, 12 or 24 months                                                                                                                                                     | —       | BASIC+ (change)                                                            |
+
+- Once on, automatic deletion **cannot be switched off** on any plan. To keep requests longer than 24 months, switch to the archive (BASIC+); the **Enable archive** button sits under the retention period. On the **Free** plan the period is fixed at 6 months.
+- Shops that switched automatic deletion off before this rule keep that setting until they switch automatic deletion or the archive on.
+- **Nothing is deleted before a warning email has been sent and delivered.** The app deletes a request only once the warning reached at least one notification address (Settings → **Notifications**). If no address is configured, nothing is deleted; if the mail cannot be delivered, the app discards the warning and announces it again later.
+- If you change the period, the app sends a **new warning** ("Retention changed: …") instead of deleting on the old schedule.
+- The warning email links to the data export and to the archive, so you can keep a copy or switch to archiving before the deadline.
+
+## Archived data, export and erasure requests
+
+- The **data export** (Settings → Legal → **Data export**) contains all your requests, **including archived ones**. Archived requests appear as `<archived-withdrawal>` elements with an `archived-at` attribute, after the regular `<withdrawal>` elements. A single record can still be exported as PDF from the Archive page.
+- The export is free on **every plan**, and the deletion-warning email links to it.
+- On a customer erasure request, the contact details in archived records are pseudonymized by the next daily archive run.
+
+## Troubleshooting
+
+### I don't see the archive
+
+The feature and its settings need **BASIC+**. Enable it under Settings → Legal → **Withdrawal archive**.
+
+### A request was not archived
+
+Check the status first: only **Closed**, **Declined** and **Canceled** requests are archived, and the daily run only picks them up once they are at least **6 months** old. A pending manual-review flag also delays archiving. Until then the request stays in the Withdrawals list.
+
+### The Archive page is empty
+
+Nothing has been archived yet: either no completed request is older than 6 months, or the archive was just enabled. Wait for the next run or use the **Archive** bulk action.
+
+### A request disappeared from the Withdrawals list
+
+It was archived, not deleted. Open **Archive** to find it — filtered by the same customer, ID or order number.
+
+### Where are the archived requests in my exported XML file?
+
+Archived requests are listed as `<archived-withdrawal archived-at="…">` elements after the regular `<withdrawal>` elements. They contain the same fields. Exports created before this change did not include them; create a new export.
+
+### The archive switched itself off
+
+A downgrade below Basic switches the archive off and automatic deletion applies again. Nothing is deleted until a fresh 14-day warning email has been delivered, and the archived batches reappear once you upgrade and enable the archive again.
+
+### I purged the archive by mistake
+
+Neither the Danger Zone purge nor an expired retention period can be undone. Keep your own copy (data export, PDF exports) of anything you still need.
+
+## Further Reading
+
+- [Understanding Settings](/eu-withdrawal-form/settings)
+- [Withdrawal Management](/eu-withdrawal-form/withdrawal-management)
+- [FAQ](/eu-withdrawal-form/faq)
+- [Glossary](/eu-withdrawal-form/glossary)

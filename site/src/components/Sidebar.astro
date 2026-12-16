@@ -2,32 +2,43 @@
 import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
 import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
 import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
-import { isBulkPriceEditorPage, isPrivacyPolicyPage } from '../data/app-pages';
+import {
+	isBulkPriceEditorPage,
+	isEuWithdrawalFormPage,
+	isPrivacyPolicyPage,
+} from '../data/app-pages';
 import {
 	appSwitcher,
 	privacyPolicyAppSwitcher,
 	privacyPolicyNav,
 	sidebarNav,
 } from '../data/bulk-price-editor-nav';
+import { euAppSwitcher, euSidebarNav } from '../data/eu-withdrawal-form-nav';
 import AppSwitcherItem from './AppSwitcherItem.astro';
 
 const { starlightRoute } = Astro.locals;
 const { entry, sidebar } = starlightRoute;
 
-const isAppPage = isBulkPriceEditorPage(entry.id);
+const isAppPage = isBulkPriceEditorPage(entry.id) || isEuWithdrawalFormPage(entry.id);
 const isPrivacyPolicy = isPrivacyPolicyPage(entry.id);
+const isEuWithdrawalForm = isEuWithdrawalFormPage(entry.id);
 const isDocPage = isAppPage || isPrivacyPolicy;
-const activeAppSwitcher = isPrivacyPolicy ? privacyPolicyAppSwitcher : appSwitcher;
+const activeAppSwitcher = isPrivacyPolicy
+	? privacyPolicyAppSwitcher
+	: isEuWithdrawalForm
+		? euAppSwitcher
+		: appSwitcher;
+const activeSidebarNav = isEuWithdrawalForm ? euSidebarNav : sidebarNav;
 const appSwitcherItems = activeAppSwitcher.items.filter(
-	(item) => item.href !== '/privacy-policy' && item.href !== '/',
+	(item) => item.href !== '/privacy-policy' && item.href !== '/'
 );
 const appSwitcherExtra = activeAppSwitcher.items.filter(
-	(item) => item.href === '/privacy-policy' || item.href === '/',
+	(item) => item.href === '/privacy-policy' || item.href === '/'
 );
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isCurrent = (href: string) => href.replace(/\/+$/, '') === currentPath;
 const isAppCurrent = (href: string) =>
-	href === '/bulk-price-editor-itgo'
+	href === '/bulk-price-editor-itgo' || href === '/eu-withdrawal-form'
 		? isCurrent(href) || currentPath.startsWith(`${href}/`)
 		: isCurrent(href);
 ---
@@ -86,7 +97,7 @@ const isAppCurrent = (href: string) =>
 			</ul>
 		) : (
 			<ul class="nav-list nav-root">
-				{sidebarNav.top.map((item) => <li>
+				{activeSidebarNav.top.map((item) => <li>
 					<a
 						href={item.href}
 						class="nav-link"
@@ -96,35 +107,36 @@ const isAppCurrent = (href: string) =>
 						<span>{item.label}</span>
 					</a>
 				</li>)}
-				{sidebarNav.sections.filter((section) => !section.hidden).map((section, index) => <li
-					class="nav-section"
-					data-section={section.label}
-				>
-					<button
-						type="button"
-						class="nav-section-label"
-						aria-expanded="true"
-						aria-controls={`nav-section-${index + 1}`}
-						data-section-toggle
-					>
-						<span>{section.label}</span>
-						<Fragment set:html={section.icon} />
-					</button>
-					<div id={`nav-section-${index + 1}`} class="nav-section-body">
-						<ul class="nav-list">
-							{section.items.filter((item) => !item.hidden).map((item) => <li>
-								<a
-									href={item.href}
-									class="nav-link"
-									aria-current={isCurrent(item.href) ? 'page' : undefined}
-								>
-									<Fragment set:html={item.icon} />
-									<span>{item.label}</span>
-								</a>
-							</li>)}
-						</ul>
-					</div>
-				</li>)}
+				{activeSidebarNav.sections
+					.filter((section) => !section.hidden)
+					.map((section, index) => <li class="nav-section" data-section={section.label}>
+						<button
+							type="button"
+							class="nav-section-label"
+							aria-expanded="true"
+							aria-controls={`nav-section-${index + 1}`}
+							data-section-toggle
+						>
+							<span>{section.label}</span>
+							<Fragment set:html={section.icon} />
+						</button>
+						<div id={`nav-section-${index + 1}`} class="nav-section-body">
+							<ul class="nav-list">
+								{section.items
+									.filter((item) => !item.hidden)
+									.map((item) => <li>
+										<a
+											href={item.href}
+											class="nav-link"
+											aria-current={isCurrent(item.href) ? 'page' : undefined}
+										>
+											<Fragment set:html={item.icon} />
+											<span>{item.label}</span>
+										</a>
+									</li>)}
+							</ul>
+						</div>
+					</li>)}
 			</ul>
 		)}
 

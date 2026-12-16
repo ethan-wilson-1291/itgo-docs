@@ -1,0 +1,125 @@
+---
+title: 'Form Integration: Overview'
+description: 'Comparison of all integration methods for the withdrawal form with decision guide.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/installation
+  label: 'Install the App'
+next:
+  link: /eu-withdrawal-form/quickstart-withdrawal-form
+  label: 'Quick Start: Enable Withdrawal Form'
+head:
+  - tag: title
+    content: 'Form Integration: Overview – EU Withdrawal Form'
+---
+
+The EU Withdrawal Button App offers several ways to integrate the withdrawal form into your store. All of them use the same form; only the entry point differs.
+
+**App block** = a building block you add to a page in the theme editor. **App embed** = a switch in the theme editor that adds the button to all pages. You never need code — the [Glossary](/eu-withdrawal-form/glossary) explains the other technical terms.
+
+## The Withdrawal Form
+
+The form itself is hosted by the app and embedded into your store as an embedded window (the technical term is "iframe"). It contains:
+
+- **Name** (required) and **Email** (required) fields
+- **Order Number** field — shown when the **order lookup** is enabled; the order lookup checks your shop for the order and loads its items into the form (orders up to 60 days old by default, older ones only with the `read_all_orders` permission)
+- **Purchased items** list with quantity selector — loaded from the order; items already returned are shown as "(n Returning)"
+- **Order notes** and **manual item entry** (can be hidden)
+- **Privacy Policy link** (shown when you configure it in Settings)
+- Optional **review step** ("Please review your information") before submitting
+- Optional **"Start Return Request" link** on fulfilled orders (when you configure a Return Request URL)
+- GDPR checkbox with privacy policy link (per-locale text)
+
+Supported languages (24): German, English, Spanish, French, Dutch, Italian, Polish, Swedish, Norwegian, Danish, Portuguese, Finnish, Greek, Czech, Slovak, Slovenian, Croatian, Hungarian, Romanian, Bulgarian, Estonian, Latvian, Lithuanian, Maltese. The language is auto-detected from the customer's browser.
+
+## Quick Overview
+
+| Method                                                               | Where it appears                                           | Setup                          | Suitable For                                  |
+| -------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------ | --------------------------------------------- |
+| [Inline Form](/eu-withdrawal-form/inline-form)                       | Form on a dedicated page (e.g. `/pages/widerruf-formular`) | Theme editor: add app block    | Permanent URL for footer, legal texts, emails |
+| [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page) | Ready-made page at `/apps/withdrawal`                      | None - the app serves it       | Permanent URL without theme work              |
+| [App Embed Button](/eu-withdrawal-form/app-embed)                    | Floating button + overlay on all pages                     | Theme editor: enable app embed | Constant availability                         |
+| [Thank You Page Button](/eu-withdrawal-form/thank-you-button)        | Button on the checkout thank you page                      | Checkout editor: add app block | Post-purchase moment                          |
+| [Style Footer Link as Button](/eu-withdrawal-form/style-form-link)   | Existing footer/menu link becomes a button                 | Theme editor: enable app embed | Link styling without code                     |
+| [Legacy Theme Link](/eu-withdrawal-form/legacy-themes)               | Any link with `#eu-withdrawal=open` opens the overlay      | URL or HTML link               | Older themes without app blocks               |
+
+> **Trigger button (section block):** The _Withdrawal Button [Trigger]_ section block opens the withdrawal form in its own overlay. It works standalone without the App Embed; enabling the App Embed additionally adds the floating button. Set its **Button Text** to `-` (or leave it empty) to show the text in the shopper's storefront language; any other text is shown as entered in every language.
+
+## Method Comparison
+
+| Feature       | Inline Form                         | App Embed Button      | Thank You Button         | Legacy Link                          |
+| ------------- | ----------------------------------- | --------------------- | ------------------------ | ------------------------------------ |
+| Placement     | Dedicated page                      | Floats on all pages   | Thank you page           | Freely selectable                    |
+| Permanent URL | Yes (`/pages/...`)                  | No                    | No                       | No — same-page anchor on embed pages |
+| Overlay       | No                                  | Yes                   | No (opens page)          | Yes                                  |
+| Navigation    | Menu link (auto or manual)          | Not needed            | Not needed               | Menu or manual code insertion        |
+| Theme Type    | OS 2.0 (all themes with app blocks) | OS 2.0                | All (checkout)           | All (including legacy)               |
+| Configuration | Theme editor settings               | Theme editor settings | Checkout editor settings | Theme editor embed settings          |
+
+## What the Form Looks Like
+
+|                                              Inline Form (on a page)                                              |                                              App Embed Button (overlay)                                              |
+| :---------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------: |
+| <img src="/_astro/form_inline_shop.png" alt="Withdrawal form on the shop page" loading="lazy" decoding="async" /> | <img src="/_astro/popup_shop_hero.png" alt="Withdrawal form in the popup overlay" loading="lazy" decoding="async" /> |
+
+## Recommended Setup
+
+1. [Enable App Embed Button](/eu-withdrawal-form/app-embed) — constant availability on all pages.
+2. Additionally [Set Up Inline Form](/eu-withdrawal-form/inline-form) — permanent URL for footer, email signatures, legal notices. Without theme work: the [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page) at `/apps/withdrawal`.
+3. Link the page in the footer menu and [Style Link as Button](/eu-withdrawal-form/style-form-link).
+4. Optional: [Thank You Page Button](/eu-withdrawal-form/thank-you-button) for the post-purchase moment.
+
+For older themes: [Legacy Themes: Integrate Form](/eu-withdrawal-form/legacy-themes).
+
+## Form Options You Can Configure
+
+Most options exist in two places that complement each other:
+
+**In the theme editor (per widget):**
+
+| Setting                                                     | Default                      |
+| ----------------------------------------------------------- | ---------------------------- |
+| Show heading / heading text / description                   | On / locale default          |
+| Form title tag (h2 or p, global)                            | h2 (follows the app default) |
+| Show order number field (order lookup)                      | On                           |
+| Require order number                                        | On                           |
+| Hide order notes & manual entry                             | Off                          |
+| Require items field                                         | Off                          |
+| Confirmation step (review before submit)                    | Off                          |
+| Colors (button, background, text), border radius, max width | Black/white, 8px, 700px      |
+| Hide outside EU (Grow plan)                                 | Off                          |
+
+**In the app settings (global, apply to every widget):**
+
+- Require valid order number and email (Settings > Return Rules & Automation) — **overrides** the widget setting
+- Order age limit, grace period, working-day extension (Basic+)
+- Withdrawal exemptions per product tag (Basic+)
+- EU-only blocking (Grow+)
+- Custom form translations (Basic+), custom CSS (Grow+)
+- Form title tag: global default h2 or p for all blocks (Settings > Form title tag (SEO))
+
+> **Note:** The app setting "Require valid order number and email" overrides the widget setting. If the app setting is active, the order number is required regardless of the widget setting.
+
+## FAQ
+
+### Can I change the button appearance?
+
+Yes. In the theme editor under App Embeds, click on the settings of the Withdrawal Button and customize color, text and position.
+
+### What happens when switching themes?
+
+App blocks and app embeds are theme-specific. After a theme change, you need to re-integrate in the new theme.
+
+### Can I combine multiple methods?
+
+Yes. This is even recommended. See [Inline Form](/eu-withdrawal-form/inline-form) and [App Embed](/eu-withdrawal-form/app-embed).
+
+## Further Reading
+
+- [Set Up Inline Form](/eu-withdrawal-form/inline-form)
+- [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page)
+- [Enable App Embed Button](/eu-withdrawal-form/app-embed)
+- [Legacy Themes: Integrate Form](/eu-withdrawal-form/legacy-themes)
+- [Style Footer Link as Button](/eu-withdrawal-form/style-form-link)
+- [First Steps](/eu-withdrawal-form/first-steps)
+- [Troubleshooting](/eu-withdrawal-form/troubleshooting)

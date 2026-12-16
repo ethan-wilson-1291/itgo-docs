@@ -1,0 +1,101 @@
+---
+title: 'Canvas Themes: Link the Withdrawal Page'
+description: "For stores edited in Shopify's new Canvas theme editor without app block support: link the hosted withdrawal page in the footer and highlight it as a button with CSS."
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/legacy-themes
+  label: 'Legacy Themes: Integrate Form'
+next:
+  link: /eu-withdrawal-form/style-form-link
+  label: 'Style Footer Link as Button'
+head:
+  - tag: title
+    content: 'Canvas Themes: Link the Withdrawal Page – EU Withdrawal Form'
+---
+
+Shopify's new theme editor **Canvas** does not support app blocks yet, so the [Inline Form](/eu-withdrawal-form/inline-form) block is not available there. Use the [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page) instead: the app already serves it at `/apps/withdrawal` in every store, without any theme work.
+
+Goal: A highlighted "Cancel contract" button in your footer opens the withdrawal form.
+
+Time: approx. 5 minutes.
+
+## Step 1: Check the Withdrawal Page
+
+Open `https://<your-shop-domain>/apps/withdrawal` in your browser, e.g. `https://your-shop.myshopify.com/apps/withdrawal`. You see your theme's header and footer, the heading and the withdrawal form.
+
+The page needs no setup. It exists as long as the app is installed.
+
+## Step 2: Add the Footer Link
+
+Menus are managed in the Shopify admin, independent of the theme editor:
+
+1. Go to **Online Store > Navigation**.
+2. Open the menu your footer shows (usually **Footer menu**).
+3. Click **Add menu item**.
+4. Name: e.g. "Cancel contract". Link: `/apps/withdrawal`.
+5. Click **Save menu**.
+
+Open your store and check that the link appears in the footer. If it does not, select this menu in your footer's settings in the theme editor.
+
+## Step 3: Highlight the Link as a Button
+
+The CSS below turns every link to `/apps/withdrawal` into a button. The link keeps working, only its appearance changes.
+
+1. Open your theme in the theme editor.
+2. Open the custom CSS setting: for the whole theme, or for the footer section only. With the footer section, only the footer link becomes a button; with the whole theme, every link to the page does (e.g. also in the header menu).
+3. Paste:
+
+```css
+body a[href*='/apps/withdrawal'] {
+	display: inline-block;
+	padding: 10px 24px;
+	background: #000000;
+	color: #ffffff;
+	border-radius: 8px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+body a[href*='/apps/withdrawal']:hover {
+	opacity: 0.85;
+}
+```
+
+4. Save.
+
+Adjust the colors (`background`, `color`), the size (`padding`) and the corners (`border-radius`) to your design. If your editor has no custom CSS field yet, skip this step: the plain footer link works the same way.
+
+## Step 4: Test
+
+1. Open your store in an incognito window.
+2. Click the button in the footer.
+3. The withdrawal page opens with the form. Submit a test withdrawal if you like and check that it appears in the app.
+
+## Optional: Button on the Thank You Page
+
+The [Thank You Page Button](/eu-withdrawal-form/thank-you-button) is a checkout extension and works independent of the theme editor. Set its **Form page path** to `/apps/withdrawal` so it opens the hosted page.
+
+## FAQ
+
+### Can I set the page language?
+
+Yes. `/apps/withdrawal?locale=de` always opens German, `/apps/withdrawal?locale=en` always English. Without a parameter the page follows the storefront language. See [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page#hosted-withdrawal-page-language).
+
+### The link is not styled as a button. What now?
+
+1. Check that the menu item links exactly to `/apps/withdrawal`.
+2. Check that the CSS is saved in the published theme.
+3. If your theme's own link styles win, add `!important` to the values, e.g. `background: #000000 !important;`.
+4. Test in an incognito window.
+
+### Can I use the Inline Form later?
+
+Yes. Once Canvas supports app blocks, you can switch to the [Inline Form](/eu-withdrawal-form/inline-form). The hosted page keeps working in parallel.
+
+## Further Reading
+
+- [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page)
+- [Form Integration: Overview](/eu-withdrawal-form/form-integration)
+- [Style Footer Link as Button](/eu-withdrawal-form/style-form-link)
+- [Thank You Page Button](/eu-withdrawal-form/thank-you-button)

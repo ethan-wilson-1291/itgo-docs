@@ -1,0 +1,153 @@
+---
+title: 'Troubleshooting'
+description: 'Solutions for common problems with form display, domain verification, email delivery and order queries.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/glossary
+  label: 'Glossary'
+next:
+  link: /eu-withdrawal-form/faq
+  label: 'FAQ'
+head:
+  - tag: title
+    content: 'Troubleshooting – EU Withdrawal Form'
+---
+
+If something isn't working, work through this page from top to bottom.
+
+Rule: First check, then save, then reload the page.
+
+> **How to use:** This page is for **symptoms** ("form not visible", "email not arriving"). For general questions about how the app works, plans or data, see the [FAQ](/eu-withdrawal-form/faq).
+
+## Form Not Displayed in Store
+
+Check:
+
+1. Is the app block **Withdrawal Form - Inline** inserted in the correct page template (`page.widerruf`, not the default `page` template)?
+2. Is the withdrawal page assigned to that template (Online Store > Pages > Theme template)?
+3. Was the theme saved after insertion?
+4. If App Embed is used: Is the embed **Withdrawal Button** enabled (Theme editor > App Embeds)?
+
+Quick test:
+
+1. Save the theme.
+2. Open the store in an incognito window.
+3. Check the homepage and the withdrawal page.
+
+Common causes:
+
+- Block added to the wrong template (e.g. default `page` template or a different page)
+- Theme switched in the meantime — app blocks/embeds are theme-specific and must be re-added
+- Browser cache — test in incognito first
+
+## Onboarding Doesn't Recognize the Form Block
+
+The onboarding wizard verifies that the form widget was actually added to the theme ("Withdrawal form widget not detected in the template. Please verify you added the 'Withdrawal Form - Inline' app block and clicked Save in the theme editor.").
+
+Check:
+
+1. Was the correct template edited (the new `widerruf` template, not the default page template)?
+2. Does the page `widerruf-formular` exist?
+3. Save the theme editor and reload the page, then confirm again.
+4. If it still fails, skip the step and continue — you can verify manually later.
+
+## Custom Sender Domain Stays Pending
+
+Check:
+
+1. Are all 3 DNS records (CNAME) entered exactly as shown (Type, Name, Value)?
+2. Has enough time passed for DNS propagation (can take up to 72 hours)?
+3. Click **Check Status** again.
+
+Typical causes:
+
+- DNS record name was truncated or the value contains trailing dots/spaces
+- Records added to the wrong domain
+- DNS change hasn't propagated worldwide yet
+
+## Sender Email Won't Save
+
+Possible causes:
+
+- Domain not verified (status must be **Verified**)
+- Email domain doesn't match the registered domain (must end with `@yourdomain.com`)
+- Invalid email format
+
+## Customers Don't Receive Confirmation Email
+
+Check:
+
+1. The setting **"Send confirmation email to customers"** is enabled (Settings > Email Sender Settings).
+2. The Confirmation template is saved in the email editor (subject + content non-empty).
+3. Sender settings are valid (custom sender only used when the domain is verified).
+4. Recipient's spam folder.
+
+If the email still doesn't arrive:
+
+1. Test with a different recipient address (some mail servers reject test addresses).
+2. Temporarily remove a custom sender email and test again (the app falls back to `no-reply@euwiderrufsbutton.com`).
+3. Check the withdrawal detail page: the email status shows "Confirmation email was sent" or "Email delivery pending or failed".
+
+Delivery monitoring: the app tracks email delivery via AWS SES (delivered/bounced/complained). If a customer's email bounces, no further emails can be sent to that address.
+
+## Order Lookup Not Working as Expected
+
+Check:
+
+1. Email and order number match the order exactly (case-insensitive email, order number without `#` works).
+2. The order is not older than 60 days (unless the `read_all_orders` permission was granted in Settings > Return Rules & Automation).
+3. "Require valid order number and email" is set as intended.
+4. The customer may have entered a different email than the one used for the order.
+
+## Approval / Denial Email Not Sent
+
+Check:
+
+1. The plan requirement: status emails require the Basic plan (or a shop with 3+ withdrawals).
+2. No status email was already sent for this withdrawal ("Email already sent for this action").
+3. The customer's email has not bounced ("Email could not be delivered. No further emails possible.").
+4. The Approval/Rejection template exists for the customer's language (otherwise the default is used).
+
+<a id="test-mode"></a>
+
+## Test Mode
+
+If the storefront form shows the amber banner "Test mode active – This form is running in test mode.":
+
+1. Your shop is still in test mode — the banner is there so you can test the form before customers see it live.
+2. When you are done testing, deactivate test mode **for free** in the app: Settings > Pricing > "Deactivate test mode" (or "Activate Form"). No plan required.
+3. If the button is missing, contact support — some shops are exempted for review reasons and need manual activation.
+
+## Webhooks Not Delivered
+
+Check:
+
+1. Your endpoint returns 2xx and is reachable over HTTPS (no private/localhost addresses allowed).
+2. The configured API key header matches what your endpoint expects (value is write-only — re-enter it to change).
+3. At least one event type is selected and the webhook is enabled.
+4. Delivery retries: EventBridge retries up to 10 times over 24 hours — check your endpoint logs.
+
+## FAQ
+
+### I see the block in the theme editor but not in the store. Why?
+
+Usually the wrong template was edited or the theme was not saved. Also check that the page uses the template with the block.
+
+### How long does domain verification take?
+
+It depends on the DNS provider. Usually minutes to hours, but it can take up to 72 hours.
+
+### Should I check the app or theme first when having problems?
+
+Always check the theme status and saved settings first — most display problems are theme-related.
+
+### My changes in the app don't appear on the storefront.
+
+The embedded form uses a short-lived settings cache (a few minutes). Hard-reload the storefront page; changes apply automatically afterwards.
+
+## Further Reading
+
+- [Quick Start: Enable Withdrawal Form](/eu-withdrawal-form/quickstart-withdrawal-form)
+- [Set Up Email Templates](/eu-withdrawal-form/email-templates)
+- [Understanding Settings](/eu-withdrawal-form/settings)
+- [FAQ](/eu-withdrawal-form/faq)

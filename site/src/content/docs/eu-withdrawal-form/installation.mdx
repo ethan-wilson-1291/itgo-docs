@@ -1,0 +1,126 @@
+---
+title: 'Install the App'
+description: 'Install the EU Withdrawal Button App from the Shopify App Store, understand required permissions and what happens after installation.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/first-steps
+  label: 'First Steps'
+next:
+  link: /eu-withdrawal-form/form-integration
+  label: 'Form Integration: Overview'
+head:
+  - tag: title
+    content: 'Install the App – EU Withdrawal Form'
+---
+
+Goal: The app is installed and ready for onboarding.
+
+Time: approx. 2 minutes.
+
+## Step 1: Install from the App Store
+
+1. Go to **Settings > Apps and sales channels** in your Shopify admin.
+2. Click **Shopify App Store**.
+3. Search for **EU Widerruf** (also listed as "EU Widerruf Button").
+4. Open the app listing and click **Install** / **Add app**.
+5. If you run multiple stores, select the store you want to install to.
+6. Confirm the permissions and billing terms.
+
+<p>
+	<img
+		src="/_astro/app_store_confirm.png"
+		alt="App Store install confirmation dialog"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 2: What Permissions the App Needs
+
+The app requests the following access scopes:
+
+| Scope                                                                    | Why the app needs it                                                                                                                           |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `read_orders`                                                            | Look up orders during withdrawal submission (order number + email) and display them                                                            |
+| `read_customers`                                                         | Match withdrawal requests to customer email addresses                                                                                          |
+| `read_themes`                                                            | Detect whether the form is installed in your theme and guide you through setup                                                                 |
+| `write_products`                                                         | Read product data and tags (e.g. `eu-withdrawal-exempt`), write watermark/status metafields                                                    |
+| `write_content` / `read_online_store_pages` / `write_online_store_pages` | Create the withdrawal page (`/pages/widerruf-formular`) during onboarding                                                                      |
+| `write_online_store_navigation`                                          | Add the "Cancel Contract" menu link to your menu                                                                                               |
+| `read_returns` / `write_returns`                                         | Automatically create Shopify Return Requests from withdrawals                                                                                  |
+| `read_all_orders` (optional)                                             | Look up orders older than 60 days. You can grant or deny this later in **Settings > Return Rules & Automation**                                |
+| `write_orders` (optional)                                                | Tag orders with the withdrawal status (`eu-withdrawal-{status}`). You can grant or deny this later in **Settings > Return Rules & Automation** |
+| `read_translations` (optional)                                           | Show product titles on the withdrawal form in the customer's language. Grant or deny in **Settings > Form customization**                      |
+
+<a id="plans-and-billing"></a>
+
+## Step 3: Plans and Billing
+
+After installation you can use the app for free. Depending on your plan, additional features unlock:
+
+| Plan      | Price                                      | Highlights                                                                                                                                                                                                                                                 |
+| --------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Free**  | €0                                         | Withdrawal form (inline + button), unlimited withdrawals, confirmation emails, multi-language form, automatic deletion (fixed at 6 months), free data export (XML)                                                                                         |
+| **Basic** | €9.99/mo (or €99.99/yr, 14-day free trial) | Configure the automatic deletion period, withdrawal archive, order age limits, withdrawal exemptions, auto-create return requests, order tagging, form label translations, custom reply-to address, multi-language email templates, approval/denial emails |
+| **Grow**  | €29.99/mo (or €299.99/yr)                  | Everything in Basic, plus: custom sender domain (DKIM), per-language custom success texts, EU-only blocking, custom CSS, detailed audit trail + CSV export, audit trail in PDF                                                                             |
+
+- All paid plans include a **14-day free trial**.
+- **Test mode**: new installs start in test mode. While active, the form shows an amber "Test mode active" banner — so you can test the form yourself before real customers see it live. You can disable test mode **for free** at any time, no plan required (Settings > Pricing > "Deactivate test mode"; see [Troubleshooting](/eu-withdrawal-form/troubleshooting#test-mode)).
+
+<p>
+	<img
+		src="/_astro/pricing_page.png"
+		alt="Pricing page with Basic and Grow plans"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 4: What Happens After Installation
+
+Immediately after installation:
+
+1. The **onboarding wizard** opens. It guides you through: accepting the DPA/GTC, linking the [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page) in your footer, and showing that link as a button. See [First Steps](/eu-withdrawal-form/first-steps).
+2. If you skip or interrupt onboarding, the app dashboard shows a banner: **"Set up the withdrawal form"** with a "Set up withdrawal page" button that reopens the quick setup.
+3. The app stores a per-store configuration with initial settings for the form confirmation email and the notification address (your store contact email). Automatic deletion is on by default; once on it cannot be switched off. You set its period, or replace it with the withdrawal archive (BASIC+), under Settings → **Legal**.
+
+<p>
+	<img
+		src="/_astro/dashboard-shadow.png"
+		alt="Dashboard after installation"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Reinstall or Second Store
+
+- Each store has its own settings, email templates and withdrawal data — nothing is shared between stores.
+- If you uninstall and reinstall, onboarding starts again.
+- Before uninstalling, download the free data export (Settings → Legal → **Data export**) if you need to keep your withdrawal records.
+- On uninstall, nothing is deleted right away; a reinstall within about 48 hours finds your data unchanged.
+- **Shop data redaction (GDPR):** about 48 hours after the uninstall, Shopify sends a `shop/redact` request and the app deletes all shop data, including withdrawal requests, the archive and uploaded media. Only the AVV/AGB acceptance records, a deletion record and the delivery proof of the export email are kept; a later reinstall starts without data.
+- **Export file:** then you get an email (notification address(es), otherwise the shop email at Shopify) with a download link to all your data (withdrawal requests incl. the archive, configuration, media files). The link works for 30 days from when it is sent; don't forward it, anyone with the link can download the file. If you install the app again during the 30 days, the file is also at the bottom of the settings page. After that the file is deleted.
+
+## FAQ
+
+### Is there a contract period?
+
+No. You can cancel the paid plan at any time. On downgrade, premium settings are reset to defaults; your withdrawal data stays. If the withdrawal archive is enabled, the downgrade switches it off and automatic deletion applies again -- nothing is deleted until a fresh 14-day warning email has been delivered. See [Withdrawal Archive](/eu-withdrawal-form/withdrawal-archive).
+
+### Do I need a separate app for each store?
+
+No, you can install the same app from the App Store into each of your stores. Billing runs per store.
+
+### I can't find the app in the App Store.
+
+The app may be listed under its store name "EU Widerruf Button" or via the direct link from the vendor. You can also install development versions directly via the vendor.
+
+## Further Reading
+
+- [First Steps](/eu-withdrawal-form/first-steps)
+- [Quick Start: Enable Withdrawal Form](/eu-withdrawal-form/quickstart-withdrawal-form)
+- [Understanding Settings](/eu-withdrawal-form/settings)

@@ -28,14 +28,48 @@ import multipleTasksSameTimeSource from '../content/docs/bulk-price-editor-itgo/
 import onlySomeProductsUpdatedSource from '../content/docs/bulk-price-editor-itgo/faqs/only-some-products-updated.mdx?raw';
 import taskCompletedButNoChangesSource from '../content/docs/bulk-price-editor-itgo/faqs/task-completed-but-no-changes.mdx?raw';
 import taskStuckPendingOrScheduledSource from '../content/docs/bulk-price-editor-itgo/faqs/task-stuck-pending-or-scheduled.mdx?raw';
+import euIndexSource from '../content/docs/eu-withdrawal-form.mdx?raw';
+import euFirstStepsSource from '../content/docs/eu-withdrawal-form/first-steps.mdx?raw';
+import euInstallationSource from '../content/docs/eu-withdrawal-form/installation.mdx?raw';
+import euFormIntegrationSource from '../content/docs/eu-withdrawal-form/form-integration.mdx?raw';
+import euQuickstartWithdrawalFormSource from '../content/docs/eu-withdrawal-form/quickstart-withdrawal-form.mdx?raw';
+import euInlineFormSource from '../content/docs/eu-withdrawal-form/inline-form.mdx?raw';
+import euHostedWithdrawalPageSource from '../content/docs/eu-withdrawal-form/hosted-withdrawal-page.mdx?raw';
+import euAppEmbedSource from '../content/docs/eu-withdrawal-form/app-embed.mdx?raw';
+import euThankYouButtonSource from '../content/docs/eu-withdrawal-form/thank-you-button.mdx?raw';
+import euOrderPageBlocksSource from '../content/docs/eu-withdrawal-form/order-page-blocks.mdx?raw';
+import euLegacyThemesSource from '../content/docs/eu-withdrawal-form/legacy-themes.mdx?raw';
+import euCanvasThemesSource from '../content/docs/eu-withdrawal-form/canvas-themes.mdx?raw';
+import euStyleFormLinkSource from '../content/docs/eu-withdrawal-form/style-form-link.mdx?raw';
+import euEmailTemplatesSource from '../content/docs/eu-withdrawal-form/email-templates.mdx?raw';
+import euApprovalDenialEmailsSource from '../content/docs/eu-withdrawal-form/approval-denial-emails.mdx?raw';
+import euCustomDomainSource from '../content/docs/eu-withdrawal-form/custom-domain.mdx?raw';
+import euWithdrawalManagementSource from '../content/docs/eu-withdrawal-form/withdrawal-management.mdx?raw';
+import euWithdrawalArchiveSource from '../content/docs/eu-withdrawal-form/withdrawal-archive.mdx?raw';
+import euSettingsSource from '../content/docs/eu-withdrawal-form/settings.mdx?raw';
+import euPricingSource from '../content/docs/eu-withdrawal-form/pricing.mdx?raw';
+import euWithdrawalExemptionsSource from '../content/docs/eu-withdrawal-form/withdrawal-exemptions.mdx?raw';
+import euWebhooksSource from '../content/docs/eu-withdrawal-form/webhooks.mdx?raw';
+import euCustomTranslationsSource from '../content/docs/eu-withdrawal-form/custom-translations.mdx?raw';
+import euFormStyleEditorSource from '../content/docs/eu-withdrawal-form/form-style-editor.mdx?raw';
+import euConfirmationTextsSource from '../content/docs/eu-withdrawal-form/confirmation-texts.mdx?raw';
+import euGlossarySource from '../content/docs/eu-withdrawal-form/glossary.mdx?raw';
+import euTroubleshootingSource from '../content/docs/eu-withdrawal-form/troubleshooting.mdx?raw';
+import euFaqSource from '../content/docs/eu-withdrawal-form/faq.mdx?raw';
 import privacyPolicySource from '../content/docs/privacy-policy.mdx?raw';
-import { isBulkPriceEditorPage, isPrivacyPolicyPage } from '../data/app-pages';
+import {
+	isBulkPriceEditorPage,
+	isEuWithdrawalFormPage,
+	isPrivacyPolicyPage,
+} from '../data/app-pages';
 import { privacyPolicyNav, sidebarNav } from '../data/bulk-price-editor-nav';
+import { euSidebarNav } from '../data/eu-withdrawal-form-nav';
 
 const { starlightRoute } = Astro.locals;
 const { entry } = starlightRoute;
 
-const isAppHome = entry.id === 'bulk-price-editor-itgo';
+const isBulkAppHome = entry.id === 'bulk-price-editor-itgo';
+const isEuAppHome = entry.id === 'eu-withdrawal-form';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const pageUrl = `https://docs.itgo.app${currentPath}`;
 const encodedPageUrl = encodeURIComponent(pageUrl);
@@ -70,39 +104,87 @@ const markdownSources: Record<string, string> = {
 	'bulk-price-editor-itgo/faqs/how-long-does-a-task-take': howLongDoesATaskTakeSource,
 	'bulk-price-editor-itgo/faqs/task-stuck-pending-or-scheduled': taskStuckPendingOrScheduledSource,
 	'bulk-price-editor-itgo/faqs/only-some-products-updated': onlySomeProductsUpdatedSource,
+	'eu-withdrawal-form': euIndexSource,
+	'eu-withdrawal-form/first-steps': euFirstStepsSource,
+	'eu-withdrawal-form/installation': euInstallationSource,
+	'eu-withdrawal-form/form-integration': euFormIntegrationSource,
+	'eu-withdrawal-form/quickstart-withdrawal-form': euQuickstartWithdrawalFormSource,
+	'eu-withdrawal-form/inline-form': euInlineFormSource,
+	'eu-withdrawal-form/hosted-withdrawal-page': euHostedWithdrawalPageSource,
+	'eu-withdrawal-form/app-embed': euAppEmbedSource,
+	'eu-withdrawal-form/thank-you-button': euThankYouButtonSource,
+	'eu-withdrawal-form/order-page-blocks': euOrderPageBlocksSource,
+	'eu-withdrawal-form/legacy-themes': euLegacyThemesSource,
+	'eu-withdrawal-form/canvas-themes': euCanvasThemesSource,
+	'eu-withdrawal-form/style-form-link': euStyleFormLinkSource,
+	'eu-withdrawal-form/email-templates': euEmailTemplatesSource,
+	'eu-withdrawal-form/approval-denial-emails': euApprovalDenialEmailsSource,
+	'eu-withdrawal-form/custom-domain': euCustomDomainSource,
+	'eu-withdrawal-form/withdrawal-management': euWithdrawalManagementSource,
+	'eu-withdrawal-form/withdrawal-archive': euWithdrawalArchiveSource,
+	'eu-withdrawal-form/settings': euSettingsSource,
+	'eu-withdrawal-form/pricing': euPricingSource,
+	'eu-withdrawal-form/withdrawal-exemptions': euWithdrawalExemptionsSource,
+	'eu-withdrawal-form/webhooks': euWebhooksSource,
+	'eu-withdrawal-form/custom-translations': euCustomTranslationsSource,
+	'eu-withdrawal-form/form-style-editor': euFormStyleEditorSource,
+	'eu-withdrawal-form/confirmation-texts': euConfirmationTextsSource,
+	'eu-withdrawal-form/glossary': euGlossarySource,
+	'eu-withdrawal-form/troubleshooting': euTroubleshootingSource,
+	'eu-withdrawal-form/faq': euFaqSource,
 	'privacy-policy': privacyPolicySource,
 };
 
+const markdownSource = markdownSources[entry.id];
+const isBulkPriceEditor = isBulkPriceEditorPage(entry.id);
+const isEuWithdrawalForm = isEuWithdrawalFormPage(entry.id);
+const isPrivacyPolicy = isPrivacyPolicyPage(entry.id);
+const activeSidebarNav = isEuWithdrawalForm ? euSidebarNav : sidebarNav;
+
 const navItem = [
-	...sidebarNav.top,
-	...sidebarNav.sections.flatMap((section) => section.items),
+	...activeSidebarNav.top,
+	...activeSidebarNav.sections.flatMap((section) => section.items),
 	privacyPolicyNav,
 ].find((item) => item.href.replace(/\/+$/, '') === currentPath);
 const pageIcon = navItem?.icon
 	.replace('class="icon nav-icon"', 'class="icon page-title-icon"')
 	.replace('stroke-width="1.75"', 'stroke-width="1.6"');
 
-const markdownSource = markdownSources[entry.id];
-const isBulkPriceEditor = isBulkPriceEditorPage(entry.id);
-const isPrivacyPolicy = isPrivacyPolicyPage(entry.id);
-
 const appPage =
-	(isBulkPriceEditor || isPrivacyPolicy) && markdownSource
-		? {
-				breadcrumbHref: isPrivacyPolicy ? privacyPolicyNav.href : '/bulk-price-editor-itgo',
-				breadcrumb: isPrivacyPolicy ? privacyPolicyNav.label : 'ItGo Bulk Product Editor',
-				crumbs: isPrivacyPolicy ? 'Privacy Policy' : 'Bulk Product Editor',
-				appFilter: isBulkPriceEditor ? 'bulk-price-editor-itgo' : undefined,
-				title: isAppHome ? 'Welcome to ItGo Bulk Product Editor' : entry.data.title,
-				listingName: isAppHome ? 'Bulk Product Editor' : undefined,
-				listingHref: isAppHome
-					? 'https://apps.shopify.com/bulk-price-editor-itgo?utm_source=itgo-docs&utm_medium=app-home&utm_campaign=bulk-price-editor-itgo'
-					: undefined,
-				lead: isAppHome
-					? 'Bulk edit prices, titles, tags, inventory settings and more across your Shopify products, with preview, scheduling and one-click revert.'
-					: entry.data.description,
-				markdown: markdownSource.replace(/^---[\s\S]*?\n---\n*/, '') + `\n\nSource: ${pageUrl}`,
-			}
+	(isBulkPriceEditor || isEuWithdrawalForm || isPrivacyPolicy) && markdownSource
+		? isEuWithdrawalForm
+			? {
+					breadcrumbHref: '/eu-withdrawal-form',
+					breadcrumb: 'ItGo EU Withdrawal Form',
+					crumbs: 'EU Withdrawal Form',
+					appFilter: 'eu-withdrawal-form',
+					title: isEuAppHome ? 'Welcome to ItGo EU Withdrawal Form' : entry.data.title,
+					listingName: isEuAppHome ? 'EU Withdrawal Form' : undefined,
+					listingHref: isEuAppHome
+						? 'https://apps.shopify.com/eu-widerrufsbutton?utm_source=itgo-docs&utm_medium=app-home&utm_campaign=eu-withdrawal-form'
+						: undefined,
+					lead: isEuAppHome
+						? 'Step-by-step help for Shopify merchants: install, integrate and configure the withdrawal form.'
+						: entry.data.description,
+					reportScope: 'EU Withdrawal Form docs',
+					markdown: markdownSource.replace(/^---[\s\S]*?\n---\n*/, '') + `\n\nSource: ${pageUrl}`,
+				}
+			: {
+					breadcrumbHref: isPrivacyPolicy ? privacyPolicyNav.href : '/bulk-price-editor-itgo',
+					breadcrumb: isPrivacyPolicy ? privacyPolicyNav.label : 'ItGo Bulk Product Editor',
+					crumbs: isPrivacyPolicy ? 'Privacy Policy' : 'Bulk Product Editor',
+					appFilter: isBulkPriceEditor ? 'bulk-price-editor-itgo' : undefined,
+					title: isBulkAppHome ? 'Welcome to ItGo Bulk Product Editor' : entry.data.title,
+					listingName: isBulkAppHome ? 'Bulk Product Editor' : undefined,
+					listingHref: isBulkAppHome
+						? 'https://apps.shopify.com/bulk-price-editor-itgo?utm_source=itgo-docs&utm_medium=app-home&utm_campaign=bulk-price-editor-itgo'
+						: undefined,
+					lead: isBulkAppHome
+						? 'Bulk edit prices, titles, tags, inventory settings and more across your Shopify products, with preview, scheduling and one-click revert.'
+						: entry.data.description,
+					reportScope: isPrivacyPolicy ? 'ItGo' : 'Bulk Product Editor docs',
+					markdown: markdownSource.replace(/^---[\s\S]*?\n---\n*/, '') + `\n\nSource: ${pageUrl}`,
+				}
 		: undefined;
 ---
 
@@ -117,7 +199,7 @@ const appPage =
 				data-markdown={appPage.markdown}
 				data-copy-text="Copy page"
 				data-copied-text="Copied"
-				data-report-scope={isPrivacyPolicy ? 'ItGo' : 'Bulk Product Editor docs'}
+				data-report-scope={appPage.reportScope}
 			>
 				<button type="button" class="page-actions-copy" data-copy>
 					<svg

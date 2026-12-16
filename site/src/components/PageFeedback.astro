@@ -1,5 +1,5 @@
 ---
-import { isPrivacyPolicyPage } from '../data/app-pages';
+import { isEuWithdrawalFormPage, isPrivacyPolicyPage } from '../data/app-pages';
 
 interface Props {
 	variant: 'aside' | 'inline';
@@ -7,7 +7,11 @@ interface Props {
 
 const { variant } = Astro.props;
 const { entry } = Astro.locals.starlightRoute;
-const reportScope = isPrivacyPolicyPage(entry.id) ? 'ItGo' : 'Bulk Product Editor docs';
+const reportScope = isPrivacyPolicyPage(entry.id)
+	? 'ItGo'
+	: isEuWithdrawalFormPage(entry.id)
+		? 'EU Withdrawal Form docs'
+		: 'Bulk Product Editor docs';
 ---
 
 <section

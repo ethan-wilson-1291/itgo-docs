@@ -1,0 +1,100 @@
+---
+title: 'Withdrawal Button on the Thank You Page'
+description: 'Step by step: Add a withdrawal button block to the checkout thank you page that links to the withdrawal form.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/app-embed
+  label: 'Enable App Embed Button'
+next:
+  link: /eu-withdrawal-form/order-page-blocks
+  label: 'Order Page Blocks'
+head:
+  - tag: title
+    content: 'Withdrawal Button on the Thank You Page – EU Withdrawal Form'
+---
+
+Goal: A button appears on the thank you page after checkout. Clicking it opens the withdrawal form page in a new tab.
+
+Time: approx. 1 minute.
+
+Note: The button links to your withdrawal form page (default: `/pages/widerruf-formular`). The hash `#eu-withdrawal=open` is appended automatically, so the form opens directly in the overlay if the [App Embed](/eu-withdrawal-form/app-embed) is enabled.
+
+<p>
+	<img
+		src="/_astro/thankyoubutton.png"
+		alt="Withdrawal button on the thank you page"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## What the Block Looks Like
+
+The checkout extension renders on the thank you page:
+
+- Optional description text (subdued, above the button)
+- Button "Withdraw from purchase" (secondary style, opens the form page in a new tab)
+
+## Step 1: Open Checkout Editor
+
+1. Go to **Settings > Checkout**.
+2. Click **Customize** for your active checkout profile.
+
+## Step 2: Switch to the Thank You Page
+
+1. In the page selector at the top, choose **Thank you** (order status page).
+
+## Step 3: Add the Block
+
+1. In the left sidebar, click **Add app block** (or the "+" section).
+2. Select **Withdrawal Button** (app: EU Widerruf Button).
+3. Drag the block to the desired position on the thank you page.
+
+<p>
+	<img
+		src="/_astro/checkout_editor_thankyou.png"
+		alt="Checkout editor with the Withdrawal Button block on the thank-you page"
+		width="600"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 4: Configure the Block (optional)
+
+| Setting            | Description                                                                                                                               | Default                    |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| **Form page path** | Path to the page with the withdrawal form. [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page): enter `/apps/withdrawal` | `/pages/widerruf-formular` |
+| **Button label**   | Text on the button (empty = default "Withdraw from purchase")                                                                             | Empty                      |
+| **Description**    | Optional text shown above the button                                                                                                      | Empty                      |
+
+## Step 5: Save and Verify
+
+1. Click **Save** in the top right.
+2. Place a test order.
+3. Check the thank you page for the button.
+4. Click the button: the form page opens in a new tab (and in the overlay if the App Embed is enabled).
+
+## Requirements
+
+- The form page must exist at the configured path. Set it up via [Inline Form](/eu-withdrawal-form/inline-form), or set **Form page path** to `/apps/withdrawal` if you use the [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page) (for example after the quick setup, which does not create `/pages/widerruf-formular`).
+- If the [App Embed](/eu-withdrawal-form/app-embed) is enabled, the form opens automatically in the overlay thanks to `#eu-withdrawal=open`.
+
+## FAQ
+
+### Does the button also appear on the order status page?
+
+No. The block is placed on the thank you page only. Customers can still reach the form via the footer link or the app embed button.
+
+### What happens if the form page does not exist?
+
+The customer sees a 404 page. Make sure the page from [Inline Form](/eu-withdrawal-form/inline-form) exists at the configured path, or use `/apps/withdrawal` with the [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page).
+
+## Further Reading
+
+- [Form Integration: Overview](/eu-withdrawal-form/form-integration)
+- [Set Up Inline Form](/eu-withdrawal-form/inline-form)
+- [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page)
+- [Enable App Embed Button](/eu-withdrawal-form/app-embed)
+- [Troubleshooting](/eu-withdrawal-form/troubleshooting)

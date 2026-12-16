@@ -1,0 +1,158 @@
+---
+title: 'Withdrawal Management'
+description: 'Process withdrawal requests in the app: list, filters, bulk actions, status workflow, order linking, audit trail and exports.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/custom-domain
+  label: 'Set Up Custom Domain'
+next:
+  link: /eu-withdrawal-form/withdrawal-archive
+  label: 'Withdrawal Archive'
+head:
+  - tag: title
+    content: 'Withdrawal Management – EU Withdrawal Form'
+---
+
+Goal: You process incoming withdrawal requests efficiently and document every step.
+
+Every request that a customer submits through the form lands in the app — stored securely in the app's own database, not in Shopify.
+
+## The Overview (Dashboard)
+
+The app's start page **Overview** shows:
+
+- **Statistic cards**: Open (REQUESTED), Today (received today), Done (CLOSED). Note: the "Open" card counts **new requests** awaiting processing (status REQUESTED) — it is not the "Open" status (accepted/approved) used in the status workflow.
+- **Recent Withdrawal Requests**: the latest 5 submissions with customer, date, order and status
+- Status workflow reminder banner when the form is not yet installed in your theme
+- **Customer data request** section below the overview, shown only while a [customer data request](#customer-data-requests) export is available
+
+## The Withdrawal List
+
+Open **Withdrawals** in the left navigation. The page shows:
+
+- **Statistic cards**: Total / New Requests / Open Withdrawals / Closed Withdrawals — click a card to filter the list. The counts are global (not affected by search).
+- **Search**: search by withdrawal ID (the short ID shown in the list — the first part of the long technical ID; press Ctrl/Cmd+K to focus the field).
+- **Date range**: filter by submission date ("From"/"To").
+- **Table columns**: Status, ID, Customer, Date, Items, Link (to the Shopify order), Actions ("Details").
+- **Bulk actions** (after selecting rows): **"Mark as Processed"** (sets status to Closed, one audit entry per request) and **"Delete (GDPR)"** (permanently deletes the requests). For completed requests there is also **"Archive"** (BASIC+, see [Withdrawal Archive](/eu-withdrawal-form/withdrawal-archive)).
+- **Pagination**: 20 requests per page.
+- The "Items" column shows "N items from order" for order-linked requests or the notes for manual requests.
+
+<p>
+	<img
+		src="/_astro/withdrawals_list_en.webp"
+		alt="Withdrawal Management list"
+		width="600"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## The Withdrawal Detail Page
+
+Click any request to open it. The page is split into:
+
+### Customer Data
+
+Name, email (mailto link), status badge, **Submitted on** date, **Order Reference** (or "Not specified").
+
+### Affected items
+
+- **Order type**: "Selected items from order:" with quantities ("Return: 2 of 3"), product IDs, notes and the full customer reason.
+- **Manual type**: the customer's free-text item description.
+
+### Email status
+
+- "Confirmation email was sent" (success) or "Email delivery pending or failed" (warning — then check your email configuration or send a confirmation manually).
+
+### Order Assignment (right side)
+
+- **Linked order**: shows "Order linked" with a link to the Shopify order. "Remove link" is possible for manual requests.
+- **Automatic matching**: if the request has no order yet, the app looks up the 10 newest orders for the customer's email and offers matching orders ("N matching order(s) found", "Link this order").
+- **Manual search**: search by order number (`#1234` or `1234`), email or customer name. Results show price, email, customer name, date and a "Link this order" button. If the order belongs to a different email, a warning shows: "Email mismatch: Order belongs to X, withdrawal was submitted by Y".
+- Unlinked requests show "No order found" with hints to check the order manually in Shopify.
+
+### Internal Status (right side)
+
+- **Status dropdown**: Requested / Open / Declined / Canceled / Closed — changes are saved immediately and logged in the audit trail.
+- **Approve & Notify** / **Deny & Notify** buttons: set the status and open the status email dialog (see [Approval & Denial Emails](/eu-withdrawal-form/approval-denial-emails)).
+- **Internal Notes**: add notes for your team (author + timestamp are stored).
+- **Shopify Return sync**: when the request is linked to a native Shopify return, the status is locked ("managed by Shopify Return") — process the refund and return in Shopify Admin. Once the return is declined/canceled/closed, the status can be adjusted manually again.
+- **Legal notes**: "Consumers have a 14-day right of withdrawal. Document all steps for compliance purposes."
+
+### Audit Trail (Grow plan)
+
+Chronological history of all changes: status changes (from/to), notes, emails sent (with delivery status), order links, order tags, webhook/Flow dispatches. Each entry shows the actor (Admin user / Customer / System / Webhook / Flow) and timestamp. On lower plans an upgrade hint is shown instead.
+
+### Exports
+
+- **Export PDF** (page action): the full withdrawal document — customer data, items, notes, email status (audit trail included on Grow+). Filename: `withdrawal-<id>.pdf`.
+- **Audit trail CSV** (Grow plan): `audit-trail-<id>.csv` with columns Timestamp, Action, Category, Actor, Actor Type, Details.
+
+<p>
+	<img
+		src="/_astro/withdrawal_detail_en.webp"
+		alt="Withdrawal detail page"
+		width="600"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Status Lifecycle
+
+```
+Requested ──> Open ──> Closed
+     └──────> Declined
+     └──────> Canceled
+```
+
+Statuses can be set manually. Additionally, the app keeps the status in sync with Shopify:
+
+| Shopify event                                                                                                                                                                  | Resulting status |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
+| Return request created                                                                                                                                                         | Requested        |
+| Return approved / reopened                                                                                                                                                     | Open             |
+| Return declined                                                                                                                                                                | Declined         |
+| Return closed                                                                                                                                                                  | Closed           |
+| Return canceled                                                                                                                                                                | Canceled         |
+| The order's refunds cover all withdrawn items in full quantity (only without a linked Shopify return, setting "Close withdrawals automatically on full refund" on, Basic plan) | Closed           |
+
+Automatic closing on refund is off by default. When enabled, all refunds of the order are added up: if an item is refunded in several partial refunds, the withdrawal closes once the total reaches the withdrawn quantity. A refund that covers only part of the withdrawn quantity does not close it. Refunds created before the withdrawal do not trigger an automatic close. If several withdrawals of the order contain the same item, none of them is closed automatically, because a refund cannot be assigned to one of them. Withdrawals with a linked Shopify return close only via the return.
+
+Removing items from the Shopify return does not change the withdrawal status: the withdrawal takes effect once you receive it and is not undone by that. The removal is logged in the audit trail as "Items removed from Shopify return". Whether to decline or close the withdrawal is your decision.
+
+When statuses change, the linked order can be tagged automatically (`eu-withdrawal-open`, ...) if the "Tag orders with withdrawal status" setting is enabled (Basic plan). With "Automatically create Shopify Return Request" also on, orders for which no return request can be created (typically because they are not fulfilled yet) additionally get `eu-withdrawal-return-pending` until the withdrawal is declined, canceled or closed. Creating the return request manually in Shopify does not remove the tag.
+
+## Customer Data Requests
+
+When a customer asks for their data (in the Shopify admin: **Request customer data** on the customer), Shopify forwards the request to the app. You, as the controller, answer the customer; the app only provides what it stores.
+
+- **What the app prepares**: within about 15 minutes, an XML file (same format as the [data export](/eu-withdrawal-form/settings#data-export-gdpr)) with all withdrawal requests stored about this customer, active and archived, matched by the customer's email address or order IDs. Names of your staff (note authors, audit trail) are left out, so you can pass the file on after checking it.
+- **Where you find it**: an email with a download link goes to your notification address(es). It contains no customer data, only the Shopify request number. The same file is offered on the **Overview**, in the section **Customer data request** below the overview: click **Prepare download**, then **Download XML**. The newest three requests are listed; **Show all (N)** expands the rest.
+- **How long**: link and file are valid for **7 days**, then both are deleted. If Shopify sends an erasure request for the same customer, they are deleted earlier (within about 15 minutes).
+- **Nothing stored about the customer**: no email is sent. The section only states that no withdrawal data is stored.
+- **No notification address set**: no email is sent. The file is only offered in the section on the Overview.
+- **The app never sends the data to the customer.** Check the file and answer the customer yourself.
+- **Link expired**: use the free [data export](/eu-withdrawal-form/settings#data-export-gdpr), or contact support to get the customer's data in text form.
+
+## FAQ
+
+### Can I export the list?
+
+The list page has no CSV export. Use the detail page's Export PDF / audit CSV (Grow) for documentation purposes.
+
+### A request has no order. How do I link it?
+
+Use the order assignment: either link one of the automatically matched orders or use the manual search (order number, email or customer name).
+
+### What does "held for review" mean?
+
+The platform's security layer records a bot-confidence score per request, but no request is withheld from the lists because of it: every stored withdrawal appears in the dashboard. If you believe a request is missing, contact support.
+
+## Further Reading
+
+- [Approval & Denial Emails](/eu-withdrawal-form/approval-denial-emails)
+- [Withdrawal Archive](/eu-withdrawal-form/withdrawal-archive)
+- [Understanding Settings](/eu-withdrawal-form/settings)
+- [Order Page Blocks](/eu-withdrawal-form/order-page-blocks)

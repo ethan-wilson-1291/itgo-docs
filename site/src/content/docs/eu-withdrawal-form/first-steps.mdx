@@ -1,0 +1,156 @@
+---
+title: 'First Steps'
+description: 'A complete withdrawal form in 5 minutes. Linear step-by-step guide for initial setup.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form
+  label: 'Welcome to ItGo EU Withdrawal Form'
+next:
+  link: /eu-withdrawal-form/installation
+  label: 'Install the App'
+head:
+  - tag: title
+    content: 'First Steps – EU Withdrawal Form'
+---
+
+Goal: Your withdrawal form is live, customers can use it.
+
+Time: approx. 5 minutes.
+
+## Prerequisites
+
+- You have admin access to your Shopify store.
+- You are logged into the Shopify admin.
+
+## Step 1: Install the App
+
+Install the EU Withdrawal Button App from the Shopify App Store.
+
+<p>
+	<img
+		src="/_astro/app_store_install.png"
+		alt="EU Withdrawal Button App in the App Store"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+1. Go to **Settings > Apps and sales channels**.
+2. Click **Shopify App Store**.
+3. Search for **EU Widerruf**.
+4. Click **Install**.
+5. Review the requested permissions and confirm.
+
+Detailed guide: [Install the App](/eu-withdrawal-form/installation)
+
+## Step 2: Complete Onboarding
+
+Immediately after installation, the onboarding wizard opens ("Welcome to the Withdrawal Manager!"). It links the [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page) in your store. The app serves the page at `/apps/withdrawal`, so there is no page or template to create. It goes live during the setup:
+
+1. **Accept Terms & DPA** - Enter your signer/company details (pre-filled from Shopify), accept the DPA and GTC. Legally required to process customer data.
+2. **Link the page in your footer** - Your footer menu is preselected. Click **Add link** and the app activates the page and adds a "Cancel Contract" menu item that links to `/apps/withdrawal`.
+3. **Show the link as a button** - Click **Open theme editor**, turn on the **Style Footer Link to Button** app embed and click **Save**. Links to `/apps/withdrawal` become a highlighted button, no settings needed. If your theme editor cannot turn on app embeds (for example [Canvas](/eu-withdrawal-form/canvas-themes)), the step shows a CSS snippet to paste instead.
+4. **Done** - Open your withdrawal page and check the button in your footer. Form options, colors and texts of the page are under **Settings > Withdrawal page**, see [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page#hosted-withdrawal-page-settings).
+
+Each step shows a green checkmark once completed. Steps that are already set up (for example an existing link to the active page `/apps/withdrawal` in the menu with the handle `footer`) are checked automatically. You can skip steps 2 and 3 and do them later.
+
+Prefer the form inside a page of your own? Click **Set up the inline form instead** at the top of the wizard. That wizard creates the page `widerruf-formular` and guides you through adding the **Withdrawal Form - Inline** block, see [Inline Form](/eu-withdrawal-form/inline-form).
+
+## Step 3: Decide on Form Integration
+
+You have several options for integrating the form. Two basic terms first:
+
+- **App block** = a building block you add to a page in the theme editor (the form block).
+- **App embed** = a switch in the theme editor that adds the button to all pages.
+
+| Method                                                               | Description                                                                   | Effort |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------ |
+| [Inline Form](/eu-withdrawal-form/inline-form)                       | Form block on a dedicated page                                                | ~5 min |
+| [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page) | Ready-made page at `/apps/withdrawal`, no theme work                          | ~1 min |
+| [App Embed Button](/eu-withdrawal-form/app-embed)                    | Floating button on all pages (called "Withdrawal Button" in the theme editor) | ~1 min |
+| [Thank You Page Button](/eu-withdrawal-form/thank-you-button)        | Button after checkout                                                         | ~1 min |
+
+**Recommendation:** Combine the Inline Form with the App Embed Button. The button ensures constant availability, the page provides a permanent URL for footer links and email signatures.
+
+Detailed overview: [Form Integration: Overview](/eu-withdrawal-form/form-integration)
+
+## Step 4: Check Email Template
+
+After submitting a withdrawal, the customer receives a confirmation email. Customize subject and text if needed.
+
+<p>
+	<img
+		src="/_astro/email_editor_en.webp"
+		alt="Email template editor"
+		width="600"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+1. Open the **Email Editor** in the app (left navigation).
+2. Check subject and content for the **Confirmation** template.
+3. Make sure the **placeholders** (e.g. `{{kunden_name}}`) remain in the text.
+4. Click **Save**.
+
+Detailed guide: [Set Up Email Templates](/eu-withdrawal-form/email-templates)
+
+## Step 5: Send a Test Withdrawal
+
+Check if everything works.
+
+<p>
+	<img
+		src="/_astro/form_order_lookup_filled_en.webp"
+		alt="Withdrawal form fully filled"
+		width="400"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+1. Open your store in a regular browser window.
+2. Go to the withdrawal page or click the button.
+3. Fill out the form with test data.
+4. Click **Confirm withdrawal**.
+5. Check:
+   - Success message appears after submission (green banner).
+   - Confirmation email arrives (check spam folder).
+   - Withdrawal appears in the app dashboard ("Overview" page, "Recent Withdrawal Requests").
+
+<p>
+	<img
+		src="/_astro/dashboard.png"
+		alt="The app dashboard"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+<p>
+	<img
+		src="/_astro/form_success_en.webp"
+		alt="Success message after submitting the withdrawal"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Done
+
+Your withdrawal form is live. Customers can now submit withdrawals.
+
+### Now optional:
+
+- [Set Up Custom Sender Domain](/eu-withdrawal-form/custom-domain) — Send emails from your own domain (Grow plan).
+- [Custom Translations](/eu-withdrawal-form/custom-translations) — Customize form texts to match your store style (Basic plan).
+- [Understanding Settings](/eu-withdrawal-form/settings) — Automatic deletion, notifications and more.
+
+## Problems?
+
+- Form not visible? [Troubleshooting](/eu-withdrawal-form/troubleshooting)
+- No emails? [Troubleshooting > Customer Email](/eu-withdrawal-form/troubleshooting)
+- Open questions? [FAQ](/eu-withdrawal-form/faq)

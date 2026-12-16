@@ -1,0 +1,102 @@
+---
+title: 'Confirmation Texts'
+description: 'Customize the message customers see after submitting the withdrawal form — per language, with a title, rich text, variables and a live preview.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/form-style-editor
+  label: 'Form Appearance (CSS)'
+next:
+  link: /eu-withdrawal-form/glossary
+  label: 'Glossary'
+head:
+  - tag: title
+    content: 'Confirmation Texts – EU Withdrawal Form'
+---
+
+Goal: Every customer sees a success message in their own language — written for your shop instead of the generic default.
+
+Rule: You customize one language at a time. A language without its own text inherits the **English** text; if English is empty too, the built-in translation for that language is shown.
+
+<p>
+	<img
+		src="/_astro/form_success_en.webp"
+		alt="Success message after submitting the withdrawal form"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Where to Find It
+
+Settings → **Confirmation Texts** (or open `/app/settings/texts` directly). The feature requires the **Grow** plan; on lower plans the page is locked.
+
+## The Editor
+
+### Language
+
+At the top you pick the language to edit — the same 24 languages the form supports. Languages that already have their own text are marked **custom**. The page opens on **English**, because English is the fallback for every language without a custom text.
+
+### Confirmation Message
+
+The title shown after a successful submission, pre-filled with the text currently used for the selected language. The built-in English default is:
+
+> Your withdrawal declaration has been successfully sent. You will receive a confirmation email shortly.
+
+If you clear the field, the language falls back to the next tier instead of showing an empty title.
+
+### Additional Text
+
+Optional rich text below the title — for example processing time, a return address or a link to your returns page. Formatting (bold, lists, links, images) is supported. An empty rich-text box counts as "no additional text" and is not stored.
+
+### Variables
+
+Two variables are available and are replaced when the form is shown:
+
+- `{{withdrawal_id}}` — the withdrawal ID of the request
+- `{{timestamp}}` — the submission date and time
+
+Type them in the title, or press `@` in the additional text to insert them from the menu. A misspelled variable is flagged before you save.
+
+### Preview
+
+The right-hand pane shows a live preview inside a phone frame that mirrors the storefront sheet. It uses demo data (withdrawal ID `A1B2C3D4`, the current time); the storefront page around the message may render differently.
+
+## Saving and Deleting
+
+- The save bar at the bottom saves all changes for the selected language.
+- **Delete text for this language** removes that language's customization entirely; the language then falls back again.
+- Clearing both fields and saving also removes the language's entry.
+
+## Which Text Is Shown
+
+The fallback works **per field**, not per language: the title and the additional text resolve independently.
+
+| If the language…            | Title / additional text shown              |
+| --------------------------- | ------------------------------------------ |
+| has its own text            | your text                                  |
+| has no own text             | the English text                           |
+| and English has none either | the built-in translation for that language |
+
+So a language can keep its own title while still showing the English additional text (and vice versa). Under each field the editor shows which of the three applies.
+
+## Effect on the Storefront
+
+Saving writes the texts to the cache and bumps the form version, so changes usually apply within a few seconds. If a visitor still sees the old text, hard-reload the storefront page.
+
+## Notes
+
+- Requires the **Grow** plan or higher.
+- The success message is no longer edited under [Custom Translations](/eu-withdrawal-form/custom-translations); that page covers the other 36 form texts.
+
+## Troubleshooting
+
+- **The storefront still shows the generic or English text** — check the language. The page opens on English, and each language needs its own text; compare the language marked **custom** with the language your customer uses.
+- **My text appears in other languages too** — that is the fallback at work. Set the text for every language that should differ, or clear the English text so the other languages use their built-in translation.
+- **`{{withdrawal_id}}` appears literally in the message** — the variable is misspelled (spaces or wrong case). Insert it from the `@` menu instead of typing it.
+
+## Related
+
+- [Settings](/eu-withdrawal-form/settings) — overview of all settings
+- [Custom Translations](/eu-withdrawal-form/custom-translations)
+- [Form Appearance (CSS)](/eu-withdrawal-form/form-style-editor)

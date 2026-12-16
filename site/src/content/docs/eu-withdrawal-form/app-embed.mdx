@@ -1,0 +1,172 @@
+---
+title: 'Enable App Embed Button'
+description: 'Step by step: Enable the Withdrawal Button as a floating button on all store pages and configure it.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/hosted-withdrawal-page
+  label: 'Hosted Withdrawal Page'
+next:
+  link: /eu-withdrawal-form/thank-you-button
+  label: 'Withdrawal Button on the Thank You Page'
+head:
+  - tag: title
+    content: 'Enable App Embed Button – EU Withdrawal Form'
+---
+
+Goal: A floating button appears on all store pages. Clicking it opens the withdrawal form in an overlay (modal).
+
+Time: approx. 1 minute.
+
+> **Name in the theme editor:** This app embed is called **"Withdrawal Button"** in the Shopify theme editor. The docs call it "App Embed Button" — same thing.
+
+Comparison with the Inline Form: [Form Integration: Overview](/eu-withdrawal-form/form-integration)
+
+## Step 1: Open Theme Editor
+
+1. Go to **Online Store > Themes**.
+2. Click **Customize** for your active theme.
+
+<p>
+	<img
+		src="/_astro/theme_editor.png"
+		alt="Theme Editor opening"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 2: Open App Embeds
+
+1. Scroll to the bottom of the left sidebar.
+2. Click **App Embeds** (puzzle piece icon).
+
+## Step 3: Enable Withdrawal Button
+
+1. Search the list for **Withdrawal Button**.
+2. Click the toggle to set it to **On**.
+3. Click **Save** in the top right.
+
+<p>
+	<img
+		src="/_astro/app_embed_en.webp"
+		alt="App Embeds"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 4: Configure the Button (optional)
+
+The embed settings in the theme editor:
+
+| Setting                         | Description                                                           | Default                                   |
+| ------------------------------- | --------------------------------------------------------------------- | ----------------------------------------- |
+| Show heading                    | Show heading + description in the overlay form                        | On                                        |
+| Heading                         | Overlay form heading                                                  | "-" (locale default "Declare withdrawal") |
+| Description                     | Overlay form description                                              | "-" (locale default)                      |
+| Show floating button            | Show the fixed floating button on all pages                           | On                                        |
+| Button size                     | Size of the floating button: small, medium, large                     | Medium                                    |
+| Button text                     | Text on the floating button                                           | "-" (locale default "Cancel contract")    |
+| Color (background)              | Background color of the button                                        | `#000000`                                 |
+| Text color                      | Button text color                                                     | `#FFFFFF`                                 |
+| Position                        | Corner: bottom-right, bottom-left, top-right, top-left, bottom-center | Bottom right                              |
+| Show order number field         | Show the order number + order lookup                                  | On                                        |
+| Require order number            | Order number required (can be overridden by the app setting)          | On                                        |
+| Hide order notes & manual entry | Hide "Additional notes" and manual item entry                         | Off                                       |
+| Require items field             | At least one item must be selected/entered                            | Off                                       |
+| Confirmation step               | Review step before submit                                             | Off                                       |
+| Hide outside EU                 | Hide button for visitors outside EU/EEA/NI (Grow plan)                | Off                                       |
+
+Note: When "Hide order notes" is enabled, the order number field is automatically shown (order lookup is required to display items). When "Require items field" is on, "Hide order notes" is automatically disabled.
+
+<p>
+	<img
+		src="/_astro/embed_settings_en.webp"
+		alt="App embed settings in the theme editor"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 5: Save and Verify
+
+1. Click **Save** in the top right.
+2. Open your store in the browser.
+3. Check that the floating button is visible.
+4. Click the button — the form opens in an overlay (modal).
+5. Send a test withdrawal.
+
+<p>
+	<img
+		src="/_astro/app_embed_floating_en.webp"
+		alt="Withdrawal form in overlay"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+<p>
+	<img
+		src="/_astro/popup_shop_en.webp"
+		alt="Withdrawal form in the popup overlay"
+		width="400"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Additional Features
+
+### Open the form via URL
+
+Append `#eu-withdrawal=open` to any page URL of your store (e.g. `https://mystore.com/#eu-withdrawal=open`). When a customer opens this link, the form opens automatically in the overlay. The fragment is removed from the URL afterwards. You can use this in menu links, emails, or any `<a href="#eu-withdrawal=open">` link — this is also how the [Legacy Themes](/eu-withdrawal-form/legacy-themes) menu link works.
+
+### Watermark
+
+While on the free plan, the overlay and inline form show a "Powered by" watermark. It is removed automatically when you subscribe to a paid plan or when the vendor removes it after form validation.
+
+### Test mode
+
+While your shop is in test mode, the form shows an amber banner **"Test mode active – This form is running in test mode."** This lets you test the form (submit test withdrawals, check emails and the dashboard) without real customers thinking it is already live. You can deactivate test mode **for free** at any time — no plan required.
+
+## If the Button Is Not Visible
+
+1. Open the theme editor.
+2. Check that the toggle for **Withdrawal Button** is set to **On**.
+3. Save the theme.
+4. Open the store in an incognito window.
+5. Further help: [Troubleshooting](/eu-withdrawal-form/troubleshooting)
+
+## FAQ
+
+### Can I disable the button?
+
+Yes. Go to the theme editor, App Embeds, and set the toggle to Off.
+
+### Does the button change when switching themes?
+
+Yes. App embeds are theme-specific. After a theme change, you need to re-enable the button in the new theme.
+
+### Can I use a custom link instead of the button?
+
+Yes. See [Legacy Themes: Integrate Form](/eu-withdrawal-form/legacy-themes).
+
+### Can I open the form by linking to a URL?
+
+Yes. Link to a page with the embed and append `#eu-withdrawal=open` (e.g. `#eu-withdrawal=open`) — the form opens automatically in the overlay.
+
+### Is the button visible on mobile devices?
+
+Yes. The button is responsive and adapts to mobile screens.
+
+## Further Reading
+
+- [Set Up Inline Form](/eu-withdrawal-form/inline-form)
+- [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page)
+- [Form Integration: Overview](/eu-withdrawal-form/form-integration)
+- [Legacy Themes: Integrate Form](/eu-withdrawal-form/legacy-themes)
+- [Troubleshooting](/eu-withdrawal-form/troubleshooting)

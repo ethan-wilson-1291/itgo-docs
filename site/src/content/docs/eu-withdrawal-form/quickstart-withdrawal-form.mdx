@@ -1,0 +1,129 @@
+---
+title: 'Quick Start: Enable Withdrawal Form'
+description: 'Quick guide: Enable the withdrawal form in minutes. For full setup, see First Steps.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/form-integration
+  label: 'Form Integration: Overview'
+next:
+  link: /eu-withdrawal-form/inline-form
+  label: 'Set Up Inline Form'
+head:
+  - tag: title
+    content: 'Quick Start: Enable Withdrawal Form – EU Withdrawal Form'
+---
+
+> **Note:** This page is a summary. For the full guide, see [First Steps](/eu-withdrawal-form/first-steps). Detailed setup pages: [Set Up Inline Form](/eu-withdrawal-form/inline-form), [Enable App Embed Button](/eu-withdrawal-form/app-embed) and [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page).
+
+Goal: The form is visible and usable for customers.
+
+Time: approx. 5 to 10 minutes.
+
+## Prerequisites
+
+- App is installed in the Shopify store
+- You have access to the theme editor
+- You are in the Welcome section or dashboard
+
+## Option A: Dedicated Withdrawal Page (Recommended)
+
+<p>
+	<img
+		src="/_astro/form_inline_shop.png"
+		alt="Withdrawal form on the shop page"
+		width="300"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+Creates a dedicated page and embeds the form block there.
+
+1. In Shopify, go to **Online Store > Pages**.
+2. Click **Add page** and create a new page, e.g. with the title "Widerruf".
+3. Open **Online Store > Themes > Customize**.
+4. Switch to the **Pages** template selector in the top bar and select your new page — or better: create a **custom template** named `widerruf` first (see [Inline Form](/eu-withdrawal-form/inline-form)).
+5. Click **Add block** and select the app block **Withdrawal Form - Inline**.
+6. Save the theme.
+7. Link the page in the store menu (**Online Store > Navigation**).
+
+Detailed guide with images: [Set Up Inline Form](/eu-withdrawal-form/inline-form)
+
+## Option B: App Embed Button (Storewide)
+
+<p>
+	<img
+		src="/_astro/popup_shop_hero.png"
+		alt="Withdrawal form in the popup overlay on the storefront"
+		width="300"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+Shows a floating button that opens the form in an overlay.
+
+1. Open the theme editor and go to **App Embeds**.
+2. Enable the app embed **Withdrawal Button**.
+3. Save the theme.
+
+Detailed guide with images: [Enable App Embed Button](/eu-withdrawal-form/app-embed)
+
+## Option C: Hosted Withdrawal Page (No Theme Work)
+
+<p>
+	<img
+		src="/_astro/form_inline_shop.png"
+		alt="Withdrawal form on the shop page"
+		width="300"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+The app already serves a ready-made page at `/apps/withdrawal`, with the header and footer of your theme. There are no theme editor steps.
+
+1. Open `https://<your-shop-domain>/apps/withdrawal` in the browser, e.g. `https://your-shop.myshopify.com/apps/withdrawal`.
+2. Link that URL in your store menu, footer, legal texts or emails.
+
+Detailed guide: [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page)
+
+## Verify After Activation
+
+1. Open your store in the browser.
+2. Open the form (page or button).
+3. Send a test withdrawal.
+4. Check that the success confirmation appears (green banner with "Your withdrawal declaration has been successfully sent...").
+
+<p>
+	<img
+		src="/_astro/form_success_en.webp"
+		alt="Success confirmation after submitting a withdrawal"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+5. Check that the submission appears in the app dashboard (Overview > Recent Withdrawal Requests).
+
+## If the Form Is Not Visible
+
+See [Troubleshooting](/eu-withdrawal-form/troubleshooting).
+
+## FAQ
+
+### Do I need to insert code?
+
+No. You only need the app block or app embed in the theme editor.
+
+### Which option should I choose?
+
+- Option A (Inline Form) if you want a dedicated withdrawal page.
+- Option B (App Embed Button) if a button should be visible on many pages.
+- Option C (Hosted Withdrawal Page) if you want a permanent URL without theme work.
+- Combine both for maximum legal certainty.
+
+### Can I use both?
+
+Yes. See [Form Integration: Overview](/eu-withdrawal-form/form-integration).

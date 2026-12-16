@@ -1,0 +1,145 @@
+---
+title: 'Approval & Denial Emails'
+description: 'Notify customers when you approve or deny a withdrawal request. Manage the status workflow and status emails.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/email-templates
+  label: 'Set Up Email Templates'
+next:
+  link: /eu-withdrawal-form/custom-domain
+  label: 'Set Up Custom Domain'
+head:
+  - tag: title
+    content: 'Approval & Denial Emails – EU Withdrawal Form'
+---
+
+Goal: You process withdrawals and notify the customer about the outcome by email.
+
+## The Status Workflow
+
+Every withdrawal request has a status:
+
+| Status        | Meaning                                                  |
+| ------------- | -------------------------------------------------------- |
+| **Requested** | New submission, waiting for processing                   |
+| **Open**      | Withdrawal accepted/approved                             |
+| **Declined**  | Withdrawal rejected                                      |
+| **Canceled**  | Withdrawal canceled (e.g. customer withdrew the request) |
+| **Closed**    | Processed / done                                         |
+
+The typical flow is: **Requested -> Open -> Closed** or **Requested -> Declined**. The app also tracks automatic updates from Shopify: if a linked Shopify Return is created, approved, declined or closed, the status is updated automatically (and the status field is locked while a Shopify return is active).
+
+## Step 1: Open a Withdrawal
+
+1. In the app, go to **Withdrawals**.
+2. Click the withdrawal request you want to process.
+
+<p>
+	<img
+		src="/_astro/withdrawals_list_en.webp"
+		alt="Withdrawal Management list"
+		width="600"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 2: Review the Request
+
+The detail page shows:
+
+- **Customer Data**: name, email, submission date, order reference
+- **Affected items**: the selected items with quantities, notes, "Full customer reason"
+- **Email status**: "Confirmation email was sent" or "Email delivery pending or failed"
+- **Order Assignment**: linked order, automatic matching by email, or manual order search
+- **Internal Status**: the status dropdown, Approve/Deny buttons, internal notes
+- **Audit trail** (Grow plan): chronological history of all changes
+- **Export PDF**: generates a PDF document of the request
+
+## Step 3: Approve or Deny
+
+On the right side under **Internal Status**:
+
+1. **Approve & Notify** (primary button): sets the status to **Open** and opens the email dialog.
+2. **Deny & Notify** (critical button): sets the status to **Declined** and opens the email dialog.
+
+<p>
+	<img
+		src="/_astro/approve_deny_buttons.png"
+		alt="Approve & Notify and Deny & Notify buttons"
+		width="450"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+### The email dialog
+
+After clicking approve or deny, a dialog opens:
+
+- **Approval**: subject and email preview of the Approval template.
+- **Rejection**: additionally a **Rejection Reason** select with presets:
+  - "Withdrawal period expired (14 days)"
+  - "Item excluded from withdrawal (§ 312g Abs. 2 BGB — German Civil Code)"
+  - "Order not found"
+  - **Your custom reasons** (GROW plan): reasons you defined under [Settings > Custom Rejection Reasons](/eu-withdrawal-form/settings), each with a title (admin label) and optional translations. The text sent to a customer is resolved per language (withdrawal locale → preferred email locale → content).
+  - "Custom reason" (with a free text field, no translations)
+- **Subject**: editable per send.
+- **Email Preview**: rendered live with the customer's data (uses the template you configured in the [Email Editor](/eu-withdrawal-form/email-templates); edit via "Edit template for future emails in" -> opens the editor with the correct template type).
+
+Click **Send** to send the email, or **Skip/Cancel** to only change the status.
+
+<p>
+	<img
+		src="/_astro/approve_email_send.png"
+		alt="Approval email send popup with preview"
+		width="650"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+<p>
+	<img
+		src="/_astro/rejection_email_dialog.png"
+		alt="Send Rejection Email dialog"
+		width="600"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Rules and Limitations
+
+- **One status email per withdrawal**: after an approval or rejection email was sent, the corresponding button is disabled ("Email already sent for this action") to prevent duplicate notifications.
+- **Plan**: sending status emails requires the **Basic plan** (or higher). On the free plan, a warning shows: "Status update emails require the Basic plan. Confirmation emails remain free." — with a "Start 14-day free trial" link. (If your shop already received 3 or more withdrawals, the buttons may also be available without a paid plan.)
+- **Bounced emails**: if the customer's email bounced (SES delivery status), the buttons are hidden and a warning shows: "Email could not be delivered. No further emails possible."
+- **Locked status**: while a withdrawal is linked to a native Shopify return, the status dropdown is locked ("managed by Shopify Return"). Process the refund and return directly in your Shopify Admin.
+
+## Status Changes Are Documented
+
+Every change is recorded in the audit trail (Grow plan): status changes (with from/to), emails sent, notes, order links, order tags. You can export the audit trail as CSV and the full request as PDF.
+
+## FAQ
+
+### What happens if I only change the status without sending an email?
+
+The status is updated and the customer is not notified. You can send the status email later via Approve & Notify / Deny & Notify (as long as no status email was sent yet).
+
+### Can I send a second approval email?
+
+No. Only one status email per withdrawal is possible (deduplication on the server).
+
+### Does approving also create a refund?
+
+No. Approving only sets the status and (optionally) notifies the customer. Refunds/returns are handled in Shopify — either manually or via the "Automatically create Shopify Return Request" automation (Basic plan), which creates the return request at submission time.
+
+### Do the templates differ from the confirmation email?
+
+Yes. Approval and Rejection have their own templates, editable in the Email Editor under the corresponding tab.
+
+## Further Reading
+
+- [Set Up Email Templates](/eu-withdrawal-form/email-templates)
+- [Understanding Settings](/eu-withdrawal-form/settings)
+- [Withdrawal Management](/eu-withdrawal-form/withdrawal-management)

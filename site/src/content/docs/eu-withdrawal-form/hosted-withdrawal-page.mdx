@@ -1,0 +1,152 @@
+---
+title: 'Hosted Withdrawal Page'
+description: 'Ready-made withdrawal page at /apps/withdrawal - permanent URL without theme editor work.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/inline-form
+  label: 'Set Up Inline Form'
+next:
+  link: /eu-withdrawal-form/app-embed
+  label: 'Enable App Embed Button'
+head:
+  - tag: title
+    content: 'Hosted Withdrawal Page – EU Withdrawal Form'
+---
+
+The app serves a ready-made withdrawal page for your shop:
+
+```
+https://<your-shop-domain>/apps/withdrawal
+```
+
+Example: `https://your-shop.myshopify.com/apps/withdrawal`
+
+You do not create a page, a template or a menu entry in the theme editor. The URL exists as long as the app is installed.
+
+## How It Works
+
+Shopify delivers the page through the app's [app proxy](https://shopify.dev/docs/apps/build/online-store/app-proxies) and renders it with your active theme. The header and footer therefore come from your theme, so the page looks like the rest of your store. The withdrawal form itself is the same embedded form the other integrations use, including translations, styling, order lookup and the [confirmation texts](/eu-withdrawal-form/confirmation-texts).
+
+## Setup
+
+There are no theme editor steps. Check that the page is activated in the app (Settings > **Withdrawal page** > **Activate hosted page**), then link it so your customers find it.
+
+For new installs the page is activated automatically. Stores that installed the app earlier activate it themselves; this requires the current DPA (version 1.2), because the page is delivered via bunny.net. As long as the page is off, `/apps/withdrawal` shows the notice "Withdrawal page not activated" with a pointer to this setting.
+
+### Step 1: Open the page
+
+Open `https://<your-shop-domain>/apps/withdrawal` in your browser. You see your theme's header and footer, the heading and the withdrawal form.
+
+<p>
+	<img
+		src="/_astro/form_page_en.webp"
+		alt="Hosted withdrawal page with the withdrawal form"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+### Step 2: Add a footer link
+
+1. Go to **Online Store > Navigation**.
+2. Open the menu your footer shows (usually **Footer menu**).
+3. Click **Add menu item**.
+4. Name: e.g. "Cancel contract". Link: `/apps/withdrawal`.
+5. Click **Save menu**.
+
+<p>
+	<img
+		src="/_astro/add_link_to_footer_en.webp"
+		alt="Footer menu with the Cancel Contract menu item"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+### Step 3 (optional): Show the link as a button
+
+- **Theme with app embeds:** enable **Style Footer Link to Button**. It styles links to `/apps/withdrawal` without further settings. See [Style Footer Link as Button](/eu-withdrawal-form/style-form-link).
+- **Canvas (new theme editor):** style the link with custom CSS. See [Canvas Themes](/eu-withdrawal-form/canvas-themes).
+
+<p>
+	<img
+		src="/_astro/footer_link_highlighted_en.webp"
+		alt="Footer with the Cancel Contract link styled as a button"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+### Step 4: Link it in other places
+
+Use the full URL `https://<your-shop-domain>/apps/withdrawal` in legal texts (e.g. your withdrawal or refund policy), emails and banners. Append `?locale=de` (or another language code) to open the page in a fixed language, see [Language](#hosted-withdrawal-page-language).
+
+<a id="hosted-withdrawal-page-language"></a>
+
+## Language
+
+Without a parameter, the page shows the form in the storefront language the shopper is browsing, including after a switch with the theme's language selector. A storefront language the form has no translation for shows English. You can force a language:
+
+| URL                          | Result              |
+| ---------------------------- | ------------------- |
+| `/apps/withdrawal`           | Storefront language |
+| `/apps/withdrawal?locale=de` | Always German       |
+| `/apps/withdrawal?locale=en` | Always English      |
+
+All 24 form languages are supported. A `locale` value the form has no translation for is served in English, and a regional code such as `de-DE` uses its base language. The heading uses the form's **Title** text of that language and the text under it the **pageDescription** text, including your [custom translations](/eu-withdrawal-form/custom-translations).
+
+<a id="hosted-withdrawal-page-settings"></a>
+
+## Settings
+
+Open **Settings > Withdrawal page** (`/app/settings/hosted-page`) in the app. These settings only apply to the hosted page; theme blocks keep their own settings in the theme editor.
+
+| Setting                             | What it does                                                                                                                                                                                                                      | Plan  |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| Show confirmation review step       | Shoppers review their entries before submitting                                                                                                                                                                                   | All   |
+| Show order number field             | Shoppers enter their order number to pick items (on by default)                                                                                                                                                                   | All   |
+| Hide order notes & manual entry     | Shoppers can only pick items from the looked-up order                                                                                                                                                                             | All   |
+| Require article selection           | Shoppers must name at least one article                                                                                                                                                                                           | All   |
+| Hide form outside EU/EEA/NI         | Visitors outside the EU/EEA/NI see a notice instead of the form                                                                                                                                                                   | Grow+ |
+| Colors (buttons, background, text)  | Basic colors of the form; default black buttons, white background, dark text, like the inline form                                                                                                                                | All   |
+| Heading background and heading text | Colors of the heading, the description and the notice for visitors outside the EU/EEA/NI above the form; without a color, the theme colors apply. With only a background, the text is black or white, whichever is easier to read | All   |
+
+- **Require a valid order number** is an app-wide setting under **Settings**, it also applies here.
+- **Texts:** the heading is the form text `title`, the text under it is `pageDescription`. Both are edited per language under [Custom Translations](/eu-withdrawal-form/custom-translations) (Basic+). Set `pageDescription` to `-` to hide the text.
+- **More styling:** use [Form Appearance (CSS)](/eu-withdrawal-form/form-style-editor) (Grow+).
+
+Changes are usually visible on the page within seconds, at most after a few minutes.
+
+## Hosted Page or Inline Form?
+
+|                                            | [Inline Form](/eu-withdrawal-form/inline-form)     | Hosted Page                                              |
+| ------------------------------------------ | -------------------------------------------------- | -------------------------------------------------------- |
+| URL                                        | Your own page, e.g. `/pages/widerruf-formular`     | `/apps/withdrawal`                                       |
+| Theme editor work                          | Custom template, page, optional heading and colors | None                                                     |
+| Heading, description, colors, form options | Configured in the theme editor                     | **Settings > Withdrawal page** and the form translations |
+| Works in a content page                    | Yes, the block sits inside your page content       | No, the page is delivered by the app                     |
+| Available while                            | The app is installed                               | The app is installed                                     |
+
+Use the hosted page when you want a permanent URL quickly and no theme work. Use the inline form when the form should live inside an existing page and you want to control the block settings.
+
+## Watermark
+
+On the free plan, the page shows the same "Powered by" watermark below the form as the [inline form](/eu-withdrawal-form/inline-form) and the [app embed](/eu-withdrawal-form/app-embed). It disappears automatically when you subscribe to a paid plan (see [Pricing & Plans](/eu-withdrawal-form/pricing)).
+
+## Notes
+
+- Changes to form settings, translations, [confirmation texts](/eu-withdrawal-form/confirmation-texts) or your plan are applied to the page automatically. In rare cases it can take up to 5 minutes until they are visible.
+- The page passes the shopper's storefront country to the form, exactly like the theme blocks do, so the withdrawal record, the merchant notification and the export carry the same country for withdrawals started here. A theme that does not expose the storefront country leaves that field empty.
+- Requirement: a standard theme layout. If your theme is heavily customized (for example a headless storefront), test the URL once in the storefront.
+
+## Further Reading
+
+- [Form Integration: Overview](/eu-withdrawal-form/form-integration)
+- [Set Up Inline Form](/eu-withdrawal-form/inline-form)
+- [Enable App Embed Button](/eu-withdrawal-form/app-embed)
+- [Style Footer Link as Button](/eu-withdrawal-form/style-form-link)
+- [Canvas Themes](/eu-withdrawal-form/canvas-themes)
+- [Troubleshooting](/eu-withdrawal-form/troubleshooting)

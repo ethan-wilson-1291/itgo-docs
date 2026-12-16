@@ -1,0 +1,104 @@
+---
+title: 'Custom Translations'
+description: 'Override the withdrawal form texts per language (labels, placeholders, GDPR texts) — Basic plan.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/webhooks
+  label: 'Set Up Webhooks'
+next:
+  link: /eu-withdrawal-form/form-style-editor
+  label: 'Form Appearance (CSS)'
+head:
+  - tag: title
+    content: 'Custom Translations – EU Withdrawal Form'
+---
+
+Goal: The withdrawal form speaks your language — or your store's wording — instead of the standard texts.
+
+Plan: **Basic** plan or higher.
+
+## Step 1: Open the Translations Page
+
+1. In the app, go to **Settings**.
+2. Under **Form customization**, click **Manage** on the "Embedded form translations" card.
+
+<p>
+	<img
+		src="/_astro/translations_page_en.webp"
+		alt="Embedded form translations page"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 2: Select the Locale
+
+Choose the language you want to customize. Available locales (24): German, English, Spanish, French, Dutch, Italian, Polish, Swedish, Norwegian, Danish, Portuguese, Finnish, Greek, Czech, Slovak, Slovenian, Croatian, Hungarian, Romanian, Bulgarian, Estonian, Latvian, Lithuanian, Maltese.
+
+## Step 3: Override Texts
+
+36 texts per language are editable (the post-submission message is customized separately under [**Confirmation Texts**](/eu-withdrawal-form/confirmation-texts)):
+
+- **Titles & actions**: title, pageDescription (text under the heading of the [hosted withdrawal page](/eu-withdrawal-form/hosted-withdrawal-page); `-` hides it), submit button ("Confirm withdrawal"/"Sending..."), select all, purchased, start new request, review title/back/submit
+- **Input labels & placeholders**: name, email, order reference (label, optional marker, placeholder), notes, items
+- **Messages**: error "order required", error "order and email required", error "select items", no items found, all-returned warning, start return request
+- **Legal/GDPR**: `gdprLabel` ("I have read and accept the `{{link}}`."), `gdprLinkText` ("Privacy Policy"), `gdprUrl` (the privacy policy URL itself)
+- **EU/Exemption errors**: errorNonEuCustomer, errorWithdrawalExempt, itemNotEligible
+- **Legend**: requiredFieldLegend ("\* Required field")
+
+For each key:
+
+1. Tick **Override**.
+2. Enter the **Custom value** (textarea).
+3. Repeat for the keys you need.
+
+The counter shows "Overridden keys: N" / "Editable keys: N". A search box filters by key, default text or custom text.
+
+<p>
+	<img
+		src="/_astro/translations_override.png"
+		alt="Overridden translation key"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 4: Save
+
+- **Save locale override** — applies the override to the form (cache refreshed automatically; can take a few seconds).
+- **Clear draft** — discards unsaved changes for the locale.
+- **Delete locale override** — removes all custom texts for this locale (the form falls back to the built-in defaults).
+
+## What Cannot Be Changed
+
+Warning and error texts stay system-controlled (e.g. bot protection messages, "too many requests", loading states) so the form works reliably. Keys that are not editable are hidden from the list. System texts still follow the customer's browser language automatically.
+
+## How Texts Are Resolved
+
+The form detects the customer's browser language. Custom overrides are merged over the built-in default for that locale; if the locale is not supported, English is used.
+
+## FAQ
+
+### Do the translations also affect the email templates?
+
+No. Email templates have their own editor and languages — see [Set Up Email Templates](/eu-withdrawal-form/email-templates).
+
+### Which language is used when the customer's browser language is unknown?
+
+The shop's default email locale and the English form texts act as fallbacks.
+
+### Can I change the GDPR checkbox text?
+
+Yes — `gdprLabel`, `gdprLinkText` and `gdprUrl` are editable. Note: the URL must be a valid http(s) URL; other values are rejected.
+
+### My changes do not appear on the storefront immediately.
+
+The embed form reads settings from a cache. Changes usually apply within a few seconds; if not, hard-reload the storefront page.
+
+## Further Reading
+
+- [Understanding Settings](/eu-withdrawal-form/settings)
+- [Set Up Email Templates](/eu-withdrawal-form/email-templates)
+- [Confirmation Texts](/eu-withdrawal-form/confirmation-texts) — the success message customers see per language

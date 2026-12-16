@@ -1,0 +1,108 @@
+---
+title: 'FAQ'
+description: 'Quick answers to the most important questions about setting up and using the EU Withdrawal Button App.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/troubleshooting
+  label: 'Troubleshooting'
+head:
+  - tag: title
+    content: 'FAQ – EU Withdrawal Form'
+---
+
+> **How to use:** This page answers general questions about the app (plans, data, languages). If something is **broken** (form not visible, no emails), use the [Troubleshooting](/eu-withdrawal-form/troubleshooting) page instead.
+
+## Do I need to change code in my theme?
+
+No. You work through the theme editor with app block or app embed. Only legacy themes may need a simple HTML link (`#eu-withdrawal=open`) or the vendor's legacy snippet — see [Legacy Themes](/eu-withdrawal-form/legacy-themes).
+
+## Which option is better: withdrawal page or app embed?
+
+If you want a clear, dedicated page, use the withdrawal page ([Inline Form](/eu-withdrawal-form/inline-form)). If you want a button on many pages, use the [App Embed Button](/eu-withdrawal-form/app-embed). If you want a permanent URL without theme work, use the [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page). Combining both is recommended.
+
+## Why isn't my sender domain verified immediately?
+
+DNS changes take time. Depending on the provider, verification can take minutes to 72 hours. Make sure the 3 CNAME records are entered exactly and use "Check Status" — see [Custom Domain](/eu-withdrawal-form/custom-domain).
+
+## Can I freely write the confirmation email?
+
+Yes. Subject and content are editable in the [Email Editor](/eu-withdrawal-form/email-templates). Keep the important placeholders (`{{kunden_name}}`, `{{datum}}`, `{{artikel_liste}}`, `{{bestellnummer}}`, `{{widerrufs_id}}`, ...) in the text so data is inserted correctly.
+
+## Where do I see new withdrawals?
+
+In the app: the **Overview** page shows the 3 statistic cards (Open / Today / Done) and the 5 most recent requests. The full list is under **Withdrawals** with filters, search and bulk actions. See [Withdrawal Management](/eu-withdrawal-form/withdrawal-management).
+
+## How do I see tracking numbers and withdrawal requests on the order page?
+
+On any Shopify order detail page, you can add two info blocks via **Add app block**:
+
+- **Fulfillments & Tracking** — shows all shipments with tracking numbers, carrier, and a direct tracking link. Useful because Shopify hides the original shipment tracking once a return is active.
+- **Withdrawal requests** — shows linked withdrawal requests (name, email, status, items) directly in the order view.
+
+Add the blocks once per store; afterwards they appear permanently on all order pages. See [Order Page Blocks](/eu-withdrawal-form/order-page-blocks).
+
+## Can I reset everything?
+
+Yes.
+
+- **Email template**: reset to default in the email editor ("Reset to Default").
+- **Settings**: set back to desired values.
+- **Danger zone**: "Delete All Data" deletes data permanently — not reversible.
+
+## Why can't I use some features?
+
+Some features are plan-dependent (e.g. domain setup, custom texts, webhooks, translations). Locked features show an overlay with "Available from Basic/Grow or higher" and an upgrade button. Check your current plan in the Pricing section.
+
+## I set everything up but customers don't get an email.
+
+Check in this order:
+
+1. "Send confirmation email to customers" is enabled (Settings).
+2. The Confirmation template was saved.
+3. Sender settings are valid (custom sender only after domain verification).
+4. Spam folder was checked.
+
+If it still doesn't work, use [Troubleshooting](/eu-withdrawal-form/troubleshooting).
+
+## How does the app handle the legal deadline (14 days)?
+
+The app does not enforce a deadline by default. With the **Basic** plan you can enable "Limit order age for withdrawals" (based on delivery date when available, else order date, with optional grace period and working-day extension per EU Regulation 1182/71). Configure it with your legal counsel.
+
+## Can customers withdraw without an order number?
+
+Yes — unless "Require valid order number and email" is enabled (or an automation that requires it). Without an order number, customers describe the items manually.
+
+## Which languages are supported?
+
+The customer form supports 24 languages and auto-detects the browser language. Email templates ship with built-in templates for all 24 official EU languages and Norwegian (languages other than German and English editable on Basic+). Custom form translations available on Basic+.
+
+## Can I customize the message customers see after submitting?
+
+Yes — on the **Grow** plan. Under Settings → **Confirmation Texts** (`/app/settings/texts`) you set a title and an optional rich-text addition per language; languages without their own text fall back to English, then to the built-in translation. See [Confirmation Texts](/eu-withdrawal-form/confirmation-texts).
+
+## What happens to my data if I downgrade or uninstall?
+
+- **Downgrade to free**: premium settings are reset to defaults; withdrawal data and free-feature settings are kept. If the withdrawal archive was enabled, the downgrade switches it off and automatic deletion applies again -- nothing is deleted until a fresh 14-day warning email has been delivered. See [Withdrawal Archive](/eu-withdrawal-form/withdrawal-archive).
+- **Before uninstalling**: download the free data export (Settings → Legal → **Data export**). It contains all withdrawal requests, archived ones included, and is the way to keep your records.
+- **Uninstall**: nothing is deleted right away. If you reinstall within about 48 hours, your data is still there.
+- **Shop data redaction (GDPR)**: about 48 hours after the uninstall, Shopify asks the app to erase your shop data. The app then deletes everything, including withdrawal requests and the archive; only the AVV/AGB acceptance records (proof that the contract was concluded), a deletion record (which requests were deleted, and when) and the delivery proof of the export email (send time, the receiving mail server's reply, your address only as a hash) are kept, the latter two for 4 years.
+- **Export file after the contract ends**: at that point you get an email to your notification address(es), or to your shop's email at Shopify if none is set, with a download link to a ZIP file of all exportable data: withdrawal requests (archived ones included), configuration (settings, texts, translations, email templates) and uploaded media files. The link works for 30 days from when it is sent. If every one of these addresses rejects the email, the link goes to your shop's email at Shopify instead (if it is a different address), and the 30 days start from that email. Anyone with the link can download the file, so don't forward the email. If you install the app again during the 30 days, you can also download the file at the bottom of the settings page. After the 30 days the file is deleted permanently, or earlier if you ask at privacy@401layers.com. Only a proof that the link was sent is kept for 4 years (time, delivery status, time of the first download, your address only as a hash).
+- You can delete everything yourself in the app's Danger Zone at any time.
+
+## A customer asked me for their data. What do I do?
+
+Shopify forwards the request to the app, which prepares an XML file with the withdrawal data stored about that customer. You get an email with a download link (notification address) and find the same file on the app's **Overview** in the section **Customer data request**. Both are valid for 7 days. The app never sends the data to the customer; you check the file and answer the customer yourself. If no withdrawal data is stored about the customer, no email is sent. See [Customer Data Requests](/eu-withdrawal-form/withdrawal-management#customer-data-requests).
+
+## Is my withdrawal data stored in my Shopify?
+
+No. Withdrawal requests are stored in the app's own database (encrypted in transit, operated in the EU). Your notification email address, templates and settings are stored per shop in the app.
+
+## Does the app create Shopify returns automatically?
+
+Only if you enable "Automatically create Shopify Return Request" (Basic plan). It creates a Shopify Return Request at submission time when the order is found and has returnable fulfillments.
+
+## Further Reading
+
+- [Troubleshooting](/eu-withdrawal-form/troubleshooting)
+- [Understanding Settings](/eu-withdrawal-form/settings)
+- [First Steps](/eu-withdrawal-form/first-steps)

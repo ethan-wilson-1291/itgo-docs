@@ -1,0 +1,219 @@
+---
+title: 'Set Up Inline Form'
+description: 'Step by step: Create a custom template in the theme editor, insert the withdrawal form block, set the menu link and verify.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/quickstart-withdrawal-form
+  label: 'Quick Start: Enable Withdrawal Form'
+next:
+  link: /eu-withdrawal-form/hosted-withdrawal-page
+  label: 'Hosted Withdrawal Page'
+head:
+  - tag: title
+    content: 'Set Up Inline Form – EU Withdrawal Form'
+---
+
+Goal: The withdrawal form appears on its own shop page (e.g. `/pages/widerruf-formular`) — with its own template so the form block only appears on this page.
+
+Time: approx. 5 minutes.
+
+Comparison with the App Embed Button: [Form Integration: Overview](/eu-withdrawal-form/form-integration)
+
+## What the Block Looks Like
+
+The **"Withdrawal Form - Inline"** app block renders a heading, an optional description and the embedded form. The form auto-sizes its height to its content, so there are no scrollbars.
+
+## Step 1: Create a Custom Template and Insert the Form Block
+
+A **custom template** ensures that the form block appears **only** on the withdrawal page — not on all pages that use the standard `page` template (e.g. About Us, Contact).
+
+1. Go to **Online Store > Themes > Customize**.
+2. In the left sidebar, click the current template (e.g. `Home page`) and then **Create template**.
+
+<p>
+	<img
+		src="/_astro/create_new_template.png"
+		alt="New template in theme editor"
+		width="300"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+3. Select **page** as the base and enter the name `widerruf`.
+4. Click **Create**. The template `page.widerruf` is now active.
+5. Click **Add block** (plus symbol).
+6. Search for **Withdrawal Form - Inline** and click on it.
+
+<p>
+	<img
+		src="/_astro/add_inline_form.png"
+		alt="Insert form block in theme editor"
+		width="400"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+7. Adjust the block order if needed (drag & drop).
+8. Click **Save** in the top right.
+
+<p>
+	<img
+		src="/_astro/form_finished_editor.png"
+		alt="Form block inserted in theme editor"
+		width="400"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 2: Create Page and Assign Template
+
+1. Go to **Online Store > Pages**.
+2. Click **Add page**.
+3. Enter **Title**: `Widerruf`.
+4. In the **Theme template** dropdown, select the template `page.widerruf` you just created.
+5. Leave the content empty — the form block takes over the page.
+6. Click **Save**.
+
+<p>
+	<img
+		src="/_astro/create_new_page.png"
+		alt="Add page in Shopify"
+		width="400"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 3: Insert Link in Navigation
+
+So customers can find the page, it must be linked in the store menu.
+
+1. Go to **Online Store > Navigation**.
+2. Select the menu where the link should appear (Footer menu recommended, Main menu possible).
+3. Click **Add menu item**.
+4. Enter **Name**: `Cancel Contract` (or German: `Vertrag widerrufen`).
+5. Under **Link**, select the page "Widerruf" from the list.
+6. Click **Add**, then **Save**.
+
+<p>
+	<img
+		src="/_astro/add_link_to_footer_en.webp"
+		alt="Add Footer Link"
+		width="400"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+Tip: The onboarding wizard can add this menu link automatically — see [First Steps](/eu-withdrawal-form/first-steps), Step 2.
+
+<p>
+	<img
+		src="/_astro/footer_link_highlighted_en.webp"
+		alt="Footer Link result"
+		width="300"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 4: Style Link as Button (optional)
+
+The app's own app embed **"Style Footer Link to Button"** renders your withdrawal link as a button automatically — no code needed.
+
+|                                                        Without button                                                         |                                                          With button                                                          |
+| :---------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------: |
+| <img src="/_astro/footer_non_highlighted.png" alt="Footer link without button" width="200" loading="lazy" decoding="async" /> | <img src="/_astro/footer_link_highlighted_en.webp" alt="Footer link as button" width="240" loading="lazy" decoding="async" /> |
+
+1. Open the theme editor and go to **App Embeds**.
+2. Search for **Style Footer Link to Button**.
+3. Toggle it **On**.
+4. Choose button style, colors and size as you like.
+5. Save the theme.
+
+Guide with all options: [Style Footer Link as Button](/eu-withdrawal-form/style-form-link)
+
+## Step 5: Configure the Block (optional)
+
+The block settings in the theme editor:
+
+| Setting                         | Description                                                                                                            | Default                                        |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Show heading                    | Show the block heading                                                                                                 | On                                             |
+| Heading                         | Custom heading text                                                                                                    | "-" (uses locale default "Declare withdrawal") |
+| Description                     | Text under the heading                                                                                                 | "-" (uses locale default)                      |
+| Iframe height                   | Height of the form area                                                                                                | 500 (range 400-800)                            |
+| Primary color                   | Color of the submit button and selected items                                                                          | `#000000` (black)                              |
+| Background color                | Form background                                                                                                        | `#ffffff`                                      |
+| Text color                      | Form text color                                                                                                        | `#212529`                                      |
+| Border radius                   | Corner radius of form elements                                                                                         | `8px`                                          |
+| Max width                       | Maximum width of the form                                                                                              | `700px`                                        |
+| Show order number field         | Show the order number + order lookup                                                                                   | On                                             |
+| Require order number            | Order number is a required field (can be overridden by the app setting)                                                | On                                             |
+| Hide order notes & manual entry | Hide the "Additional notes" textarea and the manual item entry toggle                                                  | Off                                            |
+| Require items field             | Customers must enter/select at least one item; automatically disables "Hide order notes"; shows a "\* Required" legend | Off                                            |
+| Confirmation step               | Customers review their input before submitting                                                                         | Off                                            |
+| Hide outside EU                 | Hides the form for visitors outside EU/EEA/NI (Grow plan)                                                              | Off                                            |
+
+> **Note on "Require order number":** The app setting "Require valid order number and email" (Settings > Return Rules & Automation) overrides this widget setting.
+
+## Step 6: Verify
+
+1. Open your store in a browser window.
+2. Go to **Cancel Contract** in the footer menu.
+3. Check that the page with the form appears.
+4. Fill out the form with test data and submit it.
+5. Check:
+   - Success message appears after submission.
+   - Withdrawal appears in the app dashboard.
+
+<p>
+	<img
+		src="/_astro/form_inline_shop.png"
+		alt="Withdrawal form on the shop page"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## If the Form Is Not Visible
+
+1. Open theme editor and check if the block is in the correct template (`page.widerruf`).
+2. Check if the page has the correct template assigned (Online Store > Pages > Theme template).
+3. Save the theme.
+4. Open the page in an incognito window.
+5. Further help: [Troubleshooting](/eu-withdrawal-form/troubleshooting)
+
+## FAQ
+
+### Why a custom template?
+
+The default `page` template is used for all pages (About Us, Contact, etc.). If you insert the form block there, it will appear on every one of those pages. A custom template isolates the block to the withdrawal page.
+
+### Can I insert the block on multiple pages?
+
+Yes. Create a separate template for each additional page or use a shared template.
+
+### Can I rename the page?
+
+Yes. Change the page title in Shopify under Online Store > Pages. The URL handle (`/pages/widerruf-formular`) can be changed there as well.
+
+### What happens when switching themes?
+
+Templates and app blocks are theme-specific. After a theme change, you need to recreate the template and block in the new theme.
+
+### What about older themes without app blocks?
+
+See [Legacy Themes: Integrate Form](/eu-withdrawal-form/legacy-themes).
+
+## Further Reading
+
+- [Enable App Embed Button](/eu-withdrawal-form/app-embed)
+- [Form Integration: Overview](/eu-withdrawal-form/form-integration)
+- [Style Footer Link as Button](/eu-withdrawal-form/style-form-link)
+- [Set Up Email Templates](/eu-withdrawal-form/email-templates)
+- [Troubleshooting](/eu-withdrawal-form/troubleshooting)

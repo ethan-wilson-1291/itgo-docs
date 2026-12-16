@@ -1,0 +1,116 @@
+---
+title: 'Set Up Custom Domain'
+description: 'Verify your own sender domain with DKIM via AWS SES so withdrawal emails come from your domain (Grow plan).'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/approval-denial-emails
+  label: 'Approval & Denial Emails'
+next:
+  link: /eu-withdrawal-form/withdrawal-management
+  label: 'Withdrawal Management'
+head:
+  - tag: title
+    content: 'Set Up Custom Domain – EU Withdrawal Form'
+---
+
+Goal: Emails are sent from your own domain (e.g. `widerruf@yourstore.com`) instead of the app domain. This improves deliverability and customer trust.
+
+Time: approx. 15 minutes (+ DNS propagation, can take up to 72 hours).
+
+Plan: **Grow** plan or higher.
+
+## Prerequisites
+
+- Grow plan (or higher)
+- Access to the DNS settings of the domain you want to use (at your domain provider, e.g. Namecheap, GoDaddy, Cloudflare)
+- The domain must be a real, routable domain you own (e.g. `yourstore.com`)
+
+## Step 1: Open Email Domain Settings
+
+1. In the app, go to **Settings**.
+2. Under **Email Sender Settings**, click **Edit** — or open the page "Email Domain Settings" directly.
+
+<p>
+	<img
+		src="/_astro/domain_settings.png"
+		alt="Email Domain Settings page"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 2: Configure Shop Information (Basic plan+)
+
+- **Reply-To Email** (Basic+): customers' replies go to this address — any address is allowed, e.g. `support@yourstore.com`.
+- **Shop Name** (Basic+): displayed as the sender name in emails.
+
+## Step 3: Register the Domain (Grow plan+)
+
+1. In the **Domain Verification** card, enter your domain (e.g. `yourstore.com`).
+2. Click **Register Domain**.
+
+The app registers the domain with AWS SES (Easy DKIM) and generates **3 CNAME records**.
+
+> Important: "After registration, you must add the displayed DNS records at your domain provider. Verification can take a few minutes to a few hours."
+
+> **Screenshot spec:** The "Domain Verification" card after clicking "Register Domain". The DNS records table with 3 rows is visible: columns "Type" (CNAME), "Name" (e.g. `abcdefgh._domainkey.yourstore.com`) and "Value" (e.g. `abcdefgh.dkim.amazonses.com`) in monospace. Below, the instructions banner with the 5 numbered steps and the "Check Status" button.
+
+## Step 4: Add the DNS Records
+
+1. Log in to your domain provider (e.g. Namecheap, GoDaddy, Cloudflare).
+2. Navigate to the DNS settings for your domain.
+3. Add the CNAME records listed in the app (Type, Name, Value) — exactly as shown.
+4. Wait for DNS propagation (can take minutes to 72 hours).
+5. Click **Check Status** in the app to test the verification.
+
+## Step 5: Wait for Verification
+
+The status in the app shows one of:
+
+| Status       | Meaning                                                                   |
+| ------------ | ------------------------------------------------------------------------- |
+| **Pending**  | DNS records not (yet) detected                                            |
+| **Verified** | Domain verified — you can now set the sender email                        |
+| **Failed**   | DNS records incorrect or not propagated — check the records and try again |
+
+The app re-checks pending domains automatically. You can also click **Check Status** manually.
+
+## Step 6: Set the Sender Email (Grow plan+)
+
+1. Once the domain is **Verified**, enter the sender address in **Sender Email** — e.g. `widerruf@yourstore.com`.
+2. The address must end with your verified domain (validation enforces this).
+3. Save.
+
+From now on, customer emails are sent from `widerruf@yourstore.com` with your shop name, and the "Powered by"/compliance footer is removed.
+
+## Notes and Limits
+
+- **One domain per shop**, and a domain can only be registered to one shop.
+- If the domain is already registered at the email provider, contact support ("Domain already exists with email provider").
+- On development/partner stores, domain registration is disabled ("Can not be persisted for non productive development / partner stores").
+- If you change the registered domain, the status resets to Pending and you must add the new DNS records.
+
+## FAQ
+
+### How long does verification take?
+
+Usually minutes to a few hours. DNS propagation can take up to 72 hours.
+
+### Which DNS records do I need?
+
+Exactly the 3 CNAME records shown in the app (Easy DKIM by AWS SES). No TXT records are needed for verification. Optionally, if your mail gateway (e.g. Mimecast) rejects emails to addresses on your own domain as spoofed ("Rejected by header based Anti-Spoofing policy"), append `include:amazonses.com` to your existing SPF TXT record (before the final `~all` or `-all`). Do not create a second SPF record.
+
+### Do emails stop working during verification?
+
+No. Until verification, emails continue to be sent from the default app address (`no-reply@euwiderrufsbutton.com`).
+
+### Can I use a subdomain?
+
+The field accepts valid domains (max 253 chars, single labels max 63). Contact support if you need special setups.
+
+## Further Reading
+
+- [Set Up Email Templates](/eu-withdrawal-form/email-templates)
+- [Understanding Settings](/eu-withdrawal-form/settings)
+- [Troubleshooting](/eu-withdrawal-form/troubleshooting)

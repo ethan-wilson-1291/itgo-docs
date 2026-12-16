@@ -1,0 +1,137 @@
+---
+title: 'Set Up Email Templates'
+description: 'Customize the automatic confirmation, approval and rejection emails with the visual email editor.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/style-form-link
+  label: 'Style Footer Link as Button'
+next:
+  link: /eu-withdrawal-form/approval-denial-emails
+  label: 'Approval & Denial Emails'
+head:
+  - tag: title
+    content: 'Set Up Email Templates – EU Withdrawal Form'
+---
+
+Goal: The automatic emails to your customers are adapted to your brand and legal requirements.
+
+Time: approx. 10 minutes.
+
+## What Emails Exist
+
+The app sends (or can send) these customer emails:
+
+| Template         | When it is sent                                                                                                               | Plan   |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------ |
+| **Confirmation** | Automatically after a customer submits the withdrawal form (unless the setting "Send confirmation email to customers" is off) | Free   |
+| **Approval**     | Manually by you via "Approve & Notify" on a withdrawal                                                                        | Basic+ |
+| **Rejection**    | Manually by you via "Deny & Notify" on a withdrawal                                                                           | Basic+ |
+
+Plus, as a separate notification (not editable here): the **merchant notification email** — a copy of every new withdrawal sent to your notification address(es) (configured in Settings > Notifications). With multiple addresses configured, a copy is sent to each one.
+
+## Step 1: Open the Email Editor
+
+1. In the app, click **Email Editor** in the left navigation.
+2. The page shows: template type tabs (**Confirmation / Approval / Rejection**), language tabs, subject field, and the visual editor.
+
+<p>
+	<img
+		src="/_astro/mail.png"
+		alt="Dashboard Navigation - Email Editor"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+<p>
+	<img
+		src="/_astro/email_editor_en.webp"
+		alt="Email template editor"
+		width="600"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 2: Choose Template Type and Language
+
+- **Template type**: Confirmation (default), Approval or Rejection. Approval/rejection templates are used by the [Approval & Denial Emails](/eu-withdrawal-form/approval-denial-emails) flow.
+- **Language**: German and English are available on all plans. On the Basic plan and higher you can edit all languages: all 24 official EU languages and Norwegian come with a ready-made default template. Adding/editing additional languages on the free plan shows a lock overlay — multi-language emails are a Basic plan feature.
+- The shop's **default email locale** is shown with a "(Default)" badge. Use "Set selected locale as default" to change which language is used when no locale is known.
+
+## Step 3: Edit Subject and Content
+
+- **Subject**: the email subject line, e.g. "Eingangsbestätigung Ihrer Widerrufserklärung".
+- **Content**: a visual block editor (Tiptap). Available blocks: text, headings, lists, dividers, spacer, footer. On paid plans additionally: logo, images, pre-designed headers/footers.
+- **Variables**: press `@` in the editor (or use the variable list) to insert placeholders:
+
+| Variable                        | Description                                             |
+| ------------------------------- | ------------------------------------------------------- |
+| `{{kunden_name}}`               | Customer Name                                           |
+| `{{customer_email}}`            | Customer Email (address entered in the withdrawal form) |
+| `{{datum}}`                     | Date                                                    |
+| `{{artikel_liste}}`             | Item List                                               |
+| `{{bestellnummer}}`             | Order Number                                            |
+| `{{eingangsdatum_und_uhrzeit}}` | Receipt Date & Time                                     |
+| `{{widerrufs_id}}`              | Withdrawal ID                                           |
+| `{{rejection_reason}}`          | Rejection Reason (used in the rejection template)       |
+
+**Required variables on save** (insert them with `@`; text typed as `{{...}}` is not replaced and does not count):
+
+| Template             | Required                                                                                                                                                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Confirmation         | `eingangsdatum_und_uhrzeit` and at least 2 of `kunden_name`, `bestellnummer`, `artikel_liste` (the confirmation must contain the content of the withdrawal statement and the date and time of its submission, Directive (EU) 2023/2673, Art. 11a) |
+| Approval / Rejection | at least 1 variable from the list above                                                                                                                                                                                                           |
+
+If a variable is missing, saving is rejected and the editor lists the missing variables. Templates saved earlier are not affected until you save them again.
+
+<p>
+	<img
+		src="/_astro/email_editor_variables.png"
+		alt="Variable suggestion popup in the email editor"
+		width="400"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 4: Preview, Save, Reset
+
+- **Preview**: renders the email with sample data (customer name, date, items).
+- **Save**: saves the template for this shop + language + type. Success message: "Template saved successfully".
+- **Reset to Default**: deletes your custom version and restores the built-in default template.
+- **Discard**: reverts your unsaved changes.
+
+> Important: The template must meet the legal requirements for a withdrawal confirmation (§ 356 BGB — the relevant German Civil Code rule). Do not remove legally required information. The built-in defaults contain the required elements — keep them when customizing. If in doubt, have the template reviewed by your legal counsel.
+
+## Branding Notes
+
+- On the free plan, a "Powered by euwiderrufsbutton.de" footer is appended to outgoing emails. It disappears with the Basic plan or higher.
+- The sender address: by default `no-reply@euwiderrufsbutton.com` with your shop name (or a localized app name). With a verified [Custom Domain](/eu-withdrawal-form/custom-domain) (Grow plan) emails are sent from your own address (e.g. `widerruf@yourstore.com`) and the compliance footer is removed.
+
+## Tracking & Privacy
+
+- Emails sent by the app contain **no open or click tracking**: no tracking pixel is embedded and links are not rewritten through a tracking domain. Links (e.g. to the withdrawal form or status pages) point directly at their destination.
+- This is deliberate data minimisation — consent for tracking is never collected from recipients (ePrivacy Directive Art. 5(3) / GDPR). As a consequence, the app cannot report open or click rates either.
+- Bounce, complaint and delivery notifications are unaffected: the app still receives and processes them, and they carry no recipient-behaviour data.
+
+## FAQ
+
+### Where is the merchant notification email template?
+
+The merchant notification is a fixed notification email (not customizable) that is sent to every configured notification address (up to 3, BASIC+ plan) when a new withdrawal arrives. Configure the addresses in Settings > Notifications.
+
+### Which language is used for a customer's email?
+
+The form passes the customer's language to the app. The template in that language is used; if missing, the shop's default email locale applies.
+
+### Can I have different templates per shop?
+
+Yes. Every shop has its own templates (one per language + type).
+
+## Further Reading
+
+- [Approval & Denial Emails](/eu-withdrawal-form/approval-denial-emails)
+- [Set Up Custom Domain](/eu-withdrawal-form/custom-domain)
+- [Understanding Settings](/eu-withdrawal-form/settings)

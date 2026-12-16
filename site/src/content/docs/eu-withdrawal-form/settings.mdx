@@ -1,0 +1,324 @@
+---
+title: 'Understanding Settings'
+description: 'Complete overview of all app settings with plan notes and recommendations for initial setup.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/withdrawal-archive
+  label: 'Withdrawal Archive'
+next:
+  link: /eu-withdrawal-form/pricing
+  label: 'Pricing & Plans'
+head:
+  - tag: title
+    content: 'Understanding Settings – EU Withdrawal Form'
+---
+
+Goal: You understand every setting and know what to configure when.
+
+Rule: Always change one thing at a time, then save, then test. Unsaved changes show a save bar; you can discard with "Discard".
+
+<p>
+	<img
+		src="/_astro/settings_en.webp"
+		alt="Settings Overview"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Overview: All Sections
+
+| Section                                            | Contains                                                                      | Plan                              |
+| -------------------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------- |
+| [1. Return Rules & Automation](#return-rules)      | Order validation, deadline, exemptions, automations, confirmation texts       | FREE / BASIC / GROW               |
+| [2. Form Customization](#form-customization)       | Form translations, form appearance (CSS), product titles                      | BASIC / GROW                      |
+| [3. Email Sender Settings](#email-sender-settings) | Shop name, sender email, domain, confirmation email                           | FREE / BASIC / GROW               |
+| [4. Legal](#legal)                                 | Automatic deletion, withdrawal archive, DPA, privacy policy link, data export | FREE / BASIC                      |
+| [5. Notifications](#notifications)                 | Notification email(s) for new withdrawals                                     | FREE (single) / BASIC+ (multiple) |
+| [6. Form Title Tag (SEO)](#form-title-tag)         | Global default tag (h2 or p) for withdrawal form titles                       | FREE                              |
+| [7. Plan & Billing](#plan-billing)                 | Plan overview, upgrade                                                        | All                               |
+| [8. Webhooks](#webhooks)                           | Outgoing webhook configuration                                                | —                                 |
+| [9. Danger Zone](#danger-zone)                     | Delete all data and templates                                                 | FREE                              |
+
+---
+
+<a id="return-rules"></a>
+
+## 1. Return Rules & Automation
+
+### Require valid order number and email
+
+| Setting                                  | Description                                                                                       | Default | Plan |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------- | ------- | ---- |
+| **Require valid order number and email** | Customers must enter an order number + matching email; the app validates them against your orders | Off     | FREE |
+
+- Lookup covers orders up to 60 days old. For older orders, enable the optional **read_all_orders** permission below.
+- Automatically enabled when you activate: order age limit, withdrawal exemptions, deny withdrawal when all items are returned, EU-only block or auto-create return request.
+
+### Lookup orders older than 60 days
+
+Card with a **"Request permission"** button. Grants the optional `read_all_orders` scope so the order lookup can find orders older than 60 days. Shows an "Enabled" badge once granted.
+
+### Order age limit (BASIC+)
+
+| Setting                                                | Description                                                                                                                                                    | Default | Plan   |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------ |
+| **Limit order age for withdrawals**                    | Only allow withdrawals for orders within X days. Based on the delivery date when available, otherwise the order creation date                                  | Off     | BASIC+ |
+| **Maximum days**                                       | 14-365                                                                                                                                                         | 14      | BASIC+ |
+| **Enable grace period when delivery date unavailable** | Extra days when the delivery date cannot be verified                                                                                                           | Off     | BASIC+ |
+| **Grace period days**                                  | 1-90                                                                                                                                                           | 7       | BASIC+ |
+| **Extend deadline to next working day**                | EU Regulation 1182/71: if the deadline falls on a weekend/holiday, it is extended to the next working day (holidays of the customer's shipping country/region) | Off     | BASIC+ |
+
+> Note: In the EU, the statutory withdrawal period is typically 14 days from receipt of goods. The right setting depends on your own terms and your country — align the values with your legal counsel.
+
+### Withdrawal exemptions (BASIC+)
+
+| Setting                                          | Description                                                                                               | Default | Plan   |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------- | ------- | ------ |
+| **Exclude products tagged as withdrawal-exempt** | Items whose product carries the tag `eu-withdrawal-exempt` are hidden in the form and cannot be withdrawn | Off     | BASIC+ |
+
+Enabling also turns on "Require valid order number and email". Warning: "You are responsible for ensuring tagged products are genuinely exempt from the right of withdrawal under applicable law." Detailed guide: [Withdrawal Exemptions](/eu-withdrawal-form/withdrawal-exemptions)
+
+### Deny withdrawal when all items are returned (BASIC+)
+
+| Setting                                                 | Description                                                                                                     | Default | Plan   |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------- | ------ |
+| **Deny withdrawal when all items are already returned** | Rejects a withdrawal as soon as every item of an order has already been returned or a return has been requested | Off     | BASIC+ |
+
+Enabling also turns on "Require valid order number and email". The returned quantity is taken from **your Shopify return data** (active and completed return requests on the order) and from earlier withdrawals for the order. When a customer then looks up an order whose items are all covered by a return request, the lookup shows an error ("Für diese Bestellung kann kein weiterer Widerruf eingereicht werden." - "No further withdrawal can be submitted for this order."), the order's items are listed as already returned (struck through, not selectable), the submit button is disabled, and submissions are additionally blocked server-side. Returns that were **canceled or declined by you** do not count as returned - those items become withdrawable again. With the setting off, Shopify returns are not counted; customers whose items are all covered by earlier withdrawals still see a warning and can submit a request with notes.
+
+Independently of this setting, an item quantity that is already part of an earlier withdrawal (any status except declined or canceled) cannot be withdrawn again. The lookup shows it as not withdrawable and lists each earlier withdrawal under the item with its quantity, receipt date and time and withdrawal ID (as in the confirmation email), also when only part of the quantity is covered, and a submission is rejected with "One or more selected items of this order have already been withdrawn or returned." A quantity covered only by a Shopify return counts only when the setting is on, in the lookup and on submit, since a Shopify return (for example a warranty return) is not a withdrawal declaration. Other items of the order and remaining quantities stay withdrawable. When the setting is on, earlier withdrawals also count toward "all items returned".
+
+### Automations (BASIC+)
+
+| Setting                                            | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Default | Plan   |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------ |
+| **Automatically create Shopify Return Request**    | Creates a Shopify Return Request at submission (if the order is found and has returnable fulfillments)                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Off     | BASIC+ |
+| **Tag orders with withdrawal status**              | Adds a tag like `eu-withdrawal-open` to the linked order on status change (removes previous `eu-withdrawal-*` tags). With both automations on, an order also gets `eu-withdrawal-return-pending` when no return request can be created (typically because it is not fulfilled yet); the tag stays until the withdrawal is declined, canceled or closed. Creating the return request manually in Shopify does not remove it. Needs the optional `write_orders` access; while it is missing, Settings shows a warning with a **Request permission** button | Off     | BASIC+ |
+| **Close withdrawals automatically on full refund** | Sets a withdrawal without a linked Shopify return to Closed once the order's refunds cover every withdrawn item in its full quantity (partial refunds are added up). Withdrawals with a linked return close via the return                                                                                                                                                                                                                                                                                                                               | Off     | BASIC+ |
+
+### Return Request URL (BASIC+)
+
+When set, a **"Start Return Request"** link is shown on fulfilled orders in the withdrawal form. The order ID and name are appended as query parameters (`?order_id=…&order_name=…`). Useful when you use an external returns service provider. Example: `https://myshop.com/pages/returns`.
+
+### Confirmation Texts (GROW+)
+
+Card leading to **Settings > Confirmation Texts** (detailed guide: [Confirmation Texts](/eu-withdrawal-form/confirmation-texts)):
+
+- **Language**: pick one of the 24 form languages; languages with their own text are marked "custom". The page opens on English, the form's fallback language
+- **Confirmation message**: title shown after a successful submission, per language (built-in English default: "Your withdrawal declaration has been successfully sent. You will receive a confirmation email shortly.")
+- **Additional text**: optional rich-text content below the title — e.g. processing time, return address, link to your returns page
+- Available variables: `{{withdrawal_id}}` (withdrawal ID) and `{{timestamp}}` (submission date and time); type them in the title, or press `@` in the additional text to insert them
+- **Fallback per field**: a language without its own text uses the English text, then the built-in translation. "Delete text for this language" removes a language's customization
+- Live **Preview** pane on the right (phone frame) shows the result; changes reach the storefront almost immediately
+
+### EU Customer Only (GROW+)
+
+Card leading to **Settings > EU Customer Block**. When enabled, customers whose order delivery address (or billing address for orders without delivery, e.g. digital products) is outside the EU, EEA EFTA and Northern Ireland are blocked from submitting (the submit button is disabled and a notice is shown). Orders where neither address records a country cannot be verified as non-EU and are not blocked. Requires order lookup (enabled automatically).
+
+<p>
+	<img
+		src="/_astro/eu_block_en.webp"
+		alt="Withdrawal form for a shipping address outside the EU: notice, submit disabled"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+### Custom Rejection Reasons (BASIC+)
+
+Card leading to **Settings > Custom Rejection Reasons**. Define your own, multilingual rejection reasons for the denial email:
+
+- **Title**: a short admin label shown in the deny dropdown (never sent to the customer).
+- **Content (default)**: the customer-facing default text inserted into the rejection email (e.g. "The withdrawal period has expired.").
+- **Translations**: optional, per language (the same 24 languages as the form translations — bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, mt, nl, no, pl, pt, ro, sk, sl, sv). A missing or blank translation falls back to the content.
+
+When you deny a withdrawal, the dialog lists your custom reasons alongside the built-in ones. The text actually sent to a customer is resolved per language (withdrawal locale → preferred email locale → content) and always matches the language of the email template. Up to 20 reasons. See [Approval & Denial Emails](/eu-withdrawal-form/approval-denial-emails).
+
+---
+
+<a id="form-customization"></a>
+
+## 2. Form Customization
+
+| Card                           | Description                                                                                                                                                  | Plan   |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
+| **Embedded form translations** | Per-locale overrides of form labels/placeholders (36 editable texts per language, 24 languages; the success text is edited under Confirmation Texts instead) | BASIC+ |
+| **Form Appearance (CSS)**      | Visual editor for colors, fonts, radius and layout with live preview, plus raw CSS for full control. Unsafe CSS is blocked automatically                     | GROW+  |
+| **Product title translations** | Show product titles on the form in the customer's language (requires optional `read_translations` scope)                                                     | FREE   |
+
+Detailed guides: [Custom Translations](/eu-withdrawal-form/custom-translations), [Form Appearance (CSS)](/eu-withdrawal-form/form-style-editor)
+
+---
+
+<a id="email-sender-settings"></a>
+
+## 3. Email Sender Settings
+
+Read-only overview on the settings page; editing happens on the **Email Domain Settings** page (Edit button):
+
+| Setting                                  | Description                                               | Default                                    | Plan   |
+| ---------------------------------------- | --------------------------------------------------------- | ------------------------------------------ | ------ |
+| **Shop Name**                            | Sender name shown in emails                               | Shop name                                  | BASIC+ |
+| **Sender Email**                         | Sender address; must match a verified domain              | Default (`no-reply@euwiderrufsbutton.com`) | GROW+  |
+| **Reply-To Email**                       | Address customers reply to                                | None                                       | BASIC+ |
+| **Custom Domain**                        | Verified sender domain (DKIM); badge "Verified"/"Pending" | None                                       | GROW+  |
+| **Send confirmation email to customers** | Automatic confirmation on submission                      | On                                         | FREE   |
+
+Detailed guide: [Set Up Custom Domain](/eu-withdrawal-form/custom-domain)
+
+---
+
+<a id="legal"></a>
+
+## 4. Legal
+
+### Automatic deletion
+
+| Setting                                                                                         | Description                                                                                                                                                                        | Default | Plan                                                                       |
+| ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------- |
+| **Automatic deletion of withdrawals** (while off: **Enable automatic deletion of withdrawals**) | Deletes withdrawal requests older than the retention period -- each one only after a 14-day warning email has been delivered; deletion runs only while this setting is switched on | —       | All plans: cannot be switched off once on (FREE: period fixed at 6 months) |
+| **Retention period**                                                                            | 6, 12 or 24 months                                                                                                                                                                 | —       | BASIC+ (change)                                                            |
+
+### Withdrawal archive (BASIC+)
+
+| Setting                | Description                                                                                                        | Default | Plan   |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------ | ------- | ------ |
+| **Withdrawal archive** | Completed withdrawals are moved to the archive instead of being deleted, and stay readable on the **Archive** page | Off     | BASIC+ |
+| **Retention period**   | 6, 8 or 10 years                                                                                                   | 8 years | BASIC+ |
+
+- Automatic deletion and the archive are mutually exclusive: while the archive is enabled, automatic deletion is "switched off while the archive is enabled". Once on, automatic deletion cannot be switched off; to keep requests longer, switch to the archive. Switching the archive off switches automatic deletion back on.
+- Which requests are archived, the daily run, the **Archive** page, PDF export, the retention period and the Danger Zone purge: see [Withdrawal Archive](/eu-withdrawal-form/withdrawal-archive).
+
+### Data Processing Agreement (DPA)
+
+Card leading to **Settings > DPA**. Manage and accept the DPA/GTC, download the contract PDF. Detailed flow: [First Steps](/eu-withdrawal-form/first-steps) step "Accept Terms & DPA".
+
+### Privacy Policy Link
+
+When set, a link to your privacy policy is shown on the withdrawal form (label text customizable per locale via form translations). Example: `https://myshop.com/pages/privacypolicy`.
+
+### Data Export (GDPR)
+
+Exports all withdrawal requests stored for your shop as an **XML file** — useful for keeping a copy of your data or when moving to another service.
+
+| Setting                | Description                                                                    | Default | Plan      |
+| ---------------------- | ------------------------------------------------------------------------------ | ------- | --------- |
+| **Data export (GDPR)** | Button that generates the export; a download link then appears on the same row | —       | All plans |
+
+- The **download link is valid for 7 days**. After that, export again to get a new link.
+- The export contains all your withdrawals, oldest first. Archived requests follow as `<archived-withdrawal archived-at="…">` elements with the same fields. Large archives can make the export take longer; if it fails, try again.
+- It is available on **every plan, including Free**, and the deletion-warning email links to this row as the free way to keep a copy.
+- The export only reads data — it never changes or deletes anything, and you can export as often as you like.
+- The file is **XML**, not CSV or Excel. It opens in any text editor or browser, and can be imported into Excel or Google Sheets.
+- For the data of a single customer who asked for it, see [Customer Data Requests](/eu-withdrawal-form/withdrawal-management#customer-data-requests).
+
+---
+
+<a id="notifications"></a>
+
+## 5. Notifications
+
+| Setting                                          | Description                                                                                                                                        | Default                               | Plan                                                |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------- |
+| **Send a copy of all withdrawals to this email** | A notification email with every new withdrawal request. Multiple addresses are supported (up to 3) — add another address with "Add another email". | Your store contact email (on install) | FREE (single address) / BASIC+ (multiple addresses) |
+
+> Recommendation: use an actively monitored team address (e.g. `support@yourstore.com`), not your private address. A notification copy is sent to every configured address. The warning email sent before an automatic deletion also goes to these addresses -- with no address configured, nothing is deleted.
+
+---
+
+<a id="form-title-tag"></a>
+
+## 6. Form Title Tag (SEO)
+
+| Setting                                   | Description                                                                                                                                                                                     | Default  | Plan |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---- |
+| **Render form titles as p instead of h2** | All withdrawal form blocks (app embed overlay and inline form) render their title as a `<p>` instead of `<h2>`, so the form title no longer interferes with your page's heading structure (SEO) | Off (h2) | FREE |
+
+- Applies to all withdrawal form blocks (app embed overlay and inline form).
+- Size, weight and color stay the same; the theme's heading font is applied and the top margin is removed, so spacing may differ slightly from the default `<h2>`.
+
+---
+
+<a id="plan-billing"></a>
+
+## 7. Plan & Billing
+
+- Shows **Current Plan** with badge (Active/Free) and buttons **Manage Plan** / **Upgrade Now** -> Pricing page.
+- Detailed plan comparison: [Install the App > Plans](/eu-withdrawal-form/installation#plans-and-billing).
+- On the pricing page you can **deactivate test mode for free** (no plan required) and **downgrade to free**. Downgrade resets premium settings to defaults (branding, domain, templates, translations, CSS, EU-block etc.) — basic data and withdrawals are kept.
+
+---
+
+<a id="webhooks"></a>
+
+## 8. Webhooks
+
+Card leading to **Settings > Webhooks** (Enterprise plan, for Shopify Plus stores): send withdrawal events to your own endpoint via Amazon EventBridge. Detailed guide: [Set Up Webhooks](/eu-withdrawal-form/webhooks)
+
+---
+
+<a id="danger-zone"></a>
+
+## 9. Danger Zone
+
+| Action              | Description                                                                                                                                                                                                                                         |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Delete All Data** | Permanently deletes all withdrawal requests, all email templates and all associated data (current count shown). With the withdrawal archive enabled it also empties the archive, including earlier versions. Requires typing **DELETE** to confirm. |
+
+> This action is irreversible. Deleted data does not come back.
+
+---
+
+## Recommended Initial Setup
+
+In this order:
+
+1. Set **Notification Email** (Section 5).
+2. Enter **Privacy Policy Link** (Section 4).
+3. Accept **DPA/GTC** (Section 4, or during onboarding).
+4. Check **Customer Confirmation** (Section 3) — enabled by default.
+5. Clarify **Retention Period** with your legal counsel, then configure (Section 4).
+6. Check the form on your storefront and send a test withdrawal.
+
+Everything else (custom domain, translations, custom CSS, order age limit, exemptions) as needed.
+
+---
+
+## FAQ
+
+### Which setting is most important?
+
+For the start: notification email and privacy policy link. Without notification you miss withdrawals. Without the privacy policy link, the legal basis for the form is incomplete.
+
+### Why can't I move some toggles?
+
+Gray/overlaid toggles mean: the feature is available from a higher plan (overlay shows "Available from Basic/Grow" with an Upgrade button). Check your plan under Settings > Pricing.
+
+### Why is "Require order number" suddenly on?
+
+Several settings (order age limit, withdrawal exemptions, deny-when-all-items-returned, EU-only block, auto-create return request) require a valid order lookup and turn it on automatically. This is intentional.
+
+### Is the Danger Zone reversible?
+
+No. Deleted data and templates are irrevocably gone.
+
+### Are emails delivered from an app domain?
+
+Yes. Even without a custom domain, emails are reliably delivered via a professional email provider. A custom domain further improves deliverability and removes the compliance footer.
+
+### What happens on downgrade?
+
+Premium settings are reset to defaults (auto-delete back to 6 months on, custom domain/email/translations/CSS/success texts removed, EU-block off). Withdrawal data and settings of free features are kept. If the withdrawal archive was on, the downgrade switches it off and automatic deletion applies again -- nothing is deleted until a fresh 14-day warning email has been delivered.
+
+## Further Reading
+
+- [Withdrawal Exemptions](/eu-withdrawal-form/withdrawal-exemptions)
+- [Set Up Custom Domain](/eu-withdrawal-form/custom-domain)
+- [Custom Translations](/eu-withdrawal-form/custom-translations)
+- [Set Up Email Templates](/eu-withdrawal-form/email-templates)
+- [Set Up Webhooks](/eu-withdrawal-form/webhooks)
+- [Troubleshooting](/eu-withdrawal-form/troubleshooting)
+- [FAQ](/eu-withdrawal-form/faq)

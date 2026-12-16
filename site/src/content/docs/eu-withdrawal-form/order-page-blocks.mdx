@@ -1,0 +1,119 @@
+---
+title: 'Order Page Blocks'
+description: 'Add info blocks for shipment tracking and withdrawal requests to the Shopify order page.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/thank-you-button
+  label: 'Withdrawal Button on the Thank You Page'
+next:
+  link: /eu-withdrawal-form/legacy-themes
+  label: 'Legacy Themes: Integrate Form'
+head:
+  - tag: title
+    content: 'Order Page Blocks – EU Withdrawal Form'
+---
+
+On the Shopify order detail page (admin), you can add two app info blocks — no code needed.
+
+Time: approx. 1 minute. Once per store, then they appear on all order pages.
+
+## Step 1: Open an Order
+
+1. In Shopify Admin, go to **Orders**.
+2. Click on any order.
+
+## Step 2: Add App Block
+
+1. Scroll down on the order detail page.
+2. Click **Add app block**.
+
+<p>
+	<img
+		src="/_astro/add_block_button.png"
+		alt="Add app block"
+		width="600"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+3. Select **EU Widerruf Button** from the list.
+4. The following blocks are available:
+   - **Fulfillments & Tracking** — shipment tracking with tracking numbers
+   - **Withdrawal requests** — linked withdrawal requests
+5. Add both blocks. You can optionally drag and drop to reorder them.
+6. If Shopify shows a **Save** button, click it.
+
+<p>
+	<img
+		src="/_astro/add_block_dialog.png"
+		alt="Add app block dialog"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## What the Blocks Show
+
+### Withdrawal requests
+
+Shows all withdrawal requests linked to this order:
+
+- Customer name and email
+- Submission date
+- Status badge: Pending (REQUESTED), In Progress (OPEN), Closed (CLOSED), Declined, Canceled
+- Affected items (with product thumbnails, "+N more items" for large orders)
+- **View details** link to the request in the app dashboard
+
+Without linked requests, the block shows: **"No withdrawal requests for this order"**.
+
+<p>
+	<img
+		src="/_astro/order_block_withdrawals_v2.png"
+		alt="Withdrawal requests block on the order page"
+		width="600"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+### Fulfillments & Tracking
+
+Shows all fulfillments for this order with tracking info:
+
+- Fulfillment date
+- Status badge (SUCCESS, CANCELLED, ERROR/FAILURE, ...)
+- Tracking numbers with carrier (e.g. DHL, FedEx) and a direct **Track** link
+
+Without fulfillments, the block shows: **"No fulfillments for this order"**.
+
+<p>
+	<img
+		src="/_astro/order_block_fulfillments_v2.png"
+		alt="Fulfillments & Tracking block on the order page"
+		width="600"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+**Important:** When a return (RMA) is active in Shopify, Shopify hides the original shipment and its tracking numbers from the customer-facing order page. The Fulfillments & Tracking block shows the data in the admin regardless.
+
+## FAQ
+
+### Do I need to add the blocks on every order page?
+
+No. Once added, they appear on all order pages of the store.
+
+### Why don't I see the "Withdrawal requests" block?
+
+At least one withdrawal request must be linked to this order. Withdrawals are linked automatically when customers submit the form with a valid order number.
+
+### Why doesn't the "Fulfillments & Tracking" block show anything?
+
+The order must have at least one fulfillment. Without fulfillments, the block shows "No fulfillments for this order".
+
+### Can I remove the blocks?
+
+Yes. Click **Add app block** and remove them from the list — or click the X on the respective block.

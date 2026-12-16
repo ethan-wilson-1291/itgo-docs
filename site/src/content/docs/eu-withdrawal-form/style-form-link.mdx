@@ -1,0 +1,94 @@
+---
+title: 'Style Footer Link as Button'
+description: "Turn an existing withdrawal link in the footer or menu into a styled button with the 'Style Footer Link to Button' app embed."
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/canvas-themes
+  label: 'Canvas Themes: Link the Withdrawal Page'
+next:
+  link: /eu-withdrawal-form/email-templates
+  label: 'Set Up Email Templates'
+head:
+  - tag: title
+    content: 'Style Footer Link as Button – EU Withdrawal Form'
+---
+
+Goal: Your existing withdrawal link (e.g. "Cancel Contract" in the footer) is displayed as a prominent button — without writing CSS.
+
+Time: approx. 1 minute.
+
+## What It Does
+
+The app embed **"Style Footer Link to Button"** scans your store for a link whose URL matches a target path (default: `/pages/widerruf-formular`, also matches links with `#eu-withdrawal=open` and links to the [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page) `/apps/withdrawal`) and restyles it as a button. The link keeps working — only its appearance changes. No code required.
+
+## Step 1: Open Theme Editor
+
+1. Go to **Online Store > Themes**.
+2. Click **Customize** for your active theme.
+
+## Step 2: Enable the App Embed
+
+1. Scroll to the bottom of the left sidebar.
+2. Click **App Embeds**.
+3. Search for **Style Footer Link to Button**.
+4. Set the toggle to **On**.
+
+<p>
+	<img
+		src="/_astro/footer_button_embed_en.webp"
+		alt="Style Footer Link to Button"
+		width="400"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Step 3: Configure
+
+| Setting            | Description                                                | Default                    |
+| ------------------ | ---------------------------------------------------------- | -------------------------- |
+| Target URL         | The link URL that should become a button (substring match) | `/pages/widerruf-formular` |
+| Button style       | filled / outline / pill                                    | Filled                     |
+| Background color   | Button background                                          | `#000000`                  |
+| Text color         | Button text color                                          | `#FFFFFF`                  |
+| Border color       | Border color (outline/pill)                                | `#000000`                  |
+| Padding vertical   | Vertical padding in px                                     | 10                         |
+| Padding horizontal | Horizontal padding in px                                   | 24                         |
+| Font size          | Text size in px                                            | 15                         |
+| Font weight        | Text weight                                                | 600                        |
+| Border radius      | Corner radius in px                                        | 8                          |
+| Hover effect       | none / opacity / lift                                      | Opacity                    |
+| Hide outside EU    | Only show the styled button for EU visitors (Grow plan)    | Off                        |
+
+## Step 4: Save and Verify
+
+1. Click **Save** in the top right.
+2. Open your store in the browser.
+3. Check the footer: the withdrawal link is now a button.
+
+|                                                      Without Button                                                      |                                                            With Button                                                            |
+| :----------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------: |
+| <img src="/_astro/footer_non_highlighted.png" alt="Footer Link no button" width="200" loading="lazy" decoding="async" /> | <img src="/_astro/footer_link_highlighted_en.webp" alt="Footer Link button result" width="240" loading="lazy" decoding="async" /> |
+
+## FAQ
+
+### My link is not styled. What now?
+
+1. Check that the **Target URL** matches your link (e.g. the page handle is `widerruf-formular`), or that the link contains `#eu-withdrawal=open` or points to `/apps/withdrawal`.
+2. Check that the embed is saved as **On** in the active theme.
+3. Clear the browser cache / test in an incognito window.
+
+### Does it work with the App Embed button?
+
+Yes. The two app embeds are independent. You can use both: a floating button and a styled footer link.
+
+### Does it work in legacy themes?
+
+The embed targets `body`, so it works in legacy themes as well — see [Legacy Themes](/eu-withdrawal-form/legacy-themes).
+
+## Further Reading
+
+- [Set Up Inline Form](/eu-withdrawal-form/inline-form)
+- [Hosted Withdrawal Page](/eu-withdrawal-form/hosted-withdrawal-page)
+- [Enable App Embed Button](/eu-withdrawal-form/app-embed)
+- [Form Integration: Overview](/eu-withdrawal-form/form-integration)

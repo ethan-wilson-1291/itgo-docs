@@ -1,0 +1,70 @@
+---
+title: 'Glossary'
+description: 'Short explanations of the most important terms used in this documentation.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/confirmation-texts
+  label: 'Confirmation Texts'
+next:
+  link: /eu-withdrawal-form/troubleshooting
+  label: 'Troubleshooting'
+head:
+  - tag: title
+    content: 'Glossary – EU Withdrawal Form'
+---
+
+**App block** — A configurable section you add to a page template in the Shopify theme editor. The withdrawal form is added as the app block "Withdrawal Form - Inline". App blocks are theme-specific.
+
+**App embed** — An app extension that attaches to the theme's `body` element (e.g. the floating "Withdrawal Button", or "Style Footer Link to Button"). Enabled under Theme editor > App Embeds. App embeds are theme-specific and work on all pages.
+
+**App proxy** — A URL on your shop's domain (e.g. `/apps/...`) that serves app content. The withdrawal form is delivered through the app proxy.
+
+**App Store listing / embed URL** — The storefront-facing form URL hosted by the app and embedded into your theme as an embedded window. Parameters (colors, max width, order lookup, ...) are set per widget in the theme editor.
+
+**Audit trail** — Chronological log of every change to a withdrawal request (status changes, notes, emails, order links) with actor and timestamp. Available from the Grow plan.
+
+**Confirmation email** — Automatic email to the customer after a successful withdrawal submission. Editable in the Email Editor.
+
+**Data export (GDPR)** — A free XML export of all withdrawal requests, including archived ones as `<archived-withdrawal>` elements (Settings > Legal > Data export). The download link is valid for 7 days. Available on every plan.
+
+**Customer data request** — A Shopify `customers/data_request` (Art. 15 GDPR) for one of your customers. The app prepares an XML file with the withdrawal data stored about that customer, emails a link to your notification address(es) and lists it on the Overview. Valid for 7 days. See [Withdrawal Management](/eu-withdrawal-form/withdrawal-management#customer-data-requests).
+
+**Customer Account extension** — (optional) lets customers see their withdrawals in their Shopify customer account.
+
+**DKIM** — Email authentication standard. The app uses AWS SES Easy DKIM with 3 CNAME records to verify your custom sender domain.
+
+**DPA (Data Processing Agreement)** — The contract between you (merchant) and the app vendor required under GDPR Art. 28 for processing customer data. Accepted during onboarding or under Settings > DPA. German equivalent: AVV.
+
+**GTC (General Terms and Conditions)** — The app's terms of service; accepted together with the DPA. German equivalent: AGB.
+
+**Embedded window (iframe)** — The technical way the form is shown inside your store: the app's page is displayed inside a frame on your page. You do not need to know how it works.
+
+**Statistic cards (KPI)** — The summary cards at the top of the Overview and Withdrawals pages (e.g. Open / Today / Done).
+
+**GDPR / DSGVO** — EU data protection regulation. Basis for the privacy policy link on the form, automatic deletion and the DPA.
+
+**Order lookup** — The mechanism that finds the customer's order (order number + email) and loads its items into the form. Covers orders up to 60 days old; older orders need the `read_all_orders` permission.
+
+**Order status page block** — An admin block on the Shopify order detail page ("Fulfillments & Tracking", "Withdrawal requests"). Not to be confused with the storefront thank you page block.
+
+**Return Request (RMA)** — A Shopify-native return request. The app can create it automatically at submission time (Basic plan) and synchronizes the withdrawal status with the return lifecycle (approved/declined/closed/canceled).
+
+**Retention period** — How long withdrawal requests are kept before automatic deletion (6/12/24 months; on Free fixed at 6 months and not changeable). A request is deleted only after a 14-day warning email has been delivered.
+
+**Test mode** — A testing aid for merchants: while active, the form shows an amber "Test mode active" banner, so you can test the form without customers thinking it is live. Can be disabled for free at any time.
+
+**Watermark** — "Powered by" branding on the free plan (overlay + inline form). Removed with a paid plan or after validation.
+
+**Webhook** — Outgoing HTTP callback to your own endpoint when a withdrawal is created, accepted or rejected (Enterprise plan, via Amazon EventBridge).
+
+**Withdrawal** — The customer's declaration to cancel a contract (EU right of withdrawal, usually 14 days). The app records it as a withdrawal request with status workflow.
+
+**Withdrawal archive** — BASIC+ feature that moves completed withdrawal requests older than 6 months into an encrypted, versioned EU archive instead of deleting them. Replaces automatic deletion, keeps records for 6/8/10 years (default 8), and has its own **Archive** page with per-record PDF export. See [Withdrawal Archive](/eu-withdrawal-form/withdrawal-archive).
+
+**Withdrawal exemption** — Products tagged `eu-withdrawal-exempt` that cannot be withdrawn (e.g. custom-made goods, hygiene items).
+
+## Further Reading
+
+- [First Steps](/eu-withdrawal-form/first-steps)
+- [Form Integration: Overview](/eu-withdrawal-form/form-integration)
+- [Understanding Settings](/eu-withdrawal-form/settings)

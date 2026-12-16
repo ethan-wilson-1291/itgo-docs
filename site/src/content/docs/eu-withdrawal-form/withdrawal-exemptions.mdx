@@ -1,0 +1,101 @@
+---
+title: 'Withdrawal Exemptions'
+description: 'Exclude specific products from the right of withdrawal by tagging them with eu-withdrawal-exempt.'
+lastUpdated: 2026-12-16
+prev:
+  link: /eu-withdrawal-form/pricing
+  label: 'Pricing & Plans'
+next:
+  link: /eu-withdrawal-form/webhooks
+  label: 'Set Up Webhooks'
+head:
+  - tag: title
+    content: 'Withdrawal Exemptions – EU Withdrawal Form'
+---
+
+Goal: Certain products (e.g. custom-made goods, sealed hygiene products, newspapers) are excluded from withdrawal, as permitted by law (§ 312g Abs. 2 BGB — German Civil Code — and the EU Consumer Rights Directive).
+
+Plan: **Basic** plan or higher.
+
+## How It Works
+
+1. You tag a product in Shopify with the tag **`eu-withdrawal-exempt`**.
+2. In Settings > Return Rules & Automation you enable **"Exclude products tagged as withdrawal-exempt"**.
+3. On the withdrawal form, items of tagged products are:
+   - shown greyed-out with the label **"Not eligible for withdrawal"**
+   - not selectable (checkbox disabled)
+4. The server additionally rejects any submission that still contains such an item — this is enforced on submit, not only in the UI.
+
+## Step 1: Enable the Setting
+
+1. In the app, go to **Settings**.
+2. Under **Return Rules & Automation**, enable **"Exclude products tagged as withdrawal-exempt"**.
+3. "Require valid order number and email" is enabled automatically (order lookup is required to detect the products).
+4. **Save**.
+
+## Step 2: Tag Your Products
+
+1. In Shopify admin, go to **Products**.
+2. Open the product (or select multiple products with bulk edit).
+3. Under **Tags**, add the tag `eu-withdrawal-exempt`.
+4. Save the product.
+
+<p>
+	<img
+		src="/_astro/product_exempt_tag.png"
+		alt="Product edit page with the eu-withdrawal-exempt tag"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## What the Customer Sees
+
+On the withdrawal form, the affected items are greyed out with a red "Not eligible for withdrawal" label. If the customer selects such an item anyway (e.g. via an old page state), submission is rejected with: "One or more selected items are excluded from withdrawal. Please remove them and try again."
+
+<p>
+	<img
+		src="/_astro/exempt_item_en.webp"
+		alt="Exempt item greyed out in the withdrawal form"
+		width="500"
+		loading="lazy"
+		decoding="async"
+	/>
+</p>
+
+## Legal Note
+
+> **You are responsible** for ensuring tagged products are genuinely exempt from the right of withdrawal under applicable law. The app only enforces the exclusion technically; it does not verify the legal basis.
+
+Typical product categories that are often exempt under EU law (informational — check applicable law before tagging; the decision is yours):
+
+- Goods made to the customer's specifications or clearly personalized
+- Sealed goods that are not suitable for return due to health protection/hygiene and were unsealed after delivery
+- Goods that can deteriorate or expire quickly
+- Newspapers, periodicals or magazines
+- Digital content not on a physical medium (if delivered with consent)
+
+## FAQ
+
+### Does the setting work without an order number?
+
+No. Exemption detection requires a valid order lookup. The setting therefore enforces "Require valid order number and email".
+
+### Can I exempt a single variant?
+
+Tags apply at the product level. If you need variant-level exclusions, split the variant into its own product with the tag.
+
+### Does the exemption also apply to the Shopify return request automation?
+
+Yes. The exemption is enforced on the withdrawal form and at submission; an exempt item is not submitted, so it is not part of an automatically created return request.
+
+### What happens to orders placed before I enable the setting?
+
+The setting applies to all withdrawals from the moment it is enabled — the form checks the current product tags at submission time.
+
+## Further Reading
+
+- [Understanding Settings](/eu-withdrawal-form/settings)
+- [Set Up Inline Form](/eu-withdrawal-form/inline-form)
+- [Approval & Denial Emails](/eu-withdrawal-form/approval-denial-emails)
